@@ -1,0 +1,97 @@
+name: Daily 6 AM San Diego Event Verification & Deploy
+
+on:
+  schedule:
+    # GitHub Actions cron runs in UTC.
+    # 13:00 UTC = 6:00 AM PDT (summer), 14:00 UTC = 6:00 AM PST (winter).
+    # The DST guard step below ensures the job only executes at 6:00 AM Pacific Time.
+    - cron: '0 13 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'data/venues.json'
+      - 'data/street-fairs.json'
+      - 'scripts/fetch-events.mjs'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-and-events
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-verify:
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.guard.outputs.run }}
+    steps:
+      - name: Check Pacific Time 6 AM DST Guard
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          PT_HOUR=$(TZ="America/Los_Angeles" date +%H)
+          echo "Current San Diego hour: $PT_HOUR"
+          if [ "$PT_HOUR" = "06" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping non-6AM UTC schedule trigger (DST offset)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch & verify 7-day San Diego events
+        if: steps.guard.outputs.run == 'true'
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+        run: |
+          node scripts/fetch-events.mjs
+
+      - name: Commit updated events snapshot (for next day's 6 AM diff)
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/events.json public/data/events.json
+          if git diff --cached --quiet; then
+            echo "No changes to events.json."
+          else
+            TODAY=$(TZ="America/Los_Angeles" date +%Y-%m-%d)
+            git commit -m "chore: verify San Diego events for $TODAY (6 AM PT)"
+            git push
+          fi
+
+      - name: Upload GitHub Pages artifact
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: fetch-and-verify
+    if: needs.fetch-and-verify.outputs.should_deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy PWA to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

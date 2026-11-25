@@ -1,0 +1,16 @@
+{
+  "name": "sd-lyft-events",
+  "version": "1.0.0",
+  "private": true,
+  "description": "San Diego Lyft Driver Event Radar (Coronado to Carlsbad, Coast to 25 mi East)",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-events.mjs",
+    "fetch:demo": "node scripts/fetch-events.mjs --demo",
+    "test:verify": "node scripts/test-verification.mjs",
+    "serve": "node scripts/serve-local.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

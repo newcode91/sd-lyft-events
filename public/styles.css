@@ -1,0 +1,595 @@
+:root {
+  /* Default: Dark Mode (optimized for night driving, regardless of OS theme) */
+  --bg: #0b1120;
+  --surface: #131c31;
+  --surface-elevated: #1a2642;
+  --border: #253456;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --brand: #38bdf8;
+  --brand-accent: #0284c7;
+  --ending-soon: #ef4444;
+  --surge: #fbbf24;
+  --live: #34d399;
+  --cancelled: #94a3b8;
+  --hotspot: #f472b6;
+  --scroll-track: #0f172a;
+  --scroll-thumb: #475569;
+
+  color-scheme: dark;
+  accent-color: var(--brand-accent);
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+:root[data-theme="light"] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --brand: #0284c7;
+  --brand-accent: #0369a1;
+  --ending-soon: #dc2626;
+  --surge: #b45309;
+  --live: #047857;
+  --cancelled: #64748b;
+  --hotspot: #be185d;
+  --scroll-track: #e2e8f0;
+  --scroll-thumb: #64748b;
+
+  color-scheme: light;
+}
+
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 10px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border-radius: 999px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* Sticky Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin: 1px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.icon-btn:active {
+  transform: scale(0.97);
+}
+
+.icon-btn.is-spinning .sync-icon {
+  display: inline-block;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Status Strip */
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  max-width: 760px;
+  margin: 8px auto 0;
+  font-size: 0.78rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.verified-text {
+  color: var(--text-muted);
+}
+
+.demo-banner {
+  max-width: 760px;
+  margin: 10px auto 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--surge);
+  background: color-mix(in srgb, var(--surge) 12%, var(--surface));
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.demo-banner code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+}
+
+/* Filter Controls */
+.controls {
+  max-width: 760px;
+  margin: 10px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--surface);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  min-height: 38px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.is-active {
+  background: var(--brand-accent);
+  color: #ffffff;
+}
+
+/* Hotspot Checkbox */
+.hotspot-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  min-height: 44px;
+}
+
+.hotspot-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--brand-accent);
+  cursor: pointer;
+}
+
+.hotspot-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.hotspot-hint {
+  font-weight: 400;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.count-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--hotspot) 18%, var(--surface-elevated));
+  color: var(--hotspot);
+  border: 1px solid color-mix(in srgb, var(--hotspot) 40%, transparent);
+}
+
+/* Fallback for older browsers without accent-color */
+@supports not (accent-color: #0284c7) {
+  .hotspot-toggle input[type="checkbox"].visually-hidden-fallback {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .hotspot-toggle {
+    position: relative;
+    padding-left: 2.5rem;
+  }
+
+  .hotspot-toggle input[type="checkbox"] + .hotspot-label::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-elevated);
+  }
+
+  .hotspot-toggle input[type="checkbox"]:checked + .hotspot-label::before {
+    background: var(--brand-accent);
+    border-color: var(--brand-accent);
+  }
+
+  .hotspot-toggle input[type="checkbox"]:checked + .hotspot-label::after {
+    content: "✓";
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+/* Main Content */
+.app-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px;
+}
+
+.day-section {
+  margin-bottom: 22px;
+}
+
+.day-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.day-title {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.day-title.is-today {
+  color: var(--live);
+}
+
+.day-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Event Card */
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-card.is-hotspot {
+  border-left-color: var(--hotspot);
+}
+
+.event-card.is-letout {
+  border-color: color-mix(in srgb, var(--ending-soon) 60%, var(--border));
+  border-left: 5px solid var(--ending-soon);
+  background: color-mix(in srgb, var(--ending-soon) 15%, var(--surface));
+}
+
+.event-card.is-live {
+  border-left-color: var(--live);
+}
+
+.event-card.is-cancelled {
+  border-left-color: var(--cancelled);
+  opacity: 0.65;
+  background: var(--surface);
+}
+
+/* Strikethrough passing through the middle of cancelled event information */
+.event-card.is-cancelled .event-info {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--cancelled);
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge-next {
+  background: color-mix(in srgb, var(--brand) 20%, transparent);
+  color: var(--brand);
+}
+
+.badge-live {
+  background: color-mix(in srgb, var(--live) 20%, transparent);
+  color: var(--live);
+}
+
+.badge-letout {
+  background: var(--ending-soon);
+  color: #ffffff;
+}
+
+.badge-updated {
+  background: color-mix(in srgb, var(--surge) 20%, transparent);
+  color: var(--surge);
+}
+
+.badge-cancelled {
+  background: color-mix(in srgb, var(--cancelled) 24%, transparent);
+  color: var(--text-muted);
+}
+
+.badge-hotspot {
+  background: color-mix(in srgb, var(--hotspot) 18%, transparent);
+  color: var(--hotspot);
+}
+
+.badge-category {
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  text-transform: none;
+  font-weight: 600;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.event-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 0.9rem;
+}
+
+.event-time {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.time-est {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.old-time {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.event-attendees {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.event-card.is-hotspot .event-attendees {
+  color: var(--hotspot);
+}
+
+.venue-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.88rem;
+}
+
+.venue-name {
+  font-weight: 600;
+}
+
+.venue-address-link {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+}
+
+.venue-address-link:hover {
+  color: var(--brand);
+}
+
+.cancel-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* Earlier Today Collapsible */
+.earlier-details {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 8px 12px;
+}
+
+.earlier-details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 0;
+}
+
+.earlier-details .event-list {
+  margin-top: 10px;
+}
+
+.earlier-details .event-card {
+  opacity: 0.65;
+}
+
+/* Empty & Loading */
+.loading-state,
+.empty-state {
+  text-align: center;
+  padding: 36px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+
+.empty-state h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.app-footer {
+  max-width: 760px;
+  margin: 8px auto 24px;
+  padding: 0 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}

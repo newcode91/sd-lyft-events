@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1120" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>SD Event Radar — Lyft Driver 7-Day Schedule</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <img src="./icon.svg" alt="" class="brand-icon" width="32" height="32" />
+          <div>
+            <h1>SD Event Radar</h1>
+            <p class="subtitle">Coronado → Carlsbad • Coast to 25 mi E</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button
+            id="btn-theme"
+            class="icon-btn"
+            type="button"
+            title="Switch Light / Dark mode"
+            aria-label="Switch Light / Dark mode"
+          >
+            <span id="theme-icon" aria-hidden="true">☀️</span>
+          </button>
+          <button
+            id="btn-sync"
+            class="icon-btn"
+            type="button"
+            title="Check for latest 6:00 AM snapshot"
+            aria-label="Check for latest 6:00 AM snapshot"
+          >
+            <span class="sync-icon" aria-hidden="true">↻</span>
+            <span class="sync-label">Sync</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-strip" id="status-strip" role="status" aria-live="polite">
+        <span id="cache-badge" class="status-pill">Loading local cache…</span>
+        <span id="verified-text" class="verified-text"></span>
+      </div>
+
+      <div id="demo-banner" class="demo-banner" hidden>
+        <strong>Sample Schedule:</strong> Showing preview data. Add your free
+        <code>TICKETMASTER_API_KEY</code> in GitHub Secrets to load live San Diego events at 6:00 AM daily.
+      </div>
+
+      <section class="controls" aria-label="Event filters">
+        <label class="hotspot-toggle" for="toggle-hotspots">
+          <input type="checkbox" id="toggle-hotspots" class="visually-hidden-fallback" />
+          <span class="hotspot-label">
+            Include smaller Lyft hotspots
+            <span class="hotspot-hint">(House of Blues, Observatory, Humphreys, etc.)</span>
+            <span id="hotspot-count" class="count-pill" hidden>+0</span>
+          </span>
+        </label>
+      </section>
+    </header>
+
+    <main class="app-main" id="events-root">
+      <div class="loading-state">Loading cached San Diego events…</div>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Default view shows events with <strong>3,000+</strong> estimated attendees.
+        Schedule is verified daily at <strong>6:00 AM PT</strong> and stored locally on your device.
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

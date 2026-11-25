@@ -1,0 +1,539 @@
+const CACHE_KEY = 'sd_lyft_events_cache_v1';
+const PREF_HOTSPOTS_KEY = 'sd_lyft_show_hotspots_v1';
+const PREF_THEME_KEY = 'sd_lyft_theme_v1';
+const TIMEZONE = 'America/Los_Angeles';
+const MAJOR_THRESHOLD = 3000;
+const DAILY_VERIFY_HOUR = 6; // 6:00 AM Pacific Time
+
+const state = {
+  snapshot: null,
+  showHotspots: false,
+  servedFromCache: false,
+  theme: 'dark',
+};
+
+const els = {
+  root: document.getElementById('events-root'),
+  cacheBadge: document.getElementById('cache-badge'),
+  verifiedText: document.getElementById('verified-text'),
+  demoBanner: document.getElementById('demo-banner'),
+  toggleHotspots: document.getElementById('toggle-hotspots'),
+  hotspotCount: document.getElementById('hotspot-count'),
+  btnSync: document.getElementById('btn-sync'),
+  btnTheme: document.getElementById('btn-theme'),
+  themeIcon: document.getElementById('theme-icon'),
+};
+
+/**
+ * Returns San Diego (America/Los_Angeles) date & time components using Temporal.ZonedDateTime
+ * when natively supported (Chrome 144+), falling back cleanly to Intl.DateTimeFormat for offline safety.
+ */
+function getPacificNowParts(now = new Date()) {
+  if (typeof globalThis.Temporal !== 'undefined' && Temporal.Now?.zonedDateTimeISO) {
+    const zdt = Temporal.Now.zonedDateTimeISO(TIMEZONE);
+    return {
+      dateStr: zdt.toPlainDate().toString(),
+      hour: zdt.hour,
+      minute: zdt.minute,
+      epochMs: zdt.epochMilliseconds,
+    };
+  }
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(now);
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const hour = Number(map.hour === '24' ? '0' : map.hour);
+  return {
+    dateStr: `${map.year}-${map.month}-${map.day}`,
+    hour,
+    minute: Number(map.minute),
+    epochMs: now.getTime(),
+  };
+}
+
+/**
+ * Converts a San Diego local date ("YYYY-MM-DD") and time ("HH:MM") into epoch milliseconds,
+ * using Temporal.ZonedDateTime with compatible DST disambiguation when available.
+ */
+function pacificLocalToEpochMs(dateStr, hhmm) {
+  const safeTime = hhmm && /^\d{2}:\d{2}/.test(hhmm) ? hhmm.slice(0, 5) : '00:00';
+  if (typeof globalThis.Temporal !== 'undefined' && Temporal.ZonedDateTime?.from) {
+    const zdt = Temporal.ZonedDateTime.from(`${dateStr}T${safeTime}[${TIMEZONE}]`, {
+      disambiguation: 'compatible',
+    });
+    return zdt.epochMilliseconds;
+  }
+
+  // Fallback for browsers without Temporal: resolve offset for America/Los_Angeles at that date
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const [h, min] = safeTime.split(':').map(Number);
+  const utcGuess = Date.UTC(y, m - 1, d, h, min, 0);
+  const offsetParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIMEZONE,
+    timeZoneName: 'shortOffset',
+  }).formatToParts(new Date(utcGuess));
+  const tzName = offsetParts.find((p) => p.type === 'timeZoneName')?.value || 'GMT-8';
+  const offsetMatch = tzName.match(/GMT([+-]\d+)(?::(\d+))?/);
+  const offsetHours = offsetMatch ? Number(offsetMatch[1]) : -8;
+  return utcGuess - offsetHours * 3600 * 1000;
+}
+
+function addDaysStr(dateStr, days) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days, 12, 0, 0)).toISOString().slice(0, 10);
+}
+
+/**
+ * Computes the timestamp of the most recent 6:00 AM Pacific Time verification checkpoint.
+ */
+function getLast6AmPacificEpochMs(now = new Date()) {
+  const pt = getPacificNowParts(now);
+  const targetDate = pt.hour >= DAILY_VERIFY_HOUR ? pt.dateStr : addDaysStr(pt.dateStr, -1);
+  return pacificLocalToEpochMs(targetDate, '06:00');
+}
+
+/**
+ * Determines whether the locally cached snapshot is still fresh (already verified after
+ * the most recent 6:00 AM PT checkpoint), so refreshing the page never re-fetches unnecessarily.
+ */
+function isCacheFresh(cached) {
+  if (!cached || !cached.generatedAt || !Array.isArray(cached.events)) return false;
+  const generatedMs = Date.parse(cached.generatedAt);
+  if (Number.isNaN(generatedMs)) return false;
+  const last6AmMs = getLast6AmPacificEpochMs();
+  return generatedMs >= last6AmMs;
+}
+
+function readLocalCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalCache(snapshot) {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot));
+  } catch (err) {
+    console.warn('Could not save events to localStorage:', err);
+  }
+}
+
+async function fetchSnapshotFromServer() {
+  const res = await fetch(`./data/events.json?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+function formatTime12h(hhmm) {
+  if (!hhmm || !/^\d{2}:\d{2}/.test(hhmm)) return 'TBA';
+  const [h, m] = hhmm.split(':').map(Number);
+  const period = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+}
+
+function formatDayHeading(dateStr, todayStr) {
+  const tomorrowStr = addDaysStr(todayStr, 1);
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  const formatted = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(dt);
+
+  if (dateStr === todayStr) return { label: 'Today', meta: formatted, isToday: true };
+  if (dateStr === tomorrowStr) return { label: 'Tomorrow', meta: formatted, isToday: false };
+  return { label: formatted, meta: '', isToday: false };
+}
+
+function formatVerifiedTime(isoStr) {
+  if (!isoStr) return '';
+  const dt = new Date(isoStr);
+  if (Number.isNaN(dt.getTime())) return '';
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: TIMEZONE,
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(dt);
+}
+
+function formatAttendees(count, source) {
+  if (!count) return 'Attendance TBA';
+  const formatted = Number(count).toLocaleString('en-US');
+  const prefix = source === 'published' ? '' : '~';
+  return `${prefix}${formatted} attendees`;
+}
+
+function getEventTiming(ev, nowMs) {
+  const startMs = pacificLocalToEpochMs(ev.date, ev.startTime);
+  let endMs = pacificLocalToEpochMs(ev.date, ev.endTime);
+  if (endMs <= startMs) {
+    // Handles late-night events ending past midnight
+    endMs += 24 * 3600 * 1000;
+  }
+
+  const isEnded = nowMs > endMs;
+  const isLive = nowMs >= startMs && nowMs <= endMs;
+  const minsUntilEnd = Math.round((endMs - nowMs) / 60000);
+  const isLetOutSoon = !isEnded && minsUntilEnd >= 0 && minsUntilEnd <= 60;
+
+  return { startMs, endMs, isEnded, isLive, isLetOutSoon, minsUntilEnd };
+}
+
+function isMajorEvent(ev) {
+  return (ev.estimatedAttendees || 0) >= MAJOR_THRESHOLD || ev.tier === 'major';
+}
+
+function buildWazeUrl(ev) {
+  if (typeof ev.lat === 'number' && typeof ev.lng === 'number') {
+    return `https://waze.com/ul?ll=${ev.lat},${ev.lng}&navigate=yes`;
+  }
+  const query = encodeURIComponent(`${ev.venueName}, ${ev.venueAddress}`);
+  return `https://waze.com/ul?q=${query}&navigate=yes`;
+}
+
+function createEventCard(ev, timing, isFirstUpcoming) {
+  const li = document.createElement('li');
+  li.className = 'event-card';
+
+  const isCancelled = ev.status === 'cancelled';
+  const isUpdated = ev.status === 'updated';
+  const isHotspot = !isMajorEvent(ev);
+
+  if (isHotspot) li.classList.add('is-hotspot');
+  if (isCancelled) {
+    li.classList.add('is-cancelled');
+  } else if (timing.isLetOutSoon) {
+    li.classList.add('is-letout');
+  } else if (timing.isLive) {
+    li.classList.add('is-live');
+  }
+
+  // Badges row (not struck through so CANCELLED / TIME CHANGED remain super clear)
+  const badges = document.createElement('div');
+  badges.className = 'card-badges';
+
+  const addBadge = (text, cls) => {
+    const span = document.createElement('span');
+    span.className = `badge ${cls}`;
+    span.textContent = text;
+    badges.appendChild(span);
+  };
+
+  if (isCancelled) {
+    addBadge('Cancelled', 'badge-cancelled');
+  } else {
+    if (isFirstUpcoming) addBadge('Next Up', 'badge-next');
+    if (timing.isLetOutSoon) {
+      addBadge(`Ending in ${timing.minsUntilEnd}m`, 'badge-letout');
+    } else if (timing.isLive) {
+      addBadge('Live Now', 'badge-live');
+    }
+    if (isUpdated) addBadge('Time Changed', 'badge-updated');
+  }
+
+  if (isHotspot) addBadge('Hotspot', 'badge-hotspot');
+  if (ev.category) addBadge(ev.category, 'badge-category');
+
+  li.appendChild(badges);
+
+  // Main Event Information (receives line-through when cancelled)
+  const info = document.createElement('div');
+  info.className = 'event-info';
+
+  const title = document.createElement('h3');
+  title.className = 'event-name';
+  title.textContent = ev.name;
+  info.appendChild(title);
+
+  // Time + Attendees row
+  const row = document.createElement('div');
+  row.className = 'event-row';
+
+  const timeSpan = document.createElement('span');
+  timeSpan.className = 'event-time';
+  const startLabel = formatTime12h(ev.startTime);
+  const endLabel = formatTime12h(ev.endTime);
+  timeSpan.textContent = `${startLabel} – ${ev.endTimeEstimated ? '~' : ''}${endLabel}`;
+  row.appendChild(timeSpan);
+
+  if (ev.endTimeEstimated) {
+    const est = document.createElement('span');
+    est.className = 'time-est';
+    est.textContent = '(est. end)';
+    row.appendChild(est);
+  }
+
+  if (isUpdated && ev.previousStartTime && !isCancelled) {
+    const oldSpan = document.createElement('span');
+    oldSpan.className = 'old-time';
+    oldSpan.textContent = `was ${formatTime12h(ev.previousStartTime)} – ${formatTime12h(ev.previousEndTime)}`;
+    row.appendChild(oldSpan);
+  }
+
+  const attSpan = document.createElement('span');
+  attSpan.className = 'event-attendees';
+  attSpan.textContent = formatAttendees(ev.estimatedAttendees, ev.attendanceSource);
+  row.appendChild(attSpan);
+
+  info.appendChild(row);
+
+  // Venue & Tappable Address
+  const venueBlock = document.createElement('div');
+  venueBlock.className = 'venue-block';
+
+  const venueName = document.createElement('div');
+  venueName.className = 'venue-name';
+  venueName.textContent = `${ev.venueName}${ev.area ? ` • ${ev.area}` : ''}`;
+  venueBlock.appendChild(venueName);
+
+  const addrLink = document.createElement('a');
+  addrLink.className = 'venue-address-link';
+  addrLink.href = buildWazeUrl(ev);
+  addrLink.target = '_blank';
+  addrLink.rel = 'noopener noreferrer';
+  addrLink.title = 'Open in Waze';
+  addrLink.textContent = `🚗 ${ev.venueAddress} (Waze)`;
+  venueBlock.appendChild(addrLink);
+
+  info.appendChild(venueBlock);
+  li.appendChild(info);
+
+  if (isCancelled && ev.cancelReason) {
+    const note = document.createElement('div');
+    note.className = 'cancel-note';
+    note.textContent = ev.cancelReason;
+    li.appendChild(note);
+  }
+
+  return li;
+}
+
+function render() {
+  const snapshot = state.snapshot;
+  if (!snapshot) return;
+
+  const ptNow = getPacificNowParts();
+  const todayStr = ptNow.dateStr;
+  const maxDateStr = addDaysStr(todayStr, 6);
+  const nowMs = ptNow.epochMs;
+
+  els.demoBanner.hidden = !snapshot.isDemo;
+  els.cacheBadge.textContent = state.servedFromCache
+    ? 'Local cache (no refetch)'
+    : 'Synced & cached locally';
+  els.verifiedText.textContent = snapshot.generatedAt
+    ? `Verified ${formatVerifiedTime(snapshot.generatedAt)} PT`
+    : '';
+
+  // Filter to active 7-day window (today through today + 6)
+  const inWindow = (snapshot.events || []).filter(
+    (ev) => ev.date >= todayStr && ev.date <= maxDateStr
+  );
+
+  // Count smaller hotspot events for the checkbox pill
+  const hotspotTotal = inWindow.filter((ev) => !isMajorEvent(ev)).length;
+  els.hotspotCount.hidden = hotspotTotal === 0;
+  els.hotspotCount.textContent = `+${hotspotTotal}`;
+
+  // Apply 3k+ vs hotspots toggle (single unified 7-day list separated by date)
+  const visible = inWindow.filter((ev) => state.showHotspots || isMajorEvent(ev));
+
+  // Annotate with timing
+  const enriched = visible.map((ev) => ({
+    ev,
+    timing: getEventTiming(ev, nowMs),
+  }));
+
+  els.root.innerHTML = '';
+
+  if (enriched.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    const heading = document.createElement('h2');
+    const desc = document.createElement('p');
+    if (!state.showHotspots && hotspotTotal > 0) {
+      heading.textContent = 'No 3,000+ attendee events in the next 7 days';
+      desc.textContent = `Check "Include smaller Lyft hotspots" above to see ${hotspotTotal} smaller venue event(s).`;
+    } else {
+      heading.textContent = 'No events found for the next 7 days';
+      desc.textContent = 'The next automatic 6:00 AM PT check will refresh the 7-day schedule.';
+    }
+    empty.appendChild(heading);
+    empty.appendChild(desc);
+    els.root.appendChild(empty);
+    return;
+  }
+
+  // Group by date ascending (Today is always first)
+  const byDate = new Map();
+  for (const item of enriched) {
+    const list = byDate.get(item.ev.date) || [];
+    list.push(item);
+    byDate.set(item.ev.date, list);
+  }
+
+  let markedFirstUpcoming = false;
+
+  for (const [dateStr, items] of byDate.entries()) {
+    // Sort chronologically within the day
+    items.sort((a, b) => a.timing.startMs - b.timing.startMs);
+
+    const section = document.createElement('section');
+    section.className = 'day-section';
+
+    const { label, meta, isToday } = formatDayHeading(dateStr, todayStr);
+    const heading = document.createElement('div');
+    heading.className = 'day-heading';
+
+    const titleEl = document.createElement('h2');
+    titleEl.className = `day-title${isToday ? ' is-today' : ''}`;
+    titleEl.textContent = label;
+    heading.appendChild(titleEl);
+
+    const metaEl = document.createElement('span');
+    metaEl.className = 'day-meta';
+    metaEl.textContent = meta ? `${meta} • ${items.length} event${items.length === 1 ? '' : 's'}` : `${items.length} event${items.length === 1 ? '' : 's'}`;
+    heading.appendChild(metaEl);
+
+    section.appendChild(heading);
+
+    // For Today, keep upcoming & live events at the very top and tuck already-ended events below
+    const upcomingItems = isToday
+      ? items.filter((it) => !it.timing.isEnded || it.ev.status === 'cancelled')
+      : items;
+    const endedItems = isToday
+      ? items.filter((it) => it.timing.isEnded && it.ev.status !== 'cancelled')
+      : [];
+
+    if (upcomingItems.length > 0) {
+      const ul = document.createElement('ul');
+      ul.className = 'event-list';
+      for (const item of upcomingItems) {
+        const isFirst = !markedFirstUpcoming && item.ev.status !== 'cancelled' && !item.timing.isEnded;
+        if (isFirst) markedFirstUpcoming = true;
+        ul.appendChild(createEventCard(item.ev, item.timing, isFirst));
+      }
+      section.appendChild(ul);
+    }
+
+    if (endedItems.length > 0) {
+      const details = document.createElement('details');
+      details.className = 'earlier-details';
+      const summary = document.createElement('summary');
+      summary.textContent = `Earlier Today — Ended (${endedItems.length})`;
+      details.appendChild(summary);
+
+      const ul = document.createElement('ul');
+      ul.className = 'event-list';
+      for (const item of endedItems) {
+        ul.appendChild(createEventCard(item.ev, item.timing, false));
+      }
+      details.appendChild(ul);
+      section.appendChild(details);
+    }
+
+    els.root.appendChild(section);
+  }
+}
+
+async function loadEvents({ forceNetwork = false } = {}) {
+  const cached = readLocalCache();
+
+  // Strictly serve from localStorage on refresh if already verified after 6:00 AM PT!
+  if (!forceNetwork && cached && isCacheFresh(cached)) {
+    state.snapshot = cached;
+    state.servedFromCache = true;
+    render();
+    return;
+  }
+
+  // Render stale cache immediately while fetching the new 6:00 AM snapshot
+  if (cached) {
+    state.snapshot = cached;
+    state.servedFromCache = true;
+    render();
+  }
+
+  els.btnSync.classList.add('is-spinning');
+  try {
+    const fresh = await fetchSnapshotFromServer();
+    writeLocalCache(fresh);
+    state.snapshot = fresh;
+    state.servedFromCache = false;
+    render();
+  } catch (err) {
+    console.warn('Could not fetch snapshot, using local cache:', err);
+    if (!state.snapshot) {
+      els.root.innerHTML =
+        '<div class="empty-state"><h2>Offline &amp; No Cached Events</h2><p>Connect once to download the daily San Diego schedule.</p></div>';
+    }
+  } finally {
+    els.btnSync.classList.remove('is-spinning');
+  }
+}
+
+function applyTheme(theme) {
+  state.theme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = state.theme;
+  els.themeIcon.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', state.theme === 'dark' ? '#0b1120' : '#f8fafc');
+  }
+}
+
+function initUI() {
+  // Default to Dark Mode regardless of OS setting; user can toggle anytime
+  const savedTheme = localStorage.getItem(PREF_THEME_KEY) || 'dark';
+  applyTheme(savedTheme);
+
+  els.btnTheme.addEventListener('click', () => {
+    const next = state.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(PREF_THEME_KEY, next);
+    applyTheme(next);
+  });
+
+  // Default unchecked: show only 3,000+ attendee events unless toggled on
+  state.showHotspots = localStorage.getItem(PREF_HOTSPOTS_KEY) === 'true';
+  els.toggleHotspots.checked = state.showHotspots;
+
+  els.toggleHotspots.addEventListener('change', (e) => {
+    state.showHotspots = e.target.checked;
+    localStorage.setItem(PREF_HOTSPOTS_KEY, String(state.showHotspots));
+    render();
+  });
+
+  els.btnSync.addEventListener('click', () => {
+    loadEvents({ forceNetwork: true });
+  });
+
+  // Register Service Worker for Android PWA "Add to Home Screen" & offline shell
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  loadEvents({ forceNetwork: false });
+
+  // Refresh "Live Now" / "Let-Out Soon" countdown badges every minute locally (zero network calls)
+  setInterval(() => {
+    if (state.snapshot) render();
+  }, 60_000);
+}
+
+initUI();
