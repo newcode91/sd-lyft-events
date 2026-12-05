@@ -207,6 +207,35 @@ function buildWazeUrl(ev) {
   return `https://waze.com/ul?q=${query}&navigate=yes`;
 }
 
+/**
+ * Copies text to the clipboard with a legacy execCommand fallback for older mobile webviews.
+ */
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to execCommand fallback
+    }
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(textarea);
+  return ok;
+}
+
 function createEventCard(ev, timing, isFirstUpcoming) {
   const li = document.createElement('li');
   li.className = 'event-card';
@@ -293,7 +322,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
 
   info.appendChild(row);
 
-  // Venue & Tappable Address
+  // Venue & Address
   const venueBlock = document.createElement('div');
   venueBlock.className = 'venue-block';
 
@@ -302,17 +331,47 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   venueName.textContent = `${ev.venueName}${ev.area ? ` • ${ev.area}` : ''}`;
   venueBlock.appendChild(venueName);
 
-  const addrLink = document.createElement('a');
-  addrLink.className = 'venue-address-link';
-  addrLink.href = buildWazeUrl(ev);
-  addrLink.target = '_blank';
-  addrLink.rel = 'noopener noreferrer';
-  addrLink.title = 'Open in Waze';
-  addrLink.textContent = `🚗 ${ev.venueAddress} (Waze)`;
-  venueBlock.appendChild(addrLink);
+  const addrText = document.createElement('div');
+  addrText.className = 'venue-address';
+  addrText.textContent = ev.venueAddress;
+  venueBlock.appendChild(addrText);
 
   info.appendChild(venueBlock);
   li.appendChild(info);
+
+  // Driver Actions: Copy Address & Open in Waze
+  const actions = document.createElement('div');
+  actions.className = 'card-actions';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'action-btn copy-btn';
+  copyBtn.textContent = '📋 Copy Address';
+  copyBtn.setAttribute('aria-label', `Copy address for ${ev.venueName}`);
+  let copyTimer = null;
+  copyBtn.addEventListener('click', async () => {
+    const ok = await copyTextToClipboard(ev.venueAddress);
+    if (copyTimer) clearTimeout(copyTimer);
+    copyBtn.classList.toggle('is-copied', ok);
+    copyBtn.textContent = ok ? '✓ Copied' : 'Copy failed';
+    copyTimer = setTimeout(() => {
+      copyBtn.classList.remove('is-copied');
+      copyBtn.textContent = '📋 Copy Address';
+      copyTimer = null;
+    }, 1500);
+  });
+  actions.appendChild(copyBtn);
+
+  const wazeLink = document.createElement('a');
+  wazeLink.className = 'action-btn waze-btn';
+  wazeLink.href = buildWazeUrl(ev);
+  wazeLink.target = '_blank';
+  wazeLink.rel = 'noopener noreferrer';
+  wazeLink.setAttribute('aria-label', `Navigate to ${ev.venueName} in Waze`);
+  wazeLink.textContent = '🚗 Waze';
+  actions.appendChild(wazeLink);
+
+  li.appendChild(actions);
 
   if (isCancelled && ev.cancelReason) {
     const note = document.createElement('div');

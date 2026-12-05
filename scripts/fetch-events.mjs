@@ -111,7 +111,127 @@ function isWithinBounds(lat, lng, bounds) {
 }
 
 /**
- * Fetch events from Ticketmaster Discovery API (free tier).
+ * Fetch events from SeatGeek Platform API (free, works with personal Gmail/Outlook).
+ * Sign up at https://seatgeek.com/account/develop to get SEATGEEK_CLIENT_ID.
+ */
+async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
+  const clientId = process.env.SEATGEEK_CLIENT_ID;
+  if (!clientId) {
+    console.log('[SeatGeek] Skipping — SEATGEEK_CLIENT_ID is not set.');
+    return { source: 'seatgeek', ok: false, skipped: true, events: [] };
+  }
+
+  const { center, bounds } = venueConfig.region;
+  const collected = [];
+  let page = 1;
+  let totalPages = 1;
+
+  try {
+    while (page <= totalPages && page <= 5) {
+      const url = new URL('https://api.seatgeek.com/2/events');
+      url.searchParams.set('client_id', clientId);
+      if (process.env.SEATGEEK_CLIENT_SECRET) {
+        url.searchParams.set('client_secret', process.env.SEATGEEK_CLIENT_SECRET);
+      }
+      url.searchParams.set('lat', String(center.lat));
+      url.searchParams.set('lon', String(center.lng));
+      url.searchParams.set('range', `${center.radiusMiles}mi`);
+      url.searchParams.set('datetime_local.gte', `${todayStr}T00:00:00`);
+      url.searchParams.set('datetime_local.lte', `${endStr}T23:59:59`);
+      url.searchParams.set('per_page', '100');
+      url.searchParams.set('sort', 'datetime_local.asc');
+      url.searchParams.set('page', String(page));
+
+      const res = await fetch(url, {
+        headers: { Accept: 'application/json' },
+      });
+
+      if (!res.ok) {
+        throw new Error(`SeatGeek HTTP ${res.status}: ${await res.text()}`);
+      }
+
+      const json = await res.json();
+      const rawEvents = json?.events || [];
+      const total = json?.meta?.total || rawEvents.length;
+      totalPages = Math.min(Math.ceil(total / 100) || 1, 5);
+
+      for (const ev of rawEvents) {
+        const title = ev?.title || ev?.short_title || '';
+        if (!title || isNonEventListing(title)) continue;
+
+        const sgVenue = ev?.venue || {};
+        const sgVenueName = sgVenue.name || '';
+        const lat = sgVenue?.location?.lat != null ? Number(sgVenue.location.lat) : null;
+        const lng = sgVenue?.location?.lon != null ? Number(sgVenue.location.lon) : null;
+
+        const matchedVenue = matchVenue(sgVenueName, venueConfig);
+        if (!matchedVenue) continue;
+
+        const checkLat = lat ?? matchedVenue.lat;
+        const checkLng = lng ?? matchedVenue.lng;
+        if (!isWithinBounds(checkLat, checkLng, bounds)) continue;
+
+        const dtLocal = ev?.datetime_local; // e.g. "2026-12-05T19:30:00"
+        if (!dtLocal) continue;
+        const localDate = dtLocal.slice(0, 10);
+        if (localDate < todayStr || localDate > endStr) continue;
+
+        const startTime = ev.time_tbd ? '19:00' : dtLocal.slice(11, 16);
+        const startTimeEstimated = Boolean(ev.time_tbd);
+
+        const typeLabel = (ev?.type || '').replace(/_/g, ' ');
+        const category = typeLabel
+          ? typeLabel.replace(/\b\w/g, (c) => c.toUpperCase())
+          : matchedVenue.category;
+
+        const endTime = addHoursToTime(startTime, estimateDurationHours(category));
+        const endTimeEstimated = true;
+
+        const statusRaw = String(ev?.status || 'normal').toLowerCase();
+        const isCancelled = statusRaw === 'cancelled' || statusRaw === 'canceled';
+        const isPostponed = statusRaw === 'postponed';
+
+        const sgCapacity = Number(sgVenue.capacity) || 0;
+        const estimatedAttendees = sgCapacity >= 500 ? sgCapacity : matchedVenue.capacity;
+
+        collected.push({
+          id: `sg-${ev.id}`,
+          source: 'seatgeek',
+          name: title.trim(),
+          category,
+          date: localDate,
+          startTime,
+          startTimeEstimated,
+          endTime,
+          endTimeEstimated,
+          venueId: matchedVenue.id,
+          venueName: matchedVenue.name,
+          venueAddress: matchedVenue.address || `${sgVenue.address || ''}, ${sgVenue.extended_address || ''}`.replace(/^,\s*/, ''),
+          area: matchedVenue.area,
+          lat: matchedVenue.lat,
+          lng: matchedVenue.lng,
+          estimatedAttendees,
+          attendanceSource: 'venue-capacity',
+          tier: estimatedAttendees >= 3000 ? 'major' : matchedVenue.tier,
+          status: isCancelled ? 'cancelled' : isPostponed ? 'postponed' : 'active',
+          cancelReason: isCancelled ? 'Cancelled by organizer (SeatGeek)' : null,
+          url: ev.url || null,
+        });
+      }
+
+      page += 1;
+    }
+
+    console.log(`[SeatGeek] Found ${collected.length} matching San Diego events.`);
+    return { source: 'seatgeek', ok: true, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[SeatGeek] Fetch error: ${err.message}`);
+    return { source: 'seatgeek', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+/**
+ * Fetch events from Ticketmaster Discovery API (optional).
  */
 async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
   const apiKey = process.env.TICKETMASTER_API_KEY;
@@ -765,6 +885,7 @@ async function main() {
   } else {
     console.log(`[Fetch] Running San Diego 7-day event check (${todayStr} -> ${endStr})...`);
     const results = await Promise.all([
+      fetchSeatGeekEvents(venueConfig, todayStr, endStr),
       fetchTicketmasterEvents(venueConfig, todayStr, endStr),
       fetchConventionCenterEvents(venueConfig, todayStr, endStr),
       fetchDelMarEvents(venueConfig, todayStr, endStr),

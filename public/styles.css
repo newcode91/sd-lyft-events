@@ -522,17 +522,50 @@ body {
   font-weight: 600;
 }
 
-.venue-address-link {
+.venue-address {
   color: var(--text-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 28px;
+  font-size: 0.85rem;
 }
 
-.venue-address-link:hover {
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.action-btn:hover {
+  border-color: var(--brand);
+}
+
+.copy-btn.is-copied {
+  border-color: var(--live);
+  background: color-mix(in srgb, var(--live) 16%, var(--surface-elevated));
+  color: var(--live);
+}
+
+.waze-btn {
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
   color: var(--brand);
 }
 

@@ -9,7 +9,7 @@ on:
     - cron: '0 14 * * *'
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, master]
     paths:
       - 'public/**'
       - 'data/venues.json'
@@ -60,6 +60,7 @@ jobs:
       - name: Fetch & verify 7-day San Diego events
         if: steps.guard.outputs.run == 'true'
         env:
+          SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
         run: |
           node scripts/fetch-events.mjs

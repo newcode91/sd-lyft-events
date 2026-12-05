@@ -14,13 +14,13 @@ A mobile-first Progressive Web App (PWA) built for driving Lyft in the San Diego
 
 ---
 
-## Step-by-Step Setup: Ticketmaster API Key & GitHub Actions (6:00 AM Daily Updates)
+## Step-by-Step Setup: Free SeatGeek API Key & GitHub Actions (6:00 AM Daily Updates)
 
-### Part 1: Get Your Free Ticketmaster API Key
-1. Go to [developer.ticketmaster.com](https://developer.ticketmaster.com/) and click **Get Your Free API Key** (create a free account).
-2. Sign in → click your profile name (top right) → **My Apps**.
-3. Open the default app (or click **Add a New App**).
-4. Copy the **Consumer Key** — that string is your `TICKETMASTER_API_KEY`.
+### Part 1: Get Your Free SeatGeek Client ID (Works with Gmail / Personal Email)
+1. Go to [seatgeek.com](https://seatgeek.com/) and create a free personal account using your regular email (Gmail, Outlook, etc.).
+2. Once signed in, go to [seatgeek.com/account/develop](https://seatgeek.com/account/develop).
+3. Click **Create New App** (enter any app name like `SD Lyft Events` — no company website required).
+4. Copy the **`client_id`** string — that is your `SEATGEEK_CLIENT_ID`.
 
 ### Part 2: Push `sd-lyft-events` to Its Own GitHub Repository
 1. On GitHub, click **New repository** → name it `sd-lyft-events` → click **Create repository** (leave it empty, no README).
@@ -33,12 +33,12 @@ A mobile-first Progressive Web App (PWA) built for driving Lyft in the San Diego
    git push -u origin main
    ```
 
-### Part 3: Add `TICKETMASTER_API_KEY` & Enable GitHub Actions + Pages
+### Part 3: Add `SEATGEEK_CLIENT_ID` & Enable GitHub Actions + Pages
 1. **Add the API Key Secret:**
    - In your GitHub repo, go to **Settings → Secrets and variables → Actions**.
    - Click **New repository secret**.
-   - **Name:** `TICKETMASTER_API_KEY`
-   - **Secret:** *(paste your Ticketmaster Consumer Key)*
+   - **Name:** `SEATGEEK_CLIENT_ID`
+   - **Secret:** *(paste your SeatGeek `client_id`)*
    - Click **Add secret**.
 2. **Allow the 6:00 AM Action to save `events.json` back to the repo (so it can detect cancellations the next morning):**
    - Go to **Settings → Actions → General**.
@@ -64,9 +64,9 @@ A mobile-first Progressive Web App (PWA) built for driving Lyft in the San Diego
 ## Testing Locally on Your PC (Optional)
 
 ```powershell
-# 1. Test with LIVE Ticketmaster + Venue data on your PC:
+# 1. Test with LIVE SeatGeek + Venue data on your PC:
 cd c:\Angel\Source\DeveloperUtilities\sd-lyft-events
-$env:TICKETMASTER_API_KEY = "PASTE_YOUR_CONSUMER_KEY_HERE"
+$env:SEATGEEK_CLIENT_ID = "PASTE_YOUR_SEATGEEK_CLIENT_ID_HERE"
 node scripts/fetch-events.mjs
 node scripts/serve-local.mjs
 # Open http://127.0.0.1:4173
