@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'sd-lyft-shell-v3';
+const SHELL_CACHE = 'sd-lyft-shell-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,8 @@ const SHELL_ASSETS = [
   './app.js',
   './manifest.webmanifest',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
