@@ -76,8 +76,108 @@ function isNonEventListing(name = '') {
   );
 }
 
+const BROWSER_UA =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
+
+const SOURCE_PRIORITY = {
+  seatgeek: 10,
+  ticketmaster: 9,
+  'sd-convention-center': 8,
+  'del-mar-fairgrounds': 8,
+  'music-box': 8,
+  luma: 7,
+  'google-events': 6,
+  'wp-tribe': 6,
+  kpbs: 5,
+  'sd-reader': 4,
+  'sd-street-fairs': 4,
+};
+
+const TITLE_STOP_WORDS = new Set([
+  'the',
+  'a',
+  'an',
+  'at',
+  'in',
+  'on',
+  'of',
+  'and',
+  'with',
+  'feat',
+  'featuring',
+  'presents',
+  'live',
+  'san',
+  'diego',
+  '21',
+  '18',
+  'all',
+  'ages',
+]);
+
+function decodeHtmlEntities(str = '') {
+  return String(str)
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;|&apos;/g, "'")
+    .replace(/&#8217;|&#x2019;/g, "'")
+    .replace(/&#8211;|&#x2013;/g, '-')
+    .replace(/&#8212;|&#x2014;/g, '-')
+    .replace(/&nbsp;/g, ' ')
+    .trim();
+}
+
+function parse12HourTime(timeStr = '') {
+  const m = String(timeStr).trim().match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+  if (!m) return null;
+  let h = Number(m[1]);
+  const min = Number(m[2] || 0);
+  const mer = m[3].toLowerCase();
+  if (mer === 'pm' && h < 12) h += 12;
+  if (mer === 'am' && h === 12) h = 0;
+  return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+}
+
+function utcToPacificDateTime(raw = '') {
+  if (!raw) return null;
+  let iso = String(raw).trim();
+  // Convert compact ICS UTC format "20261210T033000Z" -> "2026-12-10T03:30:00Z"
+  const compact = iso.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);
+  if (compact) {
+    iso = `${compact[1]}-${compact[2]}-${compact[3]}T${compact[4]}:${compact[5]}:${compact[6]}${compact[7] || ''}`;
+  }
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return null;
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(dt);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  const hour = map.hour === '24' ? '00' : map.hour;
+  return {
+    date: `${map.year}-${map.month}-${map.day}`,
+    time: `${hour}:${map.minute}`,
+  };
+}
+
+function isOutOfZoneText(text = '') {
+  const t = String(text).toLowerCase();
+  if (!t) return false;
+  return /\b(tijuana|mexicali|ensenada|rosarito|temecula|murrieta|fallbrook|julian|borrego|san clemente|dana point|laguna|irvine|anaheim|los angeles|palm springs|online|virtual|zoom|webinar)\b/.test(
+    t
+  );
+}
+
 function normalizeText(str = '') {
-  return str.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return decodeHtmlEntities(str).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 /**
@@ -96,6 +196,72 @@ export function matchVenue(venueName, venueConfig) {
     }
   }
   return null;
+}
+
+/**
+ * Resolves any venue name into a canonical venue object.
+ * Uses venues.json for canonical ID, address, lat/lng, capacity, and tier when matched,
+ * and falls back to a clean normalized slug so smaller/local venues are not dropped.
+ */
+export function canonicalizeVenue(venueName, venueConfig, fallback = {}) {
+  const matched = matchVenue(venueName, venueConfig);
+  if (matched) {
+    return {
+      ...matched,
+      isCurated: true,
+    };
+  }
+  const cleanName = decodeHtmlEntities(venueName || fallback.name || 'San Diego Venue').trim();
+  const stripped = normalizeText(cleanName)
+    .replace(/^the\s+/, '')
+    .replace(/\s+san diego$/, '')
+    .trim();
+  const slug = (stripped || 'san-diego-venue').replace(/\s+/g, '-').slice(0, 64);
+  return {
+    id: slug,
+    name: cleanName,
+    address: fallback.address || `${cleanName}, San Diego, CA`,
+    city: fallback.city || 'San Diego',
+    area: fallback.area || fallback.city || 'San Diego',
+    lat: typeof fallback.lat === 'number' && !Number.isNaN(fallback.lat) ? fallback.lat : null,
+    lng: typeof fallback.lng === 'number' && !Number.isNaN(fallback.lng) ? fallback.lng : null,
+    capacity: fallback.capacity || 250,
+    tier: fallback.tier || 'hotspot',
+    category: fallback.category || 'Local Event',
+    isCurated: false,
+  };
+}
+
+/**
+ * Fuzzy title comparison for deduplicating the same event across multiple sources
+ * (e.g. "Artist X (21+)" vs "Artist X live at The Casbah").
+ */
+export function areTitlesFuzzyMatch(titleA = '', titleB = '') {
+  const normA = normalizeText(titleA);
+  const normB = normalizeText(titleB);
+  if (!normA || !normB) return false;
+  if (normA === normB) return true;
+  if (normA.length >= 6 && normB.length >= 6 && (normA.includes(normB) || normB.includes(normA))) {
+    return true;
+  }
+
+  const tokensA = new Set(normA.split(' ').filter((w) => w.length > 1 && !TITLE_STOP_WORDS.has(w)));
+  const tokensB = new Set(normB.split(' ').filter((w) => w.length > 1 && !TITLE_STOP_WORDS.has(w)));
+  if (tokensA.size === 0 || tokensB.size === 0) return false;
+
+  let intersection = 0;
+  for (const t of tokensA) {
+    if (tokensB.has(t)) intersection += 1;
+  }
+
+  const union = tokensA.size + tokensB.size - intersection;
+  const jaccard = intersection / union;
+  if (jaccard >= 0.65) return true;
+
+  const smaller = Math.min(tokensA.size, tokensB.size);
+  if (smaller >= 2 && intersection / smaller >= 0.8) return true;
+
+  return false;
 }
 
 function isWithinBounds(lat, lng, bounds) {
@@ -164,11 +330,19 @@ async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
         const lat = sgVenue?.location?.lat != null ? Number(sgVenue.location.lat) : null;
         const lng = sgVenue?.location?.lon != null ? Number(sgVenue.location.lon) : null;
 
-        const matchedVenue = matchVenue(sgVenueName, venueConfig);
-        if (!matchedVenue) continue;
+        const sgAddress = [sgVenue.address, sgVenue.extended_address].filter(Boolean).join(', ');
+        const venue = canonicalizeVenue(sgVenueName, venueConfig, {
+          address: sgAddress || sgVenueName,
+          city: sgVenue.city || 'San Diego',
+          area: sgVenue.city || 'San Diego',
+          lat,
+          lng,
+          capacity: Number(sgVenue.capacity) || 300,
+          tier: 'hotspot',
+        });
 
-        const checkLat = lat ?? matchedVenue.lat;
-        const checkLng = lng ?? matchedVenue.lng;
+        const checkLat = lat ?? venue.lat;
+        const checkLng = lng ?? venue.lng;
         if (!isWithinBounds(checkLat, checkLng, bounds)) continue;
 
         const dtLocal = ev?.datetime_local; // e.g. "2026-12-05T19:30:00"
@@ -182,7 +356,7 @@ async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
         const typeLabel = (ev?.type || '').replace(/_/g, ' ');
         const category = typeLabel
           ? typeLabel.replace(/\b\w/g, (c) => c.toUpperCase())
-          : matchedVenue.category;
+          : venue.category;
 
         const endTime = addHoursToTime(startTime, estimateDurationHours(category));
         const endTimeEstimated = true;
@@ -192,7 +366,7 @@ async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
         const isPostponed = statusRaw === 'postponed';
 
         const sgCapacity = Number(sgVenue.capacity) || 0;
-        const estimatedAttendees = sgCapacity >= 500 ? sgCapacity : matchedVenue.capacity;
+        const estimatedAttendees = sgCapacity >= 500 ? sgCapacity : venue.capacity;
 
         collected.push({
           id: `sg-${ev.id}`,
@@ -204,15 +378,15 @@ async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
           startTimeEstimated,
           endTime,
           endTimeEstimated,
-          venueId: matchedVenue.id,
-          venueName: matchedVenue.name,
-          venueAddress: matchedVenue.address || `${sgVenue.address || ''}, ${sgVenue.extended_address || ''}`.replace(/^,\s*/, ''),
-          area: matchedVenue.area,
-          lat: matchedVenue.lat,
-          lng: matchedVenue.lng,
+          venueId: venue.id,
+          venueName: venue.name,
+          venueAddress: venue.address || sgAddress,
+          area: venue.area,
+          lat: checkLat,
+          lng: checkLng,
           estimatedAttendees,
-          attendanceSource: 'venue-capacity',
-          tier: estimatedAttendees >= 3000 ? 'major' : matchedVenue.tier,
+          attendanceSource: venue.isCurated || sgCapacity >= 500 ? 'venue-capacity' : 'estimated',
+          tier: estimatedAttendees >= 3000 ? 'major' : venue.tier,
           status: isCancelled ? 'cancelled' : isPostponed ? 'postponed' : 'active',
           cancelReason: isCancelled ? 'Cancelled by organizer (SeatGeek)' : null,
           url: ev.url || null,
@@ -282,14 +456,25 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
         const lat = tmVenue?.location?.latitude ? Number(tmVenue.location.latitude) : null;
         const lng = tmVenue?.location?.longitude ? Number(tmVenue.location.longitude) : null;
 
-        const matchedVenue = matchVenue(tmVenueName, venueConfig);
-        if (!matchedVenue) {
-          // Only include unmatched venues if they're in bounds AND explicitly large (skip small bars/clubs)
-          continue;
-        }
+        const addressParts = [
+          tmVenue?.address?.line1,
+          tmVenue?.city?.name,
+          tmVenue?.state?.stateCode,
+          tmVenue?.postalCode,
+        ].filter(Boolean);
 
-        const checkLat = lat ?? matchedVenue.lat;
-        const checkLng = lng ?? matchedVenue.lng;
+        const venue = canonicalizeVenue(tmVenueName, venueConfig, {
+          address: addressParts.join(', ') || tmVenueName,
+          city: tmVenue?.city?.name || 'San Diego',
+          area: tmVenue?.city?.name || 'San Diego',
+          lat,
+          lng,
+          capacity: 300,
+          tier: 'hotspot',
+        });
+
+        const checkLat = lat ?? venue.lat;
+        const checkLng = lng ?? venue.lng;
         if (!isWithinBounds(checkLat, checkLng, bounds)) continue;
 
         const localDate = ev?.dates?.start?.localDate;
@@ -301,7 +486,7 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
 
         const segment = ev?.classifications?.[0]?.segment?.name || '';
         const genre = ev?.classifications?.[0]?.genre?.name || '';
-        const category = [segment, genre].filter(Boolean).join(' • ') || matchedVenue.category;
+        const category = [segment, genre].filter(Boolean).join(' • ') || venue.category;
 
         const rawEndTime = ev?.dates?.end?.localTime;
         const endTime = rawEndTime
@@ -313,13 +498,6 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
         const isCancelled = statusCode === 'cancelled' || statusCode === 'canceled';
         const isPostponed = statusCode === 'postponed';
 
-        const addressParts = [
-          tmVenue?.address?.line1,
-          tmVenue?.city?.name,
-          tmVenue?.state?.stateCode,
-          tmVenue?.postalCode,
-        ].filter(Boolean);
-
         collected.push({
           id: `tm-${ev.id}`,
           source: 'ticketmaster',
@@ -330,15 +508,15 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
           startTimeEstimated,
           endTime,
           endTimeEstimated,
-          venueId: matchedVenue.id,
-          venueName: matchedVenue.name,
-          venueAddress: matchedVenue.address || addressParts.join(', '),
-          area: matchedVenue.area,
-          lat: matchedVenue.lat,
-          lng: matchedVenue.lng,
-          estimatedAttendees: matchedVenue.capacity,
-          attendanceSource: 'venue-capacity',
-          tier: matchedVenue.tier,
+          venueId: venue.id,
+          venueName: venue.name,
+          venueAddress: venue.address || addressParts.join(', '),
+          area: venue.area,
+          lat: checkLat,
+          lng: checkLng,
+          estimatedAttendees: venue.capacity,
+          attendanceSource: venue.isCurated ? 'venue-capacity' : 'estimated',
+          tier: venue.tier,
           status: isCancelled ? 'cancelled' : isPostponed ? 'postponed' : 'active',
           cancelReason: isCancelled ? 'Cancelled by organizer (Ticketmaster)' : null,
           url: ev.url || null,
@@ -356,8 +534,14 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
   }
 }
 
+function isSchemaEventType(typeVal) {
+  if (!typeVal) return false;
+  const types = Array.isArray(typeVal) ? typeVal : [typeVal];
+  return types.some((t) => typeof t === 'string' && /Event$|Festival$/i.test(t));
+}
+
 /**
- * Extracts JSON-LD Event objects from any HTML page.
+ * Extracts JSON-LD Event objects (including subtypes like MusicEvent and ItemList wrappers) from HTML.
  */
 function extractJsonLdEvents(html) {
   const results = [];
@@ -366,14 +550,22 @@ function extractJsonLdEvents(html) {
   while ((match = regex.exec(html)) !== null) {
     try {
       const parsed = JSON.parse(match[1].trim());
-      const items = Array.isArray(parsed)
+      const roots = Array.isArray(parsed)
         ? parsed
         : Array.isArray(parsed?.['@graph'])
           ? parsed['@graph']
           : [parsed];
-      for (const item of items) {
-        if (item && (item['@type'] === 'Event' || (Array.isArray(item['@type']) && item['@type'].includes('Event')))) {
-          results.push(item);
+      for (const root of roots) {
+        if (!root) continue;
+        if (root['@type'] === 'ItemList' && Array.isArray(root.itemListElement)) {
+          for (const el of root.itemListElement) {
+            const candidate = el?.item || el;
+            if (isSchemaEventType(candidate?.['@type'])) {
+              results.push(candidate);
+            }
+          }
+        } else if (isSchemaEventType(root['@type'])) {
+          results.push(root);
         }
       }
     } catch {
@@ -621,32 +813,571 @@ async function fetchRecurringStreetFairs(todayStr, endStr) {
 }
 
 /**
+ * Fetches San Diego events from Luma (lu.ma/san-diego) via Schema.org JSON-LD ItemList.
+ */
+async function fetchLumaEvents(venueConfig, todayStr, endStr) {
+  const { bounds } = venueConfig.region;
+  const collected = [];
+  try {
+    const res = await fetch('https://lu.ma/san-diego', {
+      headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html,*/*' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const ldEvents = extractJsonLdEvents(html);
+
+    for (const ev of ldEvents) {
+      const name = decodeHtmlEntities(ev.name || '');
+      if (!name || isNonEventListing(name)) continue;
+
+      const startPt = utcToPacificDateTime(ev.startDate);
+      if (!startPt || startPt.date < todayStr || startPt.date > endStr) continue;
+      const endPt = utcToPacificDateTime(ev.endDate);
+
+      const loc = ev.location || {};
+      const addrObj = typeof loc.address === 'object' ? loc.address : {};
+      const addressStr = [
+        addrObj.streetAddress,
+        addrObj.addressLocality,
+        addrObj.addressRegion,
+        addrObj.postalCode,
+      ]
+        .filter(Boolean)
+        .join(', ');
+      const rawVenueName = loc.name || addrObj.streetAddress || 'San Diego';
+      if (isOutOfZoneText(`${rawVenueName} ${addressStr}`)) continue;
+
+      const lat = loc.geo?.latitude != null ? Number(loc.geo.latitude) : loc.latitude != null ? Number(loc.latitude) : null;
+      const lng = loc.geo?.longitude != null ? Number(loc.geo.longitude) : loc.longitude != null ? Number(loc.longitude) : null;
+
+      const venue = canonicalizeVenue(rawVenueName, venueConfig, {
+        address: addressStr || `${rawVenueName}, San Diego, CA`,
+        city: addrObj.addressLocality || 'San Diego',
+        area: addrObj.addressLocality || 'San Diego',
+        lat,
+        lng,
+        capacity: 150,
+        tier: 'hotspot',
+        category: 'Community & Culture',
+      });
+
+      const checkLat = lat ?? venue.lat;
+      const checkLng = lng ?? venue.lng;
+      if (checkLat != null && checkLng != null && !isWithinBounds(checkLat, checkLng, bounds)) continue;
+
+      const endTime = endPt ? endPt.time : addHoursToTime(startPt.time, 2.5);
+      collected.push({
+        id: `luma-${normalizeText(ev['@id'] || ev.url || `${startPt.date}-${name}`).slice(0, 48)}`,
+        source: 'luma',
+        name,
+        category: 'Community & Culture',
+        date: startPt.date,
+        startTime: startPt.time,
+        startTimeEstimated: false,
+        endTime,
+        endTimeEstimated: !endPt,
+        venueId: venue.id,
+        venueName: venue.name,
+        venueAddress: venue.address,
+        area: venue.area,
+        lat: checkLat,
+        lng: checkLng,
+        estimatedAttendees: venue.capacity,
+        attendanceSource: venue.isCurated ? 'venue-capacity' : 'estimated',
+        tier: venue.tier,
+        status: 'active',
+        cancelReason: null,
+        url: ev.url || 'https://lu.ma/san-diego',
+      });
+    }
+
+    console.log(`[Luma] Found ${collected.length} San Diego events in window.`);
+    return { source: 'luma', ok: true, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[Luma] Warning: ${err.message}`);
+    return { source: 'luma', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+/**
+ * Fetches San Diego events from San Diego Reader (sandiegoreader.com/events/).
+ * Covers indie music venues (Casbah, Soda Bar, etc.), galleries, comedy, and neighborhood happenings.
+ */
+async function fetchSanDiegoReaderEvents(venueConfig, todayStr, endStr) {
+  const collected = [];
+  try {
+    const res = await fetch('https://www.sandiegoreader.com/events/', {
+      headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html,*/*' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+
+    const itemRegex = /<article[^>]*class="sdr-this-week-source__item"([^>]*)>/gi;
+    let m;
+    while ((m = itemRegex.exec(html)) !== null) {
+      const attrs = m[1];
+      const getAttr = (k) => {
+        const am = attrs.match(new RegExp(`data-${k}="([^"]*)"`, 'i'));
+        return am ? decodeHtmlEntities(am[1]) : '';
+      };
+
+      const id = getAttr('event-id');
+      const title = getAttr('title');
+      const date = getAttr('date');
+      const timeRaw = getAttr('time');
+      const place = getAttr('place');
+      const category = getAttr('category') || 'Local Event';
+      const relUrl = getAttr('url');
+
+      if (!title || !date || date < todayStr || date > endStr) continue;
+      if (isNonEventListing(title) || isOutOfZoneText(`${place} ${title}`)) continue;
+
+      const parsedTime = parse12HourTime(timeRaw);
+      const startTime = parsedTime || '19:00';
+      const startTimeEstimated = !parsedTime;
+      const endTime = addHoursToTime(startTime, estimateDurationHours(category));
+
+      const venue = canonicalizeVenue(place || 'San Diego', venueConfig, {
+        address: place ? `${place}, San Diego, CA` : 'San Diego, CA',
+        area: 'San Diego',
+        capacity: 250,
+        tier: 'hotspot',
+        category,
+      });
+
+      collected.push({
+        id: `sdr-${id || normalizeText(`${date}-${place}-${title}`).slice(0, 48)}`,
+        source: 'sd-reader',
+        name: title,
+        category,
+        date,
+        startTime,
+        startTimeEstimated,
+        endTime,
+        endTimeEstimated: true,
+        venueId: venue.id,
+        venueName: venue.name,
+        venueAddress: venue.address,
+        area: venue.area,
+        lat: venue.lat,
+        lng: venue.lng,
+        estimatedAttendees: venue.capacity,
+        attendanceSource: venue.isCurated ? 'venue-capacity' : 'estimated',
+        tier: venue.tier,
+        status: 'active',
+        cancelReason: null,
+        url: relUrl ? new URL(relUrl, 'https://www.sandiegoreader.com').href : 'https://www.sandiegoreader.com/events/',
+      });
+    }
+
+    console.log(`[SD Reader] Found ${collected.length} San Diego events in window.`);
+    return { source: 'sd-reader', ok: true, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[SD Reader] Warning: ${err.message}`);
+    return { source: 'sd-reader', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+/**
+ * Fetches San Diego arts, gallery, exhibition, and cultural events from KPBS (kpbs.org/events/all).
+ * Uses embedded ICS calendar link metadata for exact UTC start/end times and street addresses.
+ */
+async function fetchKpbsEvents(venueConfig, todayStr, endStr) {
+  const collected = [];
+  try {
+    const res = await fetch('https://www.kpbs.org/events/all', {
+      headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html,*/*' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+
+    const promoRegex = /<ps-promo[^>]*class="EventPromo[^"]*"[^>]*>([\s\S]*?)<\/ps-promo>/gi;
+    let m;
+    while ((m = promoRegex.exec(html)) !== null) {
+      const block = m[1];
+      const icsMatch = block.match(/<ps-ics-file-link([^>]*)>/i);
+      if (!icsMatch) continue;
+      const attrs = icsMatch[1];
+      const getData = (k) => {
+        const am = attrs.match(new RegExp(`data-${k}="([^"]*)"`, 'i'));
+        if (!am) return '';
+        try {
+          return decodeHtmlEntities(decodeURIComponent(am[1]));
+        } catch {
+          return decodeHtmlEntities(am[1]);
+        }
+      };
+
+      const title = getData('title');
+      const startPt = utcToPacificDateTime(getData('start-time'));
+      const endPt = utcToPacificDateTime(getData('end-time'));
+      const locationAddr = getData('location');
+      const uid = getData('uid');
+
+      if (!title || !startPt || startPt.date < todayStr || startPt.date > endStr) continue;
+      if (isNonEventListing(title) || isOutOfZoneText(`${locationAddr} ${title}`)) continue;
+
+      const venueMatch = block.match(/class="EventPromo[^"]*-venue[^"]*"[^>]*>([\s\S]*?)<\/div>/i);
+      const rawVenueName = venueMatch
+        ? decodeHtmlEntities(venueMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+        : locationAddr || 'San Diego';
+
+      const urlMatch = block.match(/<h3[^>]*class="EventPromo[^"]*-title"[^>]*>[\s\S]*?<a[^>]*href="([^"]+)"/i);
+      const catMatch = block.match(/class="EventPromo[^"]*-categories-item"[^>]*><a[^>]*>([^<]+)<\/a>/i);
+      const category = catMatch ? decodeHtmlEntities(catMatch[1]) : 'Arts & Culture';
+
+      const venue = canonicalizeVenue(rawVenueName, venueConfig, {
+        address: locationAddr || `${rawVenueName}, San Diego, CA`,
+        area: 'San Diego',
+        capacity: 250,
+        tier: 'hotspot',
+        category,
+      });
+
+      const endTime = endPt ? endPt.time : addHoursToTime(startPt.time, estimateDurationHours(category));
+      collected.push({
+        id: `kpbs-${uid || normalizeText(`${startPt.date}-${title}`).slice(0, 48)}`,
+        source: 'kpbs',
+        name: title,
+        category,
+        date: startPt.date,
+        startTime: startPt.time,
+        startTimeEstimated: false,
+        endTime,
+        endTimeEstimated: !endPt,
+        venueId: venue.id,
+        venueName: venue.name,
+        venueAddress: venue.isCurated ? venue.address : locationAddr || venue.address,
+        area: venue.area,
+        lat: venue.lat,
+        lng: venue.lng,
+        estimatedAttendees: venue.capacity,
+        attendanceSource: venue.isCurated ? 'venue-capacity' : 'estimated',
+        tier: venue.tier,
+        status: 'active',
+        cancelReason: null,
+        url: urlMatch ? urlMatch[1] : 'https://www.kpbs.org/events',
+      });
+    }
+
+    console.log(`[KPBS] Found ${collected.length} San Diego arts/culture events in window.`);
+    return { source: 'kpbs', ok: true, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[KPBS] Warning: ${err.message}`);
+    return { source: 'kpbs', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+/**
+ * Fetches Music Box San Diego upcoming shows directly via Schema.org JSON-LD.
+ */
+async function fetchMusicBoxEvents(venueConfig, todayStr, endStr) {
+  const venue = matchVenue('Music Box', venueConfig);
+  if (!venue) return { source: 'music-box', ok: true, skipped: false, events: [] };
+  const collected = [];
+  try {
+    const res = await fetch('https://www.musicboxsd.com/', {
+      headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html,*/*' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const html = await res.text();
+    const ldEvents = extractJsonLdEvents(html);
+
+    for (const ev of ldEvents) {
+      const name = decodeHtmlEntities(ev.name || '');
+      if (!name || isNonEventListing(name)) continue;
+      const startPt = utcToPacificDateTime(ev.startDate);
+      if (!startPt || startPt.date < todayStr || startPt.date > endStr) continue;
+
+      const endTime = addHoursToTime(startPt.time, 3);
+      collected.push({
+        id: `mb-${normalizeText(`${startPt.date}-${name}`).slice(0, 48)}`,
+        source: 'music-box',
+        name,
+        category: 'Concerts & Nightlife',
+        date: startPt.date,
+        startTime: startPt.time,
+        startTimeEstimated: false,
+        endTime,
+        endTimeEstimated: true,
+        venueId: venue.id,
+        venueName: venue.name,
+        venueAddress: venue.address,
+        area: venue.area,
+        lat: venue.lat,
+        lng: venue.lng,
+        estimatedAttendees: venue.capacity,
+        attendanceSource: 'venue-capacity',
+        tier: venue.tier,
+        status: 'active',
+        cancelReason: null,
+        url: ev.url || 'https://www.musicboxsd.com/',
+      });
+    }
+
+    console.log(`[Music Box] Found ${collected.length} shows in window.`);
+    return { source: 'music-box', ok: true, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[Music Box] Warning: ${err.message}`);
+    return { source: 'music-box', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+/**
+ * Parses SerpAPI Google Events date strings like "Dec 6", "Sun, Dec 6, 7:00 PM" into YYYY-MM-DD + HH:MM.
+ */
+function parseGoogleEventDateTime(dateObj, todayStr) {
+  const year = Number(todayStr.slice(0, 4));
+  const startDateRaw = String(dateObj?.start_date || '').trim();
+  const whenRaw = String(dateObj?.when || '').trim();
+  if (!startDateRaw) return null;
+
+  const parsed = new Date(`${startDateRaw} ${year}`);
+  if (Number.isNaN(parsed.getTime())) return null;
+
+  // Handle Dec -> Jan year rollover cleanly
+  const todayMonth = Number(todayStr.slice(5, 7));
+  if (todayMonth === 12 && parsed.getMonth() === 0) {
+    parsed.setFullYear(year + 1);
+  }
+  const dateStr = `${parsed.getFullYear()}-${String(parsed.getMonth() + 1).padStart(2, '0')}-${String(
+    parsed.getDate()
+  ).padStart(2, '0')}`;
+
+  const times = [...whenRaw.matchAll(/(\d{1,2}(?::\d{2})?\s*(?:am|pm))/gi)].map((m) => parse12HourTime(m[1]));
+  const startTime = times[0] || '19:00';
+  const endTime = times[1] || null;
+  return { date: dateStr, startTime, startTimeEstimated: !times[0], endTime };
+}
+
+/**
+ * Fetches San Diego events from SerpAPI Google Events API (optional — activates when SERPAPI_KEY is set).
+ * Aggregates Eventbrite, KPBS, Facebook, Luma, galleries, and local venues in one JSON feed.
+ */
+async function fetchSerpApiGoogleEvents(venueConfig, todayStr, endStr) {
+  const apiKey = process.env.SERPAPI_KEY;
+  if (!apiKey) {
+    console.log('[Google Events / SerpAPI] Skipping — SERPAPI_KEY is not set.');
+    return { source: 'google-events', ok: false, skipped: true, events: [] };
+  }
+
+  const collected = [];
+  const chipsList = ['date:today', 'date:week'];
+  try {
+    for (const chip of chipsList) {
+      const url = new URL('https://serpapi.com/search.json');
+      url.searchParams.set('engine', 'google_events');
+      url.searchParams.set('q', 'Events in San Diego');
+      url.searchParams.set('htichips', chip);
+      url.searchParams.set('hl', 'en');
+      url.searchParams.set('gl', 'us');
+      url.searchParams.set('api_key', apiKey);
+
+      const res = await fetch(url, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(`SerpAPI HTTP ${res.status}: ${await res.text()}`);
+      const json = await res.json();
+      const rawEvents = json?.events_results || [];
+
+      for (const ev of rawEvents) {
+        const title = decodeHtmlEntities(ev.title || '');
+        if (!title || isNonEventListing(title)) continue;
+
+        const dt = parseGoogleEventDateTime(ev.date, todayStr);
+        if (!dt || dt.date < todayStr || dt.date > endStr) continue;
+
+        const rawVenueName = ev.venue?.name || ev.address?.[0] || 'San Diego';
+        const addressStr = Array.isArray(ev.address) ? ev.address.join(', ') : '';
+        if (isOutOfZoneText(`${rawVenueName} ${addressStr}`)) continue;
+
+        const venue = canonicalizeVenue(rawVenueName, venueConfig, {
+          address: addressStr || `${rawVenueName}, San Diego, CA`,
+          area: 'San Diego',
+          capacity: 250,
+          tier: 'hotspot',
+          category: 'Local Event',
+        });
+
+        const endTime = dt.endTime || addHoursToTime(dt.startTime, 3);
+        collected.push({
+          id: `ge-${normalizeText(`${dt.date}-${venue.id}-${title}`).slice(0, 48)}`,
+          source: 'google-events',
+          name: title,
+          category: venue.category || 'Local Event',
+          date: dt.date,
+          startTime: dt.startTime,
+          startTimeEstimated: dt.startTimeEstimated,
+          endTime,
+          endTimeEstimated: !dt.endTime,
+          venueId: venue.id,
+          venueName: venue.name,
+          venueAddress: venue.isCurated ? venue.address : addressStr || venue.address,
+          area: venue.area,
+          lat: venue.lat,
+          lng: venue.lng,
+          estimatedAttendees: venue.capacity,
+          attendanceSource: venue.isCurated ? 'venue-capacity' : 'estimated',
+          tier: venue.tier,
+          status: 'active',
+          cancelReason: null,
+          url: ev.link || ev.ticket_info?.[0]?.link || null,
+        });
+      }
+    }
+
+    console.log(`[Google Events / SerpAPI] Found ${collected.length} San Diego events in window.`);
+    return { source: 'google-events', ok: true, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[Google Events / SerpAPI] Warning: ${err.message}`);
+    return { source: 'google-events', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+/**
+ * Reusable WordPress The Events Calendar REST API fetcher (/wp-json/tribe/events/v1/events).
+ * Configure domains in data/venues.json under "wpTribeSites": [{ "name": "...", "origin": "https://..." }].
+ */
+async function fetchWpTribeEvents(venueConfig, todayStr, endStr) {
+  const sites = venueConfig.wpTribeSites || [];
+  if (sites.length === 0) {
+    return { source: 'wp-tribe', ok: false, skipped: true, events: [] };
+  }
+
+  const collected = [];
+  let anyOk = false;
+  for (const site of sites) {
+    try {
+      const url = new URL('/wp-json/tribe/events/v1/events', site.origin);
+      url.searchParams.set('start_date', `${todayStr} 00:00:00`);
+      url.searchParams.set('end_date', `${endStr} 23:59:59`);
+      url.searchParams.set('per_page', '50');
+      const res = await fetch(url, { headers: { 'User-Agent': BROWSER_UA, Accept: 'application/json' } });
+      if (!res.ok) continue;
+      const json = await res.json();
+      anyOk = true;
+
+      for (const ev of json?.events || []) {
+        const title = decodeHtmlEntities(ev.title || '');
+        if (!title || isNonEventListing(title)) continue;
+        const startRaw = String(ev.start_date || '');
+        const date = startRaw.slice(0, 10);
+        if (!date || date < todayStr || date > endStr) continue;
+        const startTime = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(startRaw) ? startRaw.slice(11, 16) : '19:00';
+        const endRaw = String(ev.end_date || '');
+        const endTime = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(endRaw)
+          ? endRaw.slice(11, 16)
+          : addHoursToTime(startTime, 3);
+
+        const rawVenueName = ev.venue?.venue || site.name || 'San Diego';
+        const addr = [ev.venue?.address, ev.venue?.city, ev.venue?.state, ev.venue?.zip].filter(Boolean).join(', ');
+        const venue = canonicalizeVenue(rawVenueName, venueConfig, {
+          address: addr || `${rawVenueName}, San Diego, CA`,
+          area: ev.venue?.city || 'San Diego',
+          capacity: 250,
+          tier: 'hotspot',
+        });
+
+        collected.push({
+          id: `wp-${ev.id || normalizeText(`${date}-${title}`).slice(0, 40)}`,
+          source: 'wp-tribe',
+          name: title,
+          category: ev.categories?.[0]?.name || venue.category,
+          date,
+          startTime,
+          startTimeEstimated: Boolean(ev.all_day),
+          endTime,
+          endTimeEstimated: !endRaw,
+          venueId: venue.id,
+          venueName: venue.name,
+          venueAddress: venue.isCurated ? venue.address : addr || venue.address,
+          area: venue.area,
+          lat: venue.lat,
+          lng: venue.lng,
+          estimatedAttendees: venue.capacity,
+          attendanceSource: venue.isCurated ? 'venue-capacity' : 'estimated',
+          tier: venue.tier,
+          status: 'active',
+          cancelReason: null,
+          url: ev.url || site.origin,
+        });
+      }
+    } catch {
+      // Skip unreachable WP site
+    }
+  }
+
+  console.log(`[WP Tribe] Found ${collected.length} events across ${sites.length} site(s).`);
+  return { source: 'wp-tribe', ok: anyOk, skipped: false, events: collected };
+}
+
+/**
  * Reconciles previous snapshot events with freshly fetched events during the 6:00 AM verification.
  * - Detects time changes -> marks status: "updated", keeps previousStartTime / previousEndTime
  * - Detects cancellations -> keeps event in list with status: "cancelled" (never deletes today's cancelled events!)
- * - Deduplicates overlapping events across sources
+ * - Deduplicates overlapping events across sources by (date + canonical venueId + fuzzy title),
+ *   prioritizing higher-fidelity sources and backfilling missing address/coordinates/URL.
  */
 export function reconcileEvents(previousEvents, freshEvents, healthySources, todayStr, endStr, nowIso) {
   const prevById = new Map();
   const prevByKey = new Map();
+  const prevByDateVenue = new Map();
 
   for (const ev of previousEvents || []) {
     if (ev.date < todayStr || ev.date > endStr) continue;
     prevById.set(ev.id, ev);
     const key = `${ev.date}|${ev.venueId}|${normalizeText(ev.name)}`;
     prevByKey.set(key, ev);
+    const dvKey = `${ev.date}|${ev.venueId}`;
+    if (!prevByDateVenue.has(dvKey)) prevByDateVenue.set(dvKey, []);
+    prevByDateVenue.get(dvKey).push(ev);
   }
 
+  // Sort fresh events by source priority so richer sources (SeatGeek/TM/Luma) win duplicates
+  const prioritizedFresh = [...(freshEvents || [])].sort(
+    (a, b) => (SOURCE_PRIORITY[b.source] || 0) - (SOURCE_PRIORITY[a.source] || 0)
+  );
+
   const merged = new Map();
+  const mergedByDateVenue = new Map();
   const seenPrevIds = new Set();
   const summary = { added: 0, updated: 0, cancelled: 0, unchanged: 0 };
 
-  for (const fresh of freshEvents) {
+  const findFuzzyMatch = (bucketMap, ev) => {
+    const bucket = bucketMap.get(`${ev.date}|${ev.venueId}`);
+    if (!bucket) return null;
+    for (const candidate of bucket) {
+      if (areTitlesFuzzyMatch(candidate.name, ev.name)) {
+        return candidate;
+      }
+    }
+    return null;
+  };
+
+  for (const fresh of prioritizedFresh) {
     if (fresh.date < todayStr || fresh.date > endStr) continue;
     const dedupKey = `${fresh.date}|${fresh.venueId}|${normalizeText(fresh.name)}`;
-    if (merged.has(dedupKey)) continue;
 
-    const prev = prevById.get(fresh.id) || prevByKey.get(dedupKey);
+    // Check exact OR fuzzy duplicate among already-merged fresh events
+    const existingDup = merged.get(dedupKey) || findFuzzyMatch(mergedByDateVenue, fresh);
+    if (existingDup) {
+      // Backfill any missing metadata from the secondary source onto the winning entry
+      if (!existingDup.url && fresh.url) existingDup.url = fresh.url;
+      if (!existingDup.lat && fresh.lat != null) {
+        existingDup.lat = fresh.lat;
+        existingDup.lng = fresh.lng;
+      }
+      if (existingDup.startTimeEstimated && !fresh.startTimeEstimated) {
+        existingDup.startTime = fresh.startTime;
+        existingDup.startTimeEstimated = false;
+      }
+      continue;
+    }
+
+    const prev =
+      prevById.get(fresh.id) ||
+      prevByKey.get(dedupKey) ||
+      findFuzzyMatch(prevByDateVenue, fresh);
+
+    let finalEntry;
     if (prev) {
       seenPrevIds.add(prev.id);
       const timeChanged =
@@ -654,41 +1385,46 @@ export function reconcileEvents(previousEvents, freshEvents, healthySources, tod
 
       if (fresh.status === 'cancelled') {
         summary.cancelled += 1;
-        merged.set(dedupKey, {
+        finalEntry = {
           ...fresh,
           status: 'cancelled',
           cancelReason: fresh.cancelReason || 'Cancelled (verified at 6:00 AM check)',
           cancelledAt: prev.cancelledAt || nowIso,
           lastVerifiedAt: nowIso,
-        });
+        };
       } else if (timeChanged) {
         summary.updated += 1;
-        merged.set(dedupKey, {
+        finalEntry = {
           ...fresh,
           status: 'updated',
           previousStartTime: prev.startTime,
           previousEndTime: prev.endTime,
           updatedAt: nowIso,
           lastVerifiedAt: nowIso,
-        });
+        };
       } else {
         summary.unchanged += 1;
-        merged.set(dedupKey, {
+        finalEntry = {
           ...fresh,
           // Preserve earlier "updated" badge for today if time changed earlier today
           status: prev.status === 'updated' && prev.date === todayStr ? 'updated' : fresh.status,
           previousStartTime: prev.previousStartTime || null,
           previousEndTime: prev.previousEndTime || null,
           lastVerifiedAt: nowIso,
-        });
+        };
       }
     } else {
       summary.added += 1;
-      merged.set(dedupKey, {
+      finalEntry = {
         ...fresh,
         lastVerifiedAt: nowIso,
-      });
+      };
     }
+
+    merged.set(dedupKey, finalEntry);
+    const dvKey = `${finalEntry.date}|${finalEntry.venueId}`;
+    if (!mergedByDateVenue.has(dvKey)) mergedByDateVenue.set(dvKey, []);
+    mergedByDateVenue.get(dvKey).push(finalEntry);
   }
 
   // Check previously scheduled events that disappeared from a healthy source
@@ -697,18 +1433,19 @@ export function reconcileEvents(previousEvents, freshEvents, healthySources, tod
     if (seenPrevIds.has(prev.id)) continue;
 
     const dedupKey = `${prev.date}|${prev.venueId}|${normalizeText(prev.name)}`;
-    if (merged.has(dedupKey)) continue;
+    if (merged.has(dedupKey) || findFuzzyMatch(mergedByDateVenue, prev)) continue;
 
     // If the event's source succeeded today and the event is gone, mark it cancelled instead of deleting it!
     if (healthySources.has(prev.source)) {
       summary.cancelled += 1;
-      merged.set(dedupKey, {
+      const cancelledEntry = {
         ...prev,
         status: 'cancelled',
         cancelReason: prev.cancelReason || 'Removed from schedule at 6:00 AM verification',
         cancelledAt: prev.cancelledAt || nowIso,
         lastVerifiedAt: nowIso,
-      });
+      };
+      merged.set(dedupKey, cancelledEntry);
     } else {
       // Source was temporarily unreachable or skipped — retain previous cached event safely
       summary.unchanged += 1;
@@ -887,8 +1624,14 @@ async function main() {
     const results = await Promise.all([
       fetchSeatGeekEvents(venueConfig, todayStr, endStr),
       fetchTicketmasterEvents(venueConfig, todayStr, endStr),
+      fetchSerpApiGoogleEvents(venueConfig, todayStr, endStr),
+      fetchLumaEvents(venueConfig, todayStr, endStr),
+      fetchSanDiegoReaderEvents(venueConfig, todayStr, endStr),
+      fetchKpbsEvents(venueConfig, todayStr, endStr),
+      fetchMusicBoxEvents(venueConfig, todayStr, endStr),
       fetchConventionCenterEvents(venueConfig, todayStr, endStr),
       fetchDelMarEvents(venueConfig, todayStr, endStr),
+      fetchWpTribeEvents(venueConfig, todayStr, endStr),
       fetchRecurringStreetFairs(todayStr, endStr),
     ]);
 

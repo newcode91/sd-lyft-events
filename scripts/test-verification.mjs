@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import { reconcileEvents, resolveFairDatesForYear } from './fetch-events.mjs';
+import fs from 'node:fs/promises';
+import {
+  areTitlesFuzzyMatch,
+  canonicalizeVenue,
+  reconcileEvents,
+  resolveFairDatesForYear,
+} from './fetch-events.mjs';
 
 const today = '2026-11-23';
 const end = '2026-11-29';
@@ -122,4 +128,70 @@ assert.deepEqual(
   'Encinitas Holiday Street Fair 2027 should be 2027-11-21'
 );
 
-console.log('✅ All 6:00 AM verification & street-fair schedule assertions passed!');
+// Verify canonical venue mapping ("Casbah San Diego" & "The Casbah" -> same canonical venueId)
+const venueConfig = JSON.parse(
+  await fs.readFile(new URL('../data/venues.json', import.meta.url), 'utf8')
+);
+const v1 = canonicalizeVenue('Casbah San Diego', venueConfig);
+const v2 = canonicalizeVenue('The Casbah', venueConfig);
+assert.equal(v1.id, 'the-casbah');
+assert.equal(v2.id, 'the-casbah');
+assert.equal(v1.address, '2501 Kettner Blvd, San Diego, CA 92101');
+
+// Verify unknown local venues are preserved with normalized slug instead of dropped
+const unknownVenue = canonicalizeVenue('The Gallery Space San Diego', venueConfig, {
+  address: '123 Art St, San Diego, CA 92101',
+});
+assert.equal(unknownVenue.id, 'gallery-space');
+assert.equal(unknownVenue.tier, 'hotspot');
+
+// Verify fuzzy title matching & cross-source deduplication (SeatGeek wins over SD Reader)
+assert.equal(areTitlesFuzzyMatch('The Black Keys (21+)', 'The Black Keys Live'), true);
+assert.equal(areTitlesFuzzyMatch('Welcome to Watershed', 'Printmaking Workshop'), false);
+
+const dedupResult = reconcileEvents(
+  [],
+  [
+    {
+      id: 'sdr-99',
+      source: 'sd-reader',
+      name: 'Indie Band Live (21+)',
+      date: today,
+      startTime: '20:00',
+      startTimeEstimated: true,
+      endTime: '23:00',
+      venueId: 'the-casbah',
+      venueName: 'The Casbah',
+      url: 'https://www.sandiegoreader.com/events/99',
+      status: 'active',
+    },
+    {
+      id: 'sg-99',
+      source: 'seatgeek',
+      name: 'Indie Band',
+      date: today,
+      startTime: '20:30',
+      startTimeEstimated: false,
+      endTime: '23:30',
+      venueId: 'the-casbah',
+      venueName: 'The Casbah',
+      url: null,
+      status: 'active',
+    },
+  ],
+  new Set(['seatgeek', 'sd-reader']),
+  today,
+  end,
+  nowIso
+);
+
+assert.equal(dedupResult.events.length, 1, 'Fuzzy duplicates on same date+venue must merge into 1');
+assert.equal(dedupResult.events[0].source, 'seatgeek', 'Higher-priority source should win');
+assert.equal(dedupResult.events[0].startTime, '20:30', 'Winner keeps exact start time');
+assert.equal(
+  dedupResult.events[0].url,
+  'https://www.sandiegoreader.com/events/99',
+  'Missing URL on winner should be backfilled from secondary source'
+);
+
+console.log('✅ All 6:00 AM verification, canonical venue & fuzzy deduplication assertions passed!');
