@@ -450,8 +450,20 @@ function render() {
   let markedFirstUpcoming = false;
 
   for (const [dateStr, items] of byDate.entries()) {
-    // Sort chronologically within the day
-    items.sort((a, b) => a.timing.startMs - b.timing.startMs);
+    // Put non-cancelled events ending soon (<= 60m) first, ordered by soonest end time,
+    // then sort remaining events chronologically by start time.
+    items.sort((a, b) => {
+      const aEndingSoon = a.ev.status !== 'cancelled' && a.timing.isLetOutSoon;
+      const bEndingSoon = b.ev.status !== 'cancelled' && b.timing.isLetOutSoon;
+      if (aEndingSoon !== bEndingSoon) return aEndingSoon ? -1 : 1;
+      if (aEndingSoon && a.timing.endMs !== b.timing.endMs) {
+        return a.timing.endMs - b.timing.endMs;
+      }
+      if (a.timing.startMs !== b.timing.startMs) {
+        return a.timing.startMs - b.timing.startMs;
+      }
+      return a.timing.endMs - b.timing.endMs;
+    });
 
     const section = document.createElement('section');
     section.className = 'day-section';
