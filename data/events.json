@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
   "isDemo": false,
-  "generatedAt": "2026-12-09T21:39:48.027Z",
-  "verifiedDate": "2026-12-09",
-  "windowStart": "2026-12-09",
-  "windowEnd": "2026-12-15",
+  "generatedAt": "2026-12-10T08:56:28.642Z",
+  "verifiedDate": "2026-12-10",
+  "windowStart": "2026-12-10",
+  "windowEnd": "2026-12-16",
   "timezone": "America/Los_Angeles",
   "region": "San Diego Lyft Zone (Coronado to Carlsbad, Coast to 25 mi East)",
   "verificationSummary": {
-    "added": 0,
-    "updated": 0,
-    "cancelled": 12,
-    "unchanged": 187
+    "added": 25,
+    "updated": 2,
+    "cancelled": 14,
+    "unchanged": 133
   },
   "sources": [
     {
       "source": "seatgeek",
       "ok": true,
       "skipped": false,
-      "count": 120,
+      "count": 121,
       "error": null
     },
     {
@@ -32,14 +32,14 @@
       "source": "google-events",
       "ok": true,
       "skipped": false,
-      "count": 34,
+      "count": 44,
       "error": null
     },
     {
       "source": "luma",
       "ok": true,
       "skipped": false,
-      "count": 11,
+      "count": 10,
       "error": null
     },
     {
@@ -53,7 +53,7 @@
       "source": "kpbs",
       "ok": true,
       "skipped": false,
-      "count": 70,
+      "count": 34,
       "error": null
     },
     {
@@ -94,245 +94,11 @@
   ],
   "events": [
     {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c40001",
-      "source": "kpbs",
-      "name": "'NEW PAINT' at New Terminal 1",
-      "category": "Visual Arts",
-      "date": "2026-12-09",
-      "startTime": "05:00",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": false,
-      "venueId": "san-diego-international-airport-terminal-1",
-      "venueName": "San Diego International Airport - Terminal 1",
-      "venueAddress": "San Diego International Airport - Terminal 1, San Diego, CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/opening-of-new-paint-at-new-terminal",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5be0003",
-      "source": "kpbs",
-      "name": "Hilton San Diego Gaslamp Quarter Unveils Tinsel & Martinis, a Glamorous Holiday Cocktail Pop-Up",
-      "category": "Food / Drinks",
-      "date": "2026-12-09",
-      "startTime": "06:30",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": false,
-      "venueId": "wild-hare-bar-garden",
-      "venueName": "Wild Hare Bar Garden",
-      "venueAddress": "401 K St. #C San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/hilton-san-diego-gaslamp-quarter-unveils-tinsel-martinis-a-glamorous-holiday-cocktail-pop-up",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577a0002",
-      "source": "kpbs",
-      "name": "Winter Music & Art Classes - Registration Now Open for January 4 – March 13!",
-      "category": "Music",
-      "date": "2026-12-09",
-      "startTime": "07:00",
-      "startTimeEstimated": false,
-      "endTime": "19:00",
-      "endTimeEstimated": false,
-      "venueId": "city-heights-music-school",
-      "venueName": "City Heights Music School",
-      "venueAddress": "3770 Altadena Ave San Diego CA 92105",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/winter-music-art-classes-registration-now-open-for-january-4-march-13",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf57780005",
-      "source": "kpbs",
-      "name": "San Diego GPS-guided Driving Tour: Must-See Scenic Sights With a San Diego Local",
-      "category": "Tours",
-      "date": "2026-12-09",
-      "startTime": "07:00",
-      "startTimeEstimated": false,
-      "endTime": "19:00",
-      "endTimeEstimated": false,
-      "venueId": "various-locations-in-san-diego-county",
-      "venueName": "Various Locations in San Diego County",
-      "venueAddress": "Various Locations in San Diego County, San Diego, CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/san-diego-gps-guided-driving-tour-must-see-scenic-sights-with-a-san-diego-local",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5bf0001",
-      "source": "kpbs",
-      "name": "Coastal Christmas Cottage",
-      "category": "Holidays",
-      "date": "2026-12-09",
-      "startTime": "07:00",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": false,
-      "venueId": "coronado-island-marriott-resort-spa",
-      "venueName": "Coronado Island Marriott Resort & Spa",
-      "venueAddress": "2000 2nd st Coronado CA 92118",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/coastal-christmas-cottage",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf57780004",
-      "source": "kpbs",
-      "name": "La Jolla GPS-guided Walking Tour: Must-see Sights with a La Jolla Local",
-      "category": "Outdoors",
-      "date": "2026-12-09",
-      "startTime": "08:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": false,
-      "venueId": "various-locations-in-la-jolla",
-      "venueName": "Various Locations in La Jolla",
-      "venueAddress": "Various Locations in La Jolla, San Diego, CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/la-jolla-gps-guided-walking-tour-must-see-sights-with-a-la-jolla-local",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf57790003",
-      "source": "kpbs",
-      "name": "Carlsbad GPS-guided Walking Tour: The Village by the Sea",
-      "category": "Outdoors",
-      "date": "2026-12-09",
-      "startTime": "08:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": false,
-      "venueId": "various-locations-in-carlsbad",
-      "venueName": "Various Locations in Carlsbad",
-      "venueAddress": "Various Locations in Carlsbad, San Diego, CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/carlsbad-gps-guided-walking-tour-the-village-by-the-sea",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf57780001",
-      "source": "kpbs",
-      "name": "Discover UC San Diego: A GPS-Guided Walking Tour for Prospective Students, Parents, New Staff and You!",
-      "category": "Outdoors",
-      "date": "2026-12-09",
-      "startTime": "08:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": false,
-      "venueId": "ucsd-town-square",
-      "venueName": "UCSD Town Square",
-      "venueAddress": "Myers Dr. San Diego CA 92161",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/discover-uc-san-diego-a-gps-guided-walking-tour-for-prospective-students-parents-new-staff-and-you",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-4edf-d5d2-a5e3-dfffa25f0003",
-      "source": "kpbs",
-      "name": "Annual ‘Christmas at the Barn’ Pop-up Returns to Ramona",
-      "category": "Christmas",
-      "date": "2026-12-09",
-      "startTime": "10:00",
-      "startTimeEstimated": false,
-      "endTime": "16:00",
-      "endTimeEstimated": false,
-      "venueId": "ramona-town-hall",
-      "venueName": "Ramona Town Hall",
-      "venueAddress": "729 Main Street Ramona CA 92065",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/annual-christmas-at-the-barn-pop-up-returns-to-ramona",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577a0006",
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9910002",
       "source": "kpbs",
       "name": "Westfield UTC's Peppermint Beach Club",
       "category": "Holidays",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "startTime": "10:00",
       "startTimeEstimated": false,
       "endTime": "20:00",
@@ -349,16 +115,38 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/westfield-utcs-peppermint-beach-club",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577b0004",
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9910004",
+      "source": "kpbs",
+      "name": "Annual ‘Christmas at the Barn’ Pop-up Returns to Ramona",
+      "category": "Christmas",
+      "date": "2026-12-10",
+      "startTime": "10:00",
+      "startTimeEstimated": false,
+      "endTime": "16:00",
+      "endTimeEstimated": false,
+      "venueId": "ramona-town-hall",
+      "venueName": "Ramona Town Hall",
+      "venueAddress": "729 Main Street Ramona CA 92065",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.kpbs.org/events/ongoing/annual-christmas-at-the-barn-pop-up-returns-to-ramona",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9940000",
       "source": "kpbs",
       "name": "SeaWorld San Diego’s Christmas Celebration Returns With All-New Shows and Timeless Holiday Joy",
       "category": "Holidays",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "startTime": "10:00",
       "startTimeEstimated": false,
       "endTime": "17:00",
@@ -375,42 +163,14 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/seaworld-san-diegos-christmas-celebration-returns-with-all-new-shows-and-timeless-holiday-joy",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c50001",
-      "source": "kpbs",
-      "name": "Rady Children’s Ice Rink at Liberty Station",
-      "category": "Outdoors",
-      "date": "2026-12-09",
-      "startTime": "10:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "arts-district-liberty-station",
-      "venueName": "Arts District Liberty Station",
-      "venueAddress": "2820 Roosevelt Rd. San Diego CA 92106",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/rady-childrens-ice-rink-at-liberty-station-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577b0000",
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9910007",
       "source": "kpbs",
       "name": "Holiday In The Village",
       "category": "Holidays",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "startTime": "11:00",
       "startTimeEstimated": false,
       "endTime": "16:00",
@@ -427,16 +187,14 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/holiday-in-the-village-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577c0001",
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9920004",
       "source": "kpbs",
       "name": "Unique Holiday Gifts",
       "category": "Arts & Crafts",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "startTime": "11:00",
       "startTimeEstimated": false,
       "endTime": "16:00",
@@ -453,94 +211,14 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/unique-holiday-gifts-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
-      "id": "kpbs-000001a0-92a7-d8c3-a7f3-96ef7a2c0000",
-      "source": "kpbs",
-      "name": "Alzheimer's SD: Manteniendo su Cerebro Saludable",
-      "category": "Lectures & Classes",
-      "date": "2026-12-09",
-      "startTime": "13:00",
-      "startTimeEstimated": false,
-      "endTime": "14:30",
-      "endTimeEstimated": false,
-      "venueId": "john-landes-community-center-library",
-      "venueName": "John Landes Community Center Library",
-      "venueAddress": "2855 Cedar Rd Oceanside CA 92056",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/alzheimers-sd-manteniendo-su-cerebro-saludable",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18697248",
-      "source": "seatgeek",
-      "name": "A Christmas Carol - San Diego",
-      "category": "Theater",
-      "date": "2026-12-09",
-      "startTime": "14:00",
-      "startTimeEstimated": false,
-      "endTime": "16:30",
-      "endTimeEstimated": true,
-      "venueId": "cygnet-theatre",
-      "venueName": "Cygnet Theatre",
-      "venueAddress": "4040 Twiggs Street, San Diego, CA 92110",
-      "area": "San Diego",
-      "lat": 32.7541,
-      "lng": -117.195,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-09-2-pm/18697248",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c10005",
-      "source": "kpbs",
-      "name": "Lamb's Players Theatre Presents 'Fargo North of Normal'",
-      "category": "Theater",
-      "date": "2026-12-09",
-      "startTime": "14:00",
-      "startTimeEstimated": false,
-      "endTime": "16:00",
-      "endTimeEstimated": false,
-      "venueId": "lamb-s-players-theatre",
-      "venueName": "Lamb's Players Theatre",
-      "venueAddress": "1142 Orange Ave. Coronado CA 92118",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/fargo-north-of-normal",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577b0003",
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9930000",
       "source": "kpbs",
       "name": "Escondido’s Ups & Downs Pop-Up Holiday Roller Rink",
       "category": "Christmas",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "startTime": "15:00",
       "startTimeEstimated": false,
       "endTime": "20:00",
@@ -557,841 +235,7 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/escondidos-ups-downs-pop-up-holiday-roller-rink",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c50000",
-      "source": "kpbs",
-      "name": "Viejas Outlet Center Ice Rink",
-      "category": "Family",
-      "date": "2026-12-09",
-      "startTime": "15:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "viejas-outlet-center",
-      "venueName": "Viejas Outlet Center",
-      "venueAddress": "5003 Willows Road Alpine CA 91901",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/viejas-outlet-center-ice-rink-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5bf0002",
-      "source": "kpbs",
-      "name": "Swiss Winter Village at Liberty Station",
-      "category": "Winter Holidays",
-      "date": "2026-12-09",
-      "startTime": "15:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "liberty-station-south-promenade",
-      "venueName": "Liberty Station South Promenade",
-      "venueAddress": "2850 Roosevelt Rd San Diego CA 92106",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/swiss-winter-village-at-liberty-station",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c20001",
-      "source": "kpbs",
-      "name": "Holiday Gondola Cruises with The Gondola Company 2026",
-      "category": "Christmas",
-      "date": "2026-12-09",
-      "startTime": "15:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "gondola-company",
-      "venueName": "The Gondola Company",
-      "venueAddress": "503 Grand Caribe Causeway Coronado CA 92118",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/holiday-gondola-cruises-with-the-gondola-company-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c10000",
-      "source": "kpbs",
-      "name": "Skating by the Sea: The Del's World-Famous Beachfront Ice Rink",
-      "category": "Winter Holidays",
-      "date": "2026-12-09",
-      "startTime": "16:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "hotel-del-coronado",
-      "venueName": "Hotel del Coronado",
-      "venueAddress": "1500 Orange Ave. Coronado CA 92118",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/skating-by-the-sea-the-dels-world-famous-beachfront-ice-rink-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5bf0003",
-      "source": "kpbs",
-      "name": "Mariah Carey’s Holiday Bar at Hard Rock",
-      "category": "Food / Drinks",
-      "date": "2026-12-09",
-      "startTime": "16:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "hard-rock-hotel",
-      "venueName": "Hard Rock Hotel San Diego",
-      "venueAddress": "207 5th Ave. San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/mariah-careys-holiday-bar-at-hard-rock",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577c0000",
-      "source": "kpbs",
-      "name": "Wild Holidays at the San Diego Zoo Safari Park",
-      "category": "Family",
-      "date": "2026-12-09",
-      "startTime": "16:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": false,
-      "venueId": "san-diego-zoo-safari-park",
-      "venueName": "San Diego Zoo Safari Park",
-      "venueAddress": "15500 San Pasqual Valley Rd Escondido CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/wild-holidays-at-the-san-diego-zoo-safari-park-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5be0000",
-      "source": "kpbs",
-      "name": "Holiday Wonderland",
-      "category": "Christmas",
-      "date": "2026-12-09",
-      "startTime": "16:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "petco-park",
-      "venueName": "Petco Park",
-      "venueAddress": "100 Park Blvd, San Diego, CA 92101",
-      "area": "Downtown / East Village",
-      "lat": 32.7076,
-      "lng": -117.157,
-      "estimatedAttendees": 42445,
-      "attendanceSource": "venue-capacity",
-      "tier": "major",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/holiday-wonderland",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a1-e64b-d80a-a1b7-e6dfe6680000",
-      "source": "kpbs",
-      "name": "The California Theatre: Honoring the History. Imagining What's Next.",
-      "category": "Storytelling",
-      "date": "2026-12-09",
-      "startTime": "16:00",
-      "startTimeEstimated": false,
-      "endTime": "18:00",
-      "endTimeEstimated": false,
-      "venueId": "wells-fargo-building",
-      "venueName": "Wells Fargo Building",
-      "venueAddress": "401 B St., Third Floor Patio San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/the-california-theatre-honoring-the-history-imagining-whats-next",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c10001",
-      "source": "kpbs",
-      "name": "Yo Ho Ho-liday Tavern Returns to Margaritaville Hotel San Diego",
-      "category": "Food / Drinks",
-      "date": "2026-12-09",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": false,
-      "venueId": "margaritaville-hotel",
-      "venueName": "Margaritaville Hotel San Diego",
-      "venueAddress": "435 Sixth Avenue San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/yo-ho-ho-liday-tavern-returns-to-margaritaville-hotel-san-diego",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c20000",
-      "source": "kpbs",
-      "name": "Winter Wonderland at Fairmont Grand Del Mar",
-      "category": "Winter Holidays",
-      "date": "2026-12-09",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "fairmont-grand-del-mar",
-      "venueName": "Fairmont Grand Del Mar",
-      "venueAddress": "5300 Grand Del Mar Ct San Diego CA 92130",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/winter-wonderland-at-fairmont-grand-del-mar",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5be0007",
-      "source": "kpbs",
-      "name": "Santa’s Lair – El Sueño Holiday Speakeasy",
-      "category": "Winter Holidays",
-      "date": "2026-12-09",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": false,
-      "venueId": "el-sue-o",
-      "venueName": "El Sueño",
-      "venueAddress": "2836 Juan St San Diego CA 92110",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/santas-lair-el-sueno-holiday-speakeasy",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5bf0000",
-      "source": "kpbs",
-      "name": "Lightscape at San Diego Botanic Garden",
-      "category": "Outdoors",
-      "date": "2026-12-09",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "san-diego-botanic-garden",
-      "venueName": "San Diego Botanic Garden",
-      "venueAddress": "300 Quail Gardens Drive Encinitas CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/lightscape-at-san-diego-botanic-garden-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a1-c7b3-d0f7-afb3-d7f313070000",
-      "source": "kpbs",
-      "name": "Holiday Fundraiser Benefiting Give Kids the World Village at Hilton San Diego Gaslamp Quarter",
-      "category": "Charity",
-      "date": "2026-12-09",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "19:00",
-      "endTimeEstimated": false,
-      "venueId": "hilton-san-diego-gaslamp-quarter",
-      "venueName": "Hilton San Diego Gaslamp Quarter",
-      "venueAddress": "401 K Street San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/holiday-fundraiser-benefiting-give-kids-the-world-village-at-hilton-san-diego-gaslamp-quarter",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-0ee4-df04-aff3-effed6690000",
-      "source": "kpbs",
-      "name": "Hilton San Diego Gaslamp Quarter to Host Fourth Annual Holiday Fundraiser",
-      "category": "Charity",
-      "date": "2026-12-09",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "19:00",
-      "endTimeEstimated": false,
-      "venueId": "hilton-san-diego-gaslamp-quarter",
-      "venueName": "Hilton San Diego Gaslamp Quarter",
-      "venueAddress": "401 K Street San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/hilton-san-diego-gaslamp-quarter-to-host-fourth-annual-holiday-fundraiser",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5be0002",
-      "source": "kpbs",
-      "name": "Buddy’s and The Satin Room: Holiday Pop-Up Bars at Park Hyatt Aviara",
-      "category": "Christmas",
-      "date": "2026-12-09",
-      "startTime": "17:30",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "park-hyatt-aviara-resort-golf-club-spa",
-      "venueName": "Park Hyatt Aviara Resort, Golf Club & Spa",
-      "venueAddress": "7100 Aviara Resort Drive Carlsbad CA 92011",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/buddys-and-the-satin-room-holiday-pop-up-bars-at-park-hyatt-aviara",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c10004",
-      "source": "kpbs",
-      "name": "USS Midway Museum: Jingle Jets 2026",
-      "category": "Family",
-      "date": "2026-12-09",
-      "startTime": "17:30",
-      "startTimeEstimated": false,
-      "endTime": "21:30",
-      "endTimeEstimated": false,
-      "venueId": "uss-midway-museum",
-      "venueName": "USS Midway Museum",
-      "venueAddress": "910 North Harbor Dr. San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/uss-midway-museum-jingle-jets-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "luma-https luma com 8dwedum6",
-      "source": "luma",
-      "name": "Sew Your Own Holiday Stocking",
-      "category": "Community & Culture",
-      "date": "2026-12-09",
-      "startTime": "18:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": false,
-      "venueId": "611-beech-st",
-      "venueName": "611 Beech St",
-      "venueAddress": "611 Beech St, San Diego, California",
-      "area": "San Diego",
-      "lat": 32.7208201,
-      "lng": -117.1590001,
-      "estimatedAttendees": 150,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://luma.com/8dwedum6",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a1-d10f-d0f7-afb3-d57fae070000",
-      "source": "kpbs",
-      "name": "Emerging Creatives: Explore — An Evening of Networking at Visions Museum of Textile Art",
-      "category": "Arts",
-      "date": "2026-12-09",
-      "startTime": "18:00",
-      "startTimeEstimated": false,
-      "endTime": "19:40",
-      "endTimeEstimated": false,
-      "venueId": "visions-museum-of-textile-art",
-      "venueName": "Visions Museum of Textile Art",
-      "venueAddress": "2825 Dewey Road, Suite 100  San Diego CA 92106",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/emerging-creatives-explore-an-evening-of-networking-at-visions-museum-of-textile-art",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18554662",
-      "source": "seatgeek",
-      "name": "Topeka Scarecrows at Oceanside Shock",
-      "category": "Minor League Hockey",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": true,
-      "venueId": "frontwave-arena",
-      "venueName": "Frontwave Arena",
-      "venueAddress": "3475 Hero Dr, Oceanside, CA 92056",
-      "area": "Carlsbad / Oceanside Border",
-      "lat": 33.2073,
-      "lng": -117.315,
-      "estimatedAttendees": 7500,
-      "attendanceSource": "venue-capacity",
-      "tier": "major",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/oceanside-shock-tickets/minor-league-hockey/2026-12-09-7-pm/18554662",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18360144",
-      "source": "seatgeek",
-      "name": "Calgary Wranglers at San Diego Gulls",
-      "category": "Minor League Hockey",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": true,
-      "venueId": "pechanga-arena",
-      "venueName": "Pechanga Arena San Diego",
-      "venueAddress": "3500 Sports Arena Blvd, San Diego, CA 92110",
-      "area": "Midway District",
-      "lat": 32.7553,
-      "lng": -117.212,
-      "estimatedAttendees": 14500,
-      "attendanceSource": "venue-capacity",
-      "tier": "major",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/san-diego-gulls-tickets/minor-league-hockey/2026-12-09-7-pm/18360144",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18742853",
-      "source": "seatgeek",
-      "name": "Ebenezer Scrooges BIG San Diego Christmas Show",
-      "category": "Theater",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "21:30",
-      "endTimeEstimated": true,
-      "venueId": "sheryl-and-harvey-white-theatre-at-the-old-globe",
-      "venueName": "The Sheryl and Harvey White Theatre at The Old Globe",
-      "venueAddress": "1362 Old Globe Way, San Diego, CA 92101",
-      "area": "San Diego",
-      "lat": 32.7328,
-      "lng": -117.152,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-09-7-pm/18742853",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18865151",
-      "source": "seatgeek",
-      "name": "How the Grinch Stole Christmas - Film",
-      "category": "Film",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": true,
-      "venueId": "old-globe-theatre",
-      "venueName": "The Old Globe Theatre",
-      "venueAddress": "1363 Old Globe Way, San Diego, CA 92101",
-      "area": "San Diego",
-      "lat": 32.7322,
-      "lng": -117.152,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-09-7-pm/18865151",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-5a75-d5d2-a5e3-dff7f5c00001",
-      "source": "kpbs",
-      "name": "Christmas at the Guild",
-      "category": "Christmas",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": false,
-      "venueId": "guild-hotel",
-      "venueName": "The Guild Hotel",
-      "venueAddress": "500 W. Broadway San Diego CA 92101",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/christmas-at-the-guild",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-4edf-d5d2-a5e3-dfffa25b0002",
-      "source": "kpbs",
-      "name": "Holiday Shows at Cygnet Theatre",
-      "category": "Winter Holidays",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "joan-and-irwin-jacobs-performing-arts-center",
-      "venueName": "The Joan and Irwin Jacobs Performing Arts Center",
-      "venueAddress": "2880 Roosevelt Rd San Diego CA 92106",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/ongoing/holiday-shows-at-cygnet-theatre-2026",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-0a92-de8b-a3aa-efd3d3e30000",
-      "source": "kpbs",
-      "name": "WEDS@7 Aiyun Huang, percussion, performs Yedegari, Lou, and Reynolds",
-      "category": "Arts",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": false,
-      "venueId": "conrad-prebys-music-center-experimental-theater",
-      "venueName": "Conrad Prebys Music Center - Experimental Theater",
-      "venueAddress": "9410 Russell Lane #0099 La Jolla CA 92093",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/weds-7-aiyun-huang-percussion-performs-yedegari-lou-and-reynolds",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a1-f0d4-d380-adf1-f8fcd0550000",
-      "source": "kpbs",
-      "name": "Merry & Mindful: Ornament Workshop + Sound Bath San Diego",
-      "category": "Health & Wellness",
-      "date": "2026-12-09",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "meditation-nook",
-      "venueName": "The Meditation Nook",
-      "venueAddress": "4710 Ruffner St, Suite C San Diego CA 92111",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/merry-mindful-ornament-workshop-sound-bath-san-diego",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18794683",
-      "source": "seatgeek",
-      "name": "Irish Christmas In America",
-      "category": "Concert",
-      "date": "2026-12-09",
-      "startTime": "19:30",
-      "startTimeEstimated": false,
-      "endTime": "22:30",
-      "endTimeEstimated": true,
-      "venueId": "california-center-for-the-arts-escondido",
-      "venueName": "California Center for the Arts - Escondido",
-      "venueAddress": "340 N Escondido Blvd, Escondido, CA 92025",
-      "area": "Escondido",
-      "lat": 33.1228,
-      "lng": -117.085,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/irish-christmas-in-america-tickets/escondido-california-california-center-for-the-arts-escondido-2026-12-09-7-30-pm/concert/18794683",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18584807",
-      "source": "seatgeek",
-      "name": "Cirque Musica Holiday Wonderland - Escondido",
-      "category": "Circus",
-      "date": "2026-12-09",
-      "startTime": "19:30",
-      "startTimeEstimated": false,
-      "endTime": "22:30",
-      "endTimeEstimated": true,
-      "venueId": "california-center-for-the-arts-escondido",
-      "venueName": "California Center for the Arts - Escondido",
-      "venueAddress": "340 N Escondido Blvd, Escondido, CA 92025",
-      "area": "Escondido",
-      "lat": 33.1228,
-      "lng": -117.085,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/cirque-musica-holiday-wonderland-tickets/circus/2026-12-09-7-30-pm/18584807",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-13b0-d104-a3ff-9fb4fcea0000",
-      "source": "kpbs",
-      "name": "Ensemble Correspondances: 'Bach's Early Cantatas'",
-      "category": "Classical",
-      "date": "2026-12-09",
-      "startTime": "19:30",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "san-dieguito-united-methodist-church",
-      "venueName": "San Dieguito United Methodist Church",
-      "venueAddress": "170 Calle Magdalena Encinitas CA 92024",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/09/ensemble-correspondances-bachs-early-cantatas",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18634347",
-      "source": "seatgeek",
-      "name": "Cannons",
-      "category": "Concert",
-      "date": "2026-12-09",
-      "startTime": "20:00",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": true,
-      "venueId": "the-sound-del-mar",
-      "venueName": "The Sound at Del Mar",
-      "venueAddress": "2260 Jimmy Durante Blvd, Del Mar, CA 92014",
-      "area": "North County Coastal",
-      "lat": 32.9758,
-      "lng": -117.258,
-      "estimatedAttendees": 1900,
-      "attendanceSource": "venue-capacity",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/cannons-tickets/del-mar-california-the-sound-del-mar-2026-12-09-8-pm/concert/18634347",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18662884",
-      "source": "seatgeek",
-      "name": "Labiahead with Lena Hall, Charlene Kaye, Meg Toohey (21+)",
-      "category": "Concert",
-      "date": "2026-12-09",
-      "startTime": "20:00",
-      "startTimeEstimated": false,
-      "endTime": "23:00",
-      "endTimeEstimated": true,
-      "venueId": "music-box",
-      "venueName": "Music Box",
-      "venueAddress": "1337 India St, San Diego, CA 92101",
-      "area": "Downtown / Little Italy",
-      "lat": 32.7194,
-      "lng": -117.168,
-      "estimatedAttendees": 700,
-      "attendanceSource": "venue-capacity",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/labiahead-tickets/san-diego-california-music-box-san-diego-2026-12-09-8-pm/concert/18662884",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18792923",
-      "source": "seatgeek",
-      "name": "Ruby Haunt",
-      "category": "Concert",
-      "date": "2026-12-09",
-      "startTime": "20:30",
-      "startTimeEstimated": false,
-      "endTime": "23:30",
-      "endTimeEstimated": true,
-      "venueId": "the-casbah",
-      "venueName": "The Casbah",
-      "venueAddress": "2501 Kettner Blvd, San Diego, CA 92101",
-      "area": "Middletown / Little Italy",
-      "lat": 32.7303,
-      "lng": -117.172,
-      "estimatedAttendees": 200,
-      "attendanceSource": "venue-capacity",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/ruby-haunt-tickets/san-diego-california-the-casbah-san-diego-2026-12-09-8-30-pm/concert/18792923",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-5029-d5d2-a5e3-d5ab38040001",
@@ -1417,7 +261,31 @@
       "url": "https://www.kpbs.org/events/ongoing/garibaldi-features-sip-savor-france-menu-this-december",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "kpbs-000001a2-5e52-d5d2-a5e3-dff3b9950000",
+      "source": "kpbs",
+      "name": "Wild Holidays at the San Diego Zoo Safari Park",
+      "category": "Family",
+      "date": "2026-12-10",
+      "startTime": "16:00",
+      "startTimeEstimated": false,
+      "endTime": "20:00",
+      "endTimeEstimated": false,
+      "venueId": "san-diego-zoo-safari-park",
+      "venueName": "San Diego Zoo Safari Park",
+      "venueAddress": "15500 San Pasqual Valley Rd Escondido CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.kpbs.org/events/ongoing/wild-holidays-at-the-san-diego-zoo-safari-park-2026",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a1-c6b2-d5a3-a9f7-c7ba834a0002",
@@ -1443,7 +311,7 @@
       "url": "https://www.kpbs.org/events/2026/12/10/hillcrest-taste-n-tinis",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18658082",
@@ -1469,7 +337,7 @@
       "url": "https://seatgeek.com/uc-san-diego-tritons-womens-basketball-tickets/ncaa-womens-basketball/2026-12-10-6-pm/18658082",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com lqzyew4z",
@@ -1495,7 +363,7 @@
       "url": "https://luma.com/lqzyew4z",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-4359-d385-afe2-e35d17fc0000",
@@ -1521,7 +389,7 @@
       "url": "https://www.kpbs.org/events/2026/12/10/san-diego-ramen-festival",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com workshop bp3e",
@@ -1547,7 +415,7 @@
       "url": "https://luma.com/workshop-bp3e",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com reading 7gff",
@@ -1573,33 +441,7 @@
       "url": "https://luma.com/reading-7gff",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18818317",
-      "source": "seatgeek",
-      "name": "Long Beach Dub Allstars",
-      "category": "Concert",
-      "date": "2026-12-10",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": true,
-      "venueId": "holding-company",
-      "venueName": "The Holding Company",
-      "venueAddress": "221 E 4th St, San Diego, CA 92107",
-      "area": "San Diego",
-      "lat": 32.68018,
-      "lng": -117.105896,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/long-beach-dub-allstars-tickets/san-diego-california-the-holding-company-2-2026-12-10-7-pm/concert/18818317",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18741774",
@@ -1625,7 +467,33 @@
       "url": "https://seatgeek.com/geoffrey-asmus-tickets/comedy/2026-12-10-7-pm/18741774",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18818317",
+      "source": "seatgeek",
+      "name": "Long Beach Dub Allstars",
+      "category": "Concert",
+      "date": "2026-12-10",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "22:00",
+      "endTimeEstimated": true,
+      "venueId": "holding-company",
+      "venueName": "The Holding Company",
+      "venueAddress": "221 E 4th St, San Diego, CA 92107",
+      "area": "San Diego",
+      "lat": 32.68018,
+      "lng": -117.105896,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/long-beach-dub-allstars-tickets/san-diego-california-the-holding-company-2-2026-12-10-7-pm/concert/18818317",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18831667",
@@ -1651,7 +519,7 @@
       "url": "https://seatgeek.com/lavell-crawford-tickets/comedy/2026-12-10-7-pm/18831667",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18115331",
@@ -1677,33 +545,7 @@
       "url": "https://seatgeek.com/derrick-stroup-tickets/comedy/2026-12-10-7-pm/18115331",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18697252",
-      "source": "seatgeek",
-      "name": "A Christmas Carol - San Diego",
-      "category": "Theater",
-      "date": "2026-12-10",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "21:30",
-      "endTimeEstimated": true,
-      "venueId": "cygnet-theatre",
-      "venueName": "Cygnet Theatre",
-      "venueAddress": "4040 Twiggs Street, San Diego, CA 92110",
-      "area": "San Diego",
-      "lat": 32.7541,
-      "lng": -117.195,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-10-7-pm/18697252",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18865150",
@@ -1729,7 +571,7 @@
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-10-7-pm/18865150",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18742858",
@@ -1755,7 +597,33 @@
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-10-7-pm/18742858",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18697252",
+      "source": "seatgeek",
+      "name": "A Christmas Carol - San Diego",
+      "category": "Theater",
+      "date": "2026-12-10",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "21:30",
+      "endTimeEstimated": true,
+      "venueId": "cygnet-theatre",
+      "venueName": "Cygnet Theatre",
+      "venueAddress": "4040 Twiggs Street, San Diego, CA 92110",
+      "area": "San Diego",
+      "lat": 32.7541,
+      "lng": -117.195,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-10-7-pm/18697252",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18390213",
@@ -1781,7 +649,7 @@
       "url": "https://seatgeek.com/hudson-westbrook-tickets/oceanside-california-frontwave-arena-2026-12-10-7-pm/concert/18390213",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18851300",
@@ -1807,7 +675,7 @@
       "url": "https://seatgeek.com/janine-harouni-tickets/comedy/2026-12-10-7-pm/18851300",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18280980",
@@ -1833,7 +701,7 @@
       "url": "https://seatgeek.com/david-bisbal-tickets/el-cajon-california-the-magnolia-1-2026-12-10-7-pm/concert/18280980",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-5029-d5d2-a5e3-d5ab38010001",
@@ -1859,7 +727,7 @@
       "url": "https://www.kpbs.org/events/ongoing/harbor-lights-dinner-cruise",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18613191",
@@ -1885,7 +753,7 @@
       "url": "https://seatgeek.com/keenan-trevon-tickets/san-diego-california-voodoo-room-at-the-house-of-blues-san-diego-2-2026-12-10-8-pm/concert/18613191",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18668640",
@@ -1911,7 +779,7 @@
       "url": "https://seatgeek.com/jd-mcpherson-tickets/solana-beach-california-belly-up-tavern-2026-12-10-8-pm/concert/18668640",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18655996",
@@ -1937,7 +805,7 @@
       "url": "https://seatgeek.com/jo-koy-tickets/comedy/2026-12-10-8-pm/18655996",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18396804",
@@ -1963,7 +831,7 @@
       "url": "https://seatgeek.com/buck-meek-tickets/san-diego-california-the-casbah-san-diego-2026-12-10-8-30-pm/concert/18396804",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 10 champion ballroom academy social danc",
@@ -1984,38 +852,13 @@
       "estimatedAttendees": 250,
       "attendanceSource": "estimated",
       "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
+      "status": "cancelled",
+      "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.championballroom.com/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "ge-2026 12 11 waterfront park random acts of kindne",
-      "source": "google-events",
-      "name": "Random Acts of Kindness Spree",
-      "category": "Festivals & Entertainment",
-      "date": "2026-12-11",
-      "startTime": "11:00",
-      "startTimeEstimated": false,
-      "endTime": "14:00",
-      "endTimeEstimated": true,
-      "venueId": "waterfront-park",
-      "venueName": "Waterfront Park",
-      "venueAddress": "1600 Pacific Hwy, San Diego, CA 92101",
-      "area": "Downtown / Little Italy",
-      "lat": 32.7219,
-      "lng": -117.1722,
-      "estimatedAttendees": 15000,
-      "attendanceSource": "venue-capacity",
-      "tier": "major",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.eventbrite.com/e/1996852942906?aff=ebdiglgoogleliveevents",
-      "previousStartTime": "13:00",
-      "previousEndTime": "16:00",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
+      "cancelledAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 waterfront park the san diego shuffle",
@@ -2039,8 +882,35 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
+    },
+    {
+      "id": "ge-2026 12 11 waterfront park random acts of kindne",
+      "source": "google-events",
+      "name": "Random Acts of Kindness Spree",
+      "category": "Festivals & Entertainment",
+      "date": "2026-12-11",
+      "startTime": "13:00",
+      "startTimeEstimated": false,
+      "endTime": "16:00",
+      "endTimeEstimated": true,
+      "venueId": "waterfront-park",
+      "venueName": "Waterfront Park",
+      "venueAddress": "1600 Pacific Hwy, San Diego, CA 92101",
+      "area": "Downtown / Little Italy",
+      "lat": 32.7219,
+      "lng": -117.1722,
+      "estimatedAttendees": 15000,
+      "attendanceSource": "venue-capacity",
+      "tier": "major",
+      "status": "updated",
+      "cancelReason": null,
+      "url": "https://www.eventbrite.com/e/1996852943909?aff=ebdiglgoogleliveevents",
+      "previousStartTime": "11:00",
+      "previousEndTime": "14:00",
+      "updatedAt": "2026-12-10T08:56:28.642Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-1418-d1cf-afa2-549a5f950000",
@@ -2066,7 +936,7 @@
       "url": "https://www.kpbs.org/events/2026/12/11/frozen-afternoon-with-elsa-amp-anna",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-152f-d886-abab-fdafe24c0000",
@@ -2092,7 +962,7 @@
       "url": "https://www.kpbs.org/events/ongoing/coastal-christmas-returns-to-del-mar-fairgrounds-this-winter-season",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-4edf-d5d2-a5e3-dfffa25e0003",
@@ -2118,7 +988,7 @@
       "url": "https://www.kpbs.org/events/ongoing/north-pole-limited-holiday-train-ride",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 art scene west painting party with ar",
@@ -2142,7 +1012,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.facebook.com/events/art-scene-west-803-west-harbor-drive-san-diego-ca-92101-us/painting-party-with-art-scene-west/1791273668755461/",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -2169,12 +1039,12 @@
       "url": "https://seatgeek.com/atomic-groove-tickets/solana-beach-california-belly-up-tavern-2026-12-11-5-30-pm/concert/18842626",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 subterranean coffee christmas ugly sw",
       "source": "google-events",
-      "name": "Christmas Ugly Sweater Party & Holiday Night Markets",
+      "name": "Christmas Ugly Sweater Party & Holiday Mini Market",
       "category": "Local Event",
       "date": "2026-12-11",
       "startTime": "17:30",
@@ -2195,7 +1065,7 @@
       "url": "https://www.facebook.com/events/subterranean-coffee-boutique-3764-30th-street-san-diego-ca-92104-us/christmas-ugly-sweater-party-holiday-mini-market-north-park-san-diego/1031851383259578/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18843831",
@@ -2221,7 +1091,7 @@
       "url": "https://seatgeek.com/the-happy-return-tickets/san-diego-california-quartyard-2026-12-11-6-pm/concert/18843831",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18485579",
@@ -2247,7 +1117,7 @@
       "url": "https://seatgeek.com/the-string-cheese-incident-tickets/del-mar-california-the-sound-del-mar-2026-12-11-6-14-pm/concert/18485579",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18551792",
@@ -2273,7 +1143,7 @@
       "url": "https://seatgeek.com/stephen-lynch-tickets/comedy/2026-12-11-6-30-pm/18551792",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18578216",
@@ -2299,7 +1169,7 @@
       "url": "https://seatgeek.com/san-diego-toreros-mens-basketball-tickets/ncaa-basketball/2026-12-11-6-30-pm/18578216",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18727702",
@@ -2325,7 +1195,7 @@
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-tickets/theater/2026-12-11-7-pm/18727702",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18528197",
@@ -2351,7 +1221,7 @@
       "url": "https://seatgeek.com/yung-gravy-tickets/san-diego-california-house-of-blues-san-diego-2026-12-11-7-pm/concert/18528197",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18589464",
@@ -2377,7 +1247,7 @@
       "url": "https://seatgeek.com/san-diego-state-aztecs-mens-basketball-tickets/ncaa-basketball/2026-12-11-7-pm/18589464",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18741771",
@@ -2403,7 +1273,7 @@
       "url": "https://seatgeek.com/geoffrey-asmus-tickets/comedy/2026-12-11-7-pm/18741771",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18542075",
@@ -2429,59 +1299,7 @@
       "url": "https://seatgeek.com/san-diego-clippers-tickets/nba-g-league/2026-12-11-7-pm/18542075",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18853963",
-      "source": "seatgeek",
-      "name": "Strung Out",
-      "category": "Concert",
-      "date": "2026-12-11",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": true,
-      "venueId": "holding-company",
-      "venueName": "The Holding Company",
-      "venueAddress": "221 E 4th St, San Diego, CA 92107",
-      "area": "San Diego",
-      "lat": 32.68018,
-      "lng": -117.105896,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/strung-out-tickets/san-diego-california-the-holding-company-2-2026-12-11-7-pm/concert/18853963",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18697255",
-      "source": "seatgeek",
-      "name": "A Christmas Carol - San Diego",
-      "category": "Theater",
-      "date": "2026-12-11",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "21:30",
-      "endTimeEstimated": true,
-      "venueId": "cygnet-theatre",
-      "venueName": "Cygnet Theatre",
-      "venueAddress": "4040 Twiggs Street, San Diego, CA 92110",
-      "area": "San Diego",
-      "lat": 32.7541,
-      "lng": -117.195,
-      "estimatedAttendees": 300,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-11-7-pm/18697255",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18742859",
@@ -2507,7 +1325,59 @@
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-11-7-pm/18742859",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18697255",
+      "source": "seatgeek",
+      "name": "A Christmas Carol - San Diego",
+      "category": "Theater",
+      "date": "2026-12-11",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "21:30",
+      "endTimeEstimated": true,
+      "venueId": "cygnet-theatre",
+      "venueName": "Cygnet Theatre",
+      "venueAddress": "4040 Twiggs Street, San Diego, CA 92110",
+      "area": "San Diego",
+      "lat": 32.7541,
+      "lng": -117.195,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-11-7-pm/18697255",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18853963",
+      "source": "seatgeek",
+      "name": "Strung Out",
+      "category": "Concert",
+      "date": "2026-12-11",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "22:00",
+      "endTimeEstimated": true,
+      "venueId": "holding-company",
+      "venueName": "The Holding Company",
+      "venueAddress": "221 E 4th St, San Diego, CA 92107",
+      "area": "San Diego",
+      "lat": 32.68018,
+      "lng": -117.105896,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/strung-out-tickets/san-diego-california-the-holding-company-2-2026-12-11-7-pm/concert/18853963",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18619074",
@@ -2533,7 +1403,7 @@
       "url": "https://seatgeek.com/niko-rubio-tickets/san-diego-california-voodoo-room-at-the-house-of-blues-san-diego-2-2026-12-11-7-pm/concert/18619074",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a1-17e1-d339-abbf-fffd09130000",
@@ -2559,7 +1429,7 @@
       "url": "https://www.kpbs.org/events/ongoing/the-nutcracker-presented-by-the-san-diego-civic-youth-ballet",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18758185",
@@ -2585,7 +1455,7 @@
       "url": "https://seatgeek.com/storm-large-tickets/escondido-california-california-center-for-the-arts-escondido-2026-12-11-7-30-pm/concert/18758185",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18604851",
@@ -2611,7 +1481,33 @@
       "url": "https://seatgeek.com/san-diego-symphony-tickets/orchestral/2026-12-11-7-30-pm/18604851",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 11 san diego dance headquarters dance di",
+      "source": "google-events",
+      "name": "Dance Diego – West Coast Swing Dance",
+      "category": "Local Event",
+      "date": "2026-12-11",
+      "startTime": "19:30",
+      "startTimeEstimated": false,
+      "endTime": "22:30",
+      "endTimeEstimated": true,
+      "venueId": "san-diego-dance-headquarters",
+      "venueName": "San Diego Dance Headquarters",
+      "venueAddress": "San Diego Dance Headquarters, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": null,
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-5713-da3d-a3af-7f7f29c60000",
@@ -2637,7 +1533,7 @@
       "url": "https://www.kpbs.org/events/2026/12/11/storm-larges-holiday-ordeal",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a1-c760-d638-afff-cf7ccd250000",
@@ -2663,32 +1559,7 @@
       "url": "https://www.kpbs.org/events/ongoing/carols-by-candlelight-returns-with-beloved-37th-annual-country-christmas-concerts",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "ge-2026 12 11 san diego dance headquarters dance di",
-      "source": "google-events",
-      "name": "Dance Diego – West Coast Swing Dance",
-      "category": "Local Event",
-      "date": "2026-12-11",
-      "startTime": "19:30",
-      "startTimeEstimated": false,
-      "endTime": "22:30",
-      "endTimeEstimated": true,
-      "venueId": "san-diego-dance-headquarters",
-      "venueName": "San Diego Dance Headquarters",
-      "venueAddress": "San Diego Dance Headquarters, San Diego, CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "cancelled",
-      "cancelReason": "Removed from schedule at 6:00 AM verification",
-      "url": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
-      "cancelledAt": "2026-12-09T21:39:17.444Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18851303",
@@ -2714,7 +1585,7 @@
       "url": "https://seatgeek.com/rachel-williams-tickets/comedy/2026-12-11-8-pm/18851303",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18700629",
@@ -2740,7 +1611,7 @@
       "url": "https://seatgeek.com/interpol-tickets/san-diego-california-soma-san-diego-2026-12-11-8-pm/concert/18700629",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 finest city improv deep dish",
@@ -2764,7 +1635,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.crowdwork.com/e/deep-dish?date=2026-12-11T20:00:00",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -2789,7 +1660,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.eventbrite.com/cc/san-diego-summer-day-and-night-pool-parties-4176293",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -2816,7 +1687,7 @@
       "url": "https://seatgeek.com/swervedriver-tickets/san-diego-california-the-casbah-san-diego-2026-12-11-8-30-pm/concert/18652878",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 tango del rey salsa bachata social wi",
@@ -2837,12 +1708,13 @@
       "estimatedAttendees": 250,
       "attendanceSource": "estimated",
       "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
+      "status": "cancelled",
+      "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://getbailar.com/es/events/salsa-bachata-friday-san-diego-ca-2026-12-11-2",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
+      "cancelledAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18659490",
@@ -2868,7 +1740,7 @@
       "url": "https://seatgeek.com/the-jayhawks-tickets/solana-beach-california-belly-up-tavern-2026-12-11-9-pm/concert/18659490",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18586130",
@@ -2894,7 +1766,7 @@
       "url": "https://seatgeek.com/los-cuates-de-sinaloa-tickets/san-diego-california-blue-agave-nightclub-2026-12-11-9-pm/concert/18586130",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18988622",
@@ -2920,7 +1792,7 @@
       "url": "https://seatgeek.com/sam-binga-tickets/san-diego-california-3oz-dive-club-2026-12-11-9-pm/concert/18988622",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18883877",
@@ -2946,7 +1818,7 @@
       "url": "https://seatgeek.com/klub-nocturno-tickets/san-diego-california-music-box-san-diego-2026-12-11-9-pm/concert/18883877",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 good night john boy santa s naughty c",
@@ -2972,7 +1844,7 @@
       "url": "https://www.eventbrite.com/e/2004315727295?aff=ebdiglgoogleliveevents",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 double deuce drink ride sing and danc",
@@ -2998,7 +1870,7 @@
       "url": "https://gaslamp.org/news/events/drink-ride-sing-dance-bar-tour/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 vin de syrah drink mingle and dance c",
@@ -3022,7 +1894,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.facebook.com/events/vin-de-syrah-nightclub-901-fifth-avenue-san-diego-ca-92101-us/san-diego-drink-mingle-and-dance-club-tour-4-clubs-included/1013510405126080/",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -3047,8 +1919,32 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
+    },
+    {
+      "id": "ge-2026 12 11 f6ix now f6ix fridays naughty vs nice",
+      "source": "google-events",
+      "name": "Now F6ix Fridays: Naughty vs Nice",
+      "category": "Local Event",
+      "date": "2026-12-11",
+      "startTime": "21:30",
+      "startTimeEstimated": false,
+      "endTime": "00:30",
+      "endTimeEstimated": true,
+      "venueId": "f6ix",
+      "venueName": "F6ix",
+      "venueAddress": "F6ix, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18858210",
@@ -3074,7 +1970,7 @@
       "url": "https://seatgeek.com/marie-vaunt-tickets/san-diego-california-nova-sd-2026-12-11-10-pm/concert/18858210",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18936479",
@@ -3100,7 +1996,7 @@
       "url": "https://seatgeek.com/mashbit-tickets/san-diego-california-spin-nightclub-san-diego-2026-12-11-10-pm/concert/18936479",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 mic drop comedy a drunken night out",
@@ -3126,7 +2022,7 @@
       "url": null,
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 11 sevilla nightclub of latin nights",
@@ -3150,7 +2046,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.eventbrite.com/e/1721734567439?aff=ebdiglgoogleliveevents",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -3175,7 +2071,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -3202,7 +2098,7 @@
       "url": "https://www.kpbs.org/events/2026/12/12/2026-san-diego-santa-run",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18308507",
@@ -3228,7 +2124,7 @@
       "url": "https://seatgeek.com/san-diego-symphony-kids-tickets/orchestral/2026-12-12-10-am/18308507",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a1-8366-d334-a3e1-8b7e25e40000",
@@ -3254,7 +2150,7 @@
       "url": "https://www.kpbs.org/events/ongoing/makers-arcade-holiday-fair-2026",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18646407",
@@ -3280,7 +2176,7 @@
       "url": "https://seatgeek.com/san-diego-toreros-womens-basketball-tickets/ncaa-womens-basketball/2026-12-12-11-am/18646407",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 12 national city chamber of commerce com",
@@ -3303,10 +2199,37 @@
       "tier": "hotspot",
       "status": "active",
       "cancelReason": null,
-      "url": "https://www.facebook.com/NationalCityChamber/posts/the-countdown-is-onthe-national-city-community-market-kicks-off-saturday-may-30t/1371697414999481/",
+      "url": "https://www.facebook.com/groups/1398215937720063/posts/2140081683533481/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 12 mic drop comedy die hard a christmas ",
+      "source": "google-events",
+      "name": "Die Hard: A Christmas Brunch",
+      "category": "Comedy",
+      "date": "2026-12-12",
+      "startTime": "11:00",
+      "startTimeEstimated": false,
+      "endTime": "14:00",
+      "endTimeEstimated": true,
+      "venueId": "mic-drop-comedy",
+      "venueName": "Mic Drop Comedy",
+      "venueAddress": "8878 Clairemont Mesa Blvd, San Diego, CA 92123",
+      "area": "Kearny Mesa",
+      "lat": 32.8327,
+      "lng": -117.1369,
+      "estimatedAttendees": 300,
+      "attendanceSource": "venue-capacity",
+      "tier": "hotspot",
+      "status": "updated",
+      "cancelReason": null,
+      "url": "https://nightify.me/fr/event/650476/die-hard-a-christmas-brunch",
+      "previousStartTime": "13:00",
+      "previousEndTime": "16:00",
+      "updatedAt": "2026-12-10T08:56:28.642Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-13ee-defc-a5b7-ffef584d0001",
@@ -3332,7 +2255,7 @@
       "url": "https://www.kpbs.org/events/ongoing/santas-storytime-brunch",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-2d75-d484-a9eb-6dff35700000",
@@ -3358,7 +2281,7 @@
       "url": "https://www.kpbs.org/events/ongoing/chula-vista-winter-magic",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com yj47i5mt",
@@ -3384,7 +2307,7 @@
       "url": "https://luma.com/yj47i5mt",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com svmld55q",
@@ -3410,33 +2333,7 @@
       "url": "https://luma.com/svmld55q",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "kpbs-000001a2-1434-d104-a3ff-9d3406840000",
-      "source": "kpbs",
-      "name": "Holiday in La Mesa Village",
-      "category": "Family",
-      "date": "2026-12-12",
-      "startTime": "12:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": false,
-      "venueId": "downtown-la-mesa",
-      "venueName": "Downtown La Mesa",
-      "venueAddress": "La Mesa Blvd. and Spring St.  La Mesa CA 91941",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.kpbs.org/events/2026/12/12/holiday-in-la-mesa-village",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-5847-d385-afe2-f95f6c750000",
@@ -3462,7 +2359,33 @@
       "url": "https://www.kpbs.org/events/2026/12/12/north-park-winter-fair",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "kpbs-000001a2-1434-d104-a3ff-9d3406840000",
+      "source": "kpbs",
+      "name": "Holiday in La Mesa Village",
+      "category": "Family",
+      "date": "2026-12-12",
+      "startTime": "12:00",
+      "startTimeEstimated": false,
+      "endTime": "21:00",
+      "endTimeEstimated": false,
+      "venueId": "downtown-la-mesa",
+      "venueName": "Downtown La Mesa",
+      "venueAddress": "La Mesa Blvd. and Spring St.  La Mesa CA 91941",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.kpbs.org/events/2026/12/12/holiday-in-la-mesa-village",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-4edf-d5d2-a5e3-dfffa25a0000",
@@ -3488,33 +2411,7 @@
       "url": "https://www.kpbs.org/events/ongoing/ramona-wineries-holiday-wine-trail-2026",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "ge-2026 12 12 mic drop comedy die hard a christmas ",
-      "source": "google-events",
-      "name": "Die Hard: A Christmas Brunch",
-      "category": "Comedy",
-      "date": "2026-12-12",
-      "startTime": "13:00",
-      "startTimeEstimated": false,
-      "endTime": "16:00",
-      "endTimeEstimated": true,
-      "venueId": "mic-drop-comedy",
-      "venueName": "Mic Drop Comedy",
-      "venueAddress": "8878 Clairemont Mesa Blvd, San Diego, CA 92123",
-      "area": "Kearny Mesa",
-      "lat": 32.8327,
-      "lng": -117.1369,
-      "estimatedAttendees": 300,
-      "attendanceSource": "venue-capacity",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://www.eventbrite.com/e/2005065669392?aff=ebdiglgoogleliveevents",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 12 art scene west saturday 12 12 at 1pm",
@@ -3535,12 +2432,13 @@
       "estimatedAttendees": 250,
       "attendanceSource": "estimated",
       "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
+      "status": "cancelled",
+      "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.artscenewest.com/painting-events-san-diego/p/paintingparty/san-diego-painting",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
+      "cancelledAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18865157",
@@ -3566,7 +2464,7 @@
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-12-2-pm/18865157",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18779094",
@@ -3592,7 +2490,7 @@
       "url": "https://seatgeek.com/the-nutcracker-tickets/dance/2026-12-12-2-pm/18779094",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18697256",
@@ -3618,7 +2516,7 @@
       "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-12-2-pm/18697256",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18742862",
@@ -3644,7 +2542,7 @@
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-12-2-pm/18742862",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18844247",
@@ -3670,7 +2568,33 @@
       "url": "https://seatgeek.com/terry-fator-tickets/comedy/2026-12-12-5-pm/18844247",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 12 tidal boat parade dinner",
+      "source": "google-events",
+      "name": "Boat Parade Dinner",
+      "category": "Local Event",
+      "date": "2026-12-12",
+      "startTime": "17:00",
+      "startTimeEstimated": false,
+      "endTime": "20:00",
+      "endTimeEstimated": true,
+      "venueId": "tidal",
+      "venueName": "Tidal",
+      "venueAddress": "Tidal, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.instagram.com/_b/reel/DfiZ-K8pOls/",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-571e-d418-a1ef-57bfbecb0000",
@@ -3696,32 +2620,7 @@
       "url": "https://www.kpbs.org/events/ongoing/escondido-holiday-festival",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "ge-2026 12 12 tidal boat parade dinner",
-      "source": "google-events",
-      "name": "Boat Parade Dinner",
-      "category": "Local Event",
-      "date": "2026-12-12",
-      "startTime": "17:00",
-      "startTimeEstimated": false,
-      "endTime": "20:00",
-      "endTimeEstimated": true,
-      "venueId": "tidal",
-      "venueName": "Tidal",
-      "venueAddress": "Tidal, San Diego, CA",
-      "area": "San Diego",
-      "lat": null,
-      "lng": null,
-      "estimatedAttendees": 250,
-      "attendanceSource": "estimated",
-      "tier": "hotspot",
-      "status": "cancelled",
-      "cancelReason": "Removed from schedule at 6:00 AM verification",
-      "url": "https://www.instagram.com/_b/reel/DfiZ-K8pOls/",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
-      "cancelledAt": "2026-12-09T21:39:17.444Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-143c-df04-aff3-f7befb060000",
@@ -3747,7 +2646,7 @@
       "url": "https://www.kpbs.org/events/2026/12/12/mission-bay-parade-of-lights",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18604849",
@@ -3773,7 +2672,7 @@
       "url": "https://seatgeek.com/home-alone-in-concert-tickets/orchestral/2026-12-12-6-pm/18604849",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18843826",
@@ -3799,33 +2698,7 @@
       "url": "https://seatgeek.com/harbour-tickets/san-diego-california-quartyard-2026-12-12-6-pm/concert/18843826",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18583448",
-      "source": "seatgeek",
-      "name": "Stanton University Fighting Elks at UC San Diego Tritons Mens Basketball",
-      "category": "Ncaa Basketball",
-      "date": "2026-12-12",
-      "startTime": "18:00",
-      "startTimeEstimated": false,
-      "endTime": "21:00",
-      "endTimeEstimated": true,
-      "venueId": "rimac-arena",
-      "venueName": "LionTree Arena (RIMAC)",
-      "venueAddress": "9730 Hopkins Dr, La Jolla, CA 92093",
-      "area": "La Jolla / UCSD",
-      "lat": 32.7157,
-      "lng": -117.161,
-      "estimatedAttendees": 4200,
-      "attendanceSource": "venue-capacity",
-      "tier": "major",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/uc-san-diego-tritons-mens-basketball-tickets/ncaa-basketball/2026-12-12-6-pm/18583448",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18594670",
@@ -3851,7 +2724,33 @@
       "url": "https://seatgeek.com/san-diego-gay-mens-chorus-tickets/classical/2026-12-12-6-pm/18594670",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18583448",
+      "source": "seatgeek",
+      "name": "Stanton University Fighting Elks at UC San Diego Tritons Mens Basketball",
+      "category": "Ncaa Basketball",
+      "date": "2026-12-12",
+      "startTime": "18:00",
+      "startTimeEstimated": false,
+      "endTime": "21:00",
+      "endTimeEstimated": true,
+      "venueId": "rimac-arena",
+      "venueName": "LionTree Arena (RIMAC)",
+      "venueAddress": "9730 Hopkins Dr, La Jolla, CA 92093",
+      "area": "La Jolla / UCSD",
+      "lat": 32.7157,
+      "lng": -117.161,
+      "estimatedAttendees": 4200,
+      "attendanceSource": "venue-capacity",
+      "tier": "major",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/uc-san-diego-tritons-mens-basketball-tickets/ncaa-basketball/2026-12-12-6-pm/18583448",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18741773",
@@ -3877,33 +2776,7 @@
       "url": "https://seatgeek.com/geoffrey-asmus-tickets/comedy/2026-12-12-7-pm/18741773",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
-    },
-    {
-      "id": "sg-18667559",
-      "source": "seatgeek",
-      "name": "22Gfay",
-      "category": "Concert",
-      "date": "2026-12-12",
-      "startTime": "19:00",
-      "startTimeEstimated": false,
-      "endTime": "22:00",
-      "endTimeEstimated": true,
-      "venueId": "house-of-blues",
-      "venueName": "House of Blues San Diego",
-      "venueAddress": "1055 Fifth Ave, San Diego, CA 92101",
-      "area": "Downtown / Gaslamp",
-      "lat": 32.7164,
-      "lng": -117.159,
-      "estimatedAttendees": 1100,
-      "attendanceSource": "venue-capacity",
-      "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
-      "url": "https://seatgeek.com/22gfay-tickets/san-diego-california-voodoo-room-at-the-house-of-blues-san-diego-2-2026-12-12-7-pm/concert/18667559",
-      "previousStartTime": null,
-      "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18542080",
@@ -3929,7 +2802,33 @@
       "url": "https://seatgeek.com/san-diego-clippers-tickets/nba-g-league/2026-12-12-7-pm/18542080",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18667559",
+      "source": "seatgeek",
+      "name": "22Gfay",
+      "category": "Concert",
+      "date": "2026-12-12",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "22:00",
+      "endTimeEstimated": true,
+      "venueId": "house-of-blues",
+      "venueName": "House of Blues San Diego",
+      "venueAddress": "1055 Fifth Ave, San Diego, CA 92101",
+      "area": "Downtown / Gaslamp",
+      "lat": 32.7164,
+      "lng": -117.159,
+      "estimatedAttendees": 1100,
+      "attendanceSource": "venue-capacity",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/22gfay-tickets/san-diego-california-voodoo-room-at-the-house-of-blues-san-diego-2-2026-12-12-7-pm/concert/18667559",
+      "previousStartTime": null,
+      "previousEndTime": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18478678",
@@ -3955,7 +2854,7 @@
       "url": "https://seatgeek.com/the-string-cheese-incident-tickets/del-mar-california-the-sound-del-mar-2026-12-12-7-15-pm/concert/18478678",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18372177",
@@ -3981,7 +2880,7 @@
       "url": "https://seatgeek.com/jo-koy-tickets/comedy/2026-12-12-7-30-pm/18372177",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18652899",
@@ -4007,7 +2906,7 @@
       "url": "https://seatgeek.com/comedy-bang-bang-live-tickets/comedy/2026-12-12-8-pm/18652899",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18851305",
@@ -4033,7 +2932,7 @@
       "url": "https://seatgeek.com/rachel-williams-tickets/comedy/2026-12-12-8-pm/18851305",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18741198",
@@ -4059,7 +2958,7 @@
       "url": "https://seatgeek.com/emo-night-tickets/san-diego-california-the-observatory-north-park-2026-12-12-8-pm/concert/18741198",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18662890",
@@ -4085,7 +2984,7 @@
       "url": "https://seatgeek.com/ramones-x-tickets/san-diego-california-the-casbah-san-diego-2026-12-12-8-30-pm/concert/18662890",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-4b02-d5d2-a5e3-dfa3dd320005",
@@ -4111,7 +3010,7 @@
       "url": "https://www.kpbs.org/events/ongoing/improv-vs-stand-up",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18850648",
@@ -4137,7 +3036,7 @@
       "url": "https://seatgeek.com/sqwerv-tickets/san-diego-california-winston-s-2026-12-12-9-pm/concert/18850648",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18745380",
@@ -4163,7 +3062,31 @@
       "url": "https://seatgeek.com/cumbiatron-tickets/san-diego-california-house-of-blues-san-diego-2026-12-12-9-pm/concert/18745380",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 12 vin de syrah drink mingle and dance c",
+      "source": "google-events",
+      "name": "Drink, Mingle, and Dance Club Tour",
+      "category": "Local Event",
+      "date": "2026-12-12",
+      "startTime": "21:00",
+      "startTimeEstimated": false,
+      "endTime": "00:00",
+      "endTimeEstimated": true,
+      "venueId": "vin-de-syrah",
+      "venueName": "Vin de Syrah",
+      "venueAddress": "Vin de Syrah, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "http://www.stubhub.com/id/drink-mingle-and-dance-club-tour-san-diego-tickets-12-12-2026/event/162281823",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 12 mel mano entertainment salsa bachata ",
@@ -4189,7 +3112,31 @@
       "url": "https://www.facebook.com/events/4255-ruffin-road-suite-200-san-diego-ca-united-states-california-92123/mel%C3%B3mano-winter-white-debut-night-1212/1613637489978554/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 12 double deuce drink ride sing and danc",
+      "source": "google-events",
+      "name": "Drink, Ride, Sing, and Dance Bar Tour",
+      "category": "Local Event",
+      "date": "2026-12-12",
+      "startTime": "21:00",
+      "startTimeEstimated": false,
+      "endTime": "00:00",
+      "endTimeEstimated": true,
+      "venueId": "double-deuce",
+      "venueName": "The Double Deuce",
+      "venueAddress": "The Double Deuce, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": null,
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 12 f6ix magnum saturdays",
@@ -4215,7 +3162,7 @@
       "url": "https://www.eventbrite.com/e/2004157076767?aff=ebdiglgoogleliveevents",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 12 sevilla nightclub of sevilla saturday",
@@ -4236,12 +3183,13 @@
       "estimatedAttendees": 250,
       "attendanceSource": "estimated",
       "tier": "hotspot",
-      "status": "active",
-      "cancelReason": null,
+      "status": "cancelled",
+      "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://app.discotech.me/events/38315329-sevilla-saturdays-at-sevilla-nightclub",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
+      "cancelledAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 12 urban india restaurant bar party at u",
@@ -4265,7 +3213,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.facebook.com/events/urban-india-restaurant-bar-750-fifth-avenue-san-diego-ca-92101-us/party-at-urban-india-saturday-nights/1757872592172832/",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -4289,10 +3237,10 @@
       "tier": "hotspot",
       "status": "active",
       "cancelReason": null,
-      "url": "https://coolsandiegosights.com/",
+      "url": "https://www.sdmart.org/museum-event-rentals/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18865165",
@@ -4318,7 +3266,7 @@
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-13-10-30-am/18865165",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18646410",
@@ -4344,7 +3292,7 @@
       "url": "https://seatgeek.com/san-diego-toreros-womens-basketball-tickets/ncaa-womens-basketball/2026-12-13-11-am/18646410",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com wyjg9fdm",
@@ -4370,7 +3318,7 @@
       "url": "https://luma.com/wyjg9fdm",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 13 san diego dance headquarters san dieg",
@@ -4396,7 +3344,7 @@
       "url": "https://www.sandiegoswingdance.com/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18854017",
@@ -4422,7 +3370,7 @@
       "url": "https://seatgeek.com/santeria-sublime-tribute-tickets/san-diego-california-the-holding-company-2-2026-12-13-1-30-pm/concert/18854017",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18742863",
@@ -4448,7 +3396,7 @@
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-13-2-pm/18742863",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18697261",
@@ -4474,7 +3422,7 @@
       "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-13-2-pm/18697261",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18779096",
@@ -4500,7 +3448,7 @@
       "url": "https://seatgeek.com/the-nutcracker-tickets/dance/2026-12-13-2-pm/18779096",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com 2blg5j7g",
@@ -4526,7 +3474,7 @@
       "url": "https://luma.com/2blg5j7g",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 13 seaport basketball courts can jump do",
@@ -4549,10 +3497,10 @@
       "tier": "hotspot",
       "status": "active",
       "cancelReason": null,
-      "url": "https://www.facebook.com/events/seaport-basketball-courts-200-marina-park-way-san-diego-ca-92101-us/sd-can-jump-double-dutch-event/1943762366588891/",
+      "url": "https://www.eventbrite.com/e/2004802452102?aff=ebdiglgoogleliveevents",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18594669",
@@ -4578,7 +3526,7 @@
       "url": "https://seatgeek.com/jinglefest-tickets/classical/2026-12-13-3-pm/18594669",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-19019044",
@@ -4604,7 +3552,7 @@
       "url": "https://seatgeek.com/jai-wolf-tickets/san-diego-california-quartyard-2026-12-13-4-pm/concert/19019044",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a1-d0d5-d5a3-a9f7-d3ffe34e0000",
@@ -4630,7 +3578,7 @@
       "url": "https://www.kpbs.org/events/ongoing/parade-of-lights-liberty-lights-the-bay",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 13 maritime museum of berkeley dinner ex",
@@ -4654,7 +3602,7 @@
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.instagram.com/p/Df4tR4XBjKP/",
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z",
       "cancelledAt": "2026-12-09T21:39:17.444Z"
     },
     {
@@ -4681,7 +3629,7 @@
       "url": "https://seatgeek.com/a-magical-cirque-christmas-tickets/cirque-du-soleil/2026-12-13-5-30-pm/18584932",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18741768",
@@ -4707,7 +3655,7 @@
       "url": "https://seatgeek.com/geoffrey-asmus-tickets/comedy/2026-12-13-6-pm/18741768",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "ge-2026 12 13 bang lovers friends the sunday social",
@@ -4733,7 +3681,7 @@
       "url": "https://www.facebook.com/events/bang-san-diego-762-fifth-avenue-san-diego-ca-92101-us/lovers-friends-the-sunday-social-rb-game-night/1677377103929809/",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18703222",
@@ -4759,7 +3707,7 @@
       "url": "https://seatgeek.com/the-bobby-lees-tickets/solana-beach-california-belly-up-tavern-2026-12-13-8-pm/concert/18703222",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18844649",
@@ -4785,7 +3733,7 @@
       "url": "https://seatgeek.com/the-linda-lindas-tickets/san-diego-california-music-box-san-diego-2026-12-13-8-pm/concert/18844649",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18617481",
@@ -4811,7 +3759,7 @@
       "url": "https://seatgeek.com/trippie-redd-tickets/san-diego-california-soma-san-diego-2026-12-13-8-pm/concert/18617481",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18848536",
@@ -4837,7 +3785,7 @@
       "url": "https://seatgeek.com/candlelight-christmas-carols-on-strings-tickets/san-diego-california-san-diego-natural-history-museum-2026-12-13-8-30-pm/concert/18848536",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18508906",
@@ -4863,7 +3811,31 @@
       "url": "https://seatgeek.com/evil-island-tickets/san-diego-california-the-casbah-san-diego-2026-12-13-8-30-pm/concert/18508906",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 13 tango del rey sunday del rey",
+      "source": "google-events",
+      "name": "Sunday Del Rey",
+      "category": "Local Event",
+      "date": "2026-12-13",
+      "startTime": "21:30",
+      "startTimeEstimated": false,
+      "endTime": "00:30",
+      "endTimeEstimated": true,
+      "venueId": "tango-del-rey",
+      "venueName": "Tango Del Rey",
+      "venueAddress": "Tango Del Rey, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.salsavida.com/fr/event/san-diego/sunday-salsa-bachata-cumbia-party-at-tango-del-rey/",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com claude cima",
@@ -4889,7 +3861,7 @@
       "url": "https://luma.com/claude-cima",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18658083",
@@ -4915,7 +3887,7 @@
       "url": "https://seatgeek.com/uc-san-diego-tritons-womens-basketball-tickets/ncaa-womens-basketball/2026-12-14-6-pm/18658083",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18662977",
@@ -4941,7 +3913,7 @@
       "url": "https://seatgeek.com/david-benoit-tickets/solana-beach-california-belly-up-tavern-2026-12-14-7-pm/concert/18662977",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com jo5ubdew",
@@ -4967,7 +3939,7 @@
       "url": "https://luma.com/jo5ubdew",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a0-a66c-d67f-a9b1-efef4d040000",
@@ -4993,7 +3965,7 @@
       "url": "https://www.kpbs.org/events/ongoing/holiday-grooves-motown-mistletoe-more",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18356517",
@@ -5019,7 +3991,7 @@
       "url": "https://seatgeek.com/bryan-andrews-tickets/san-diego-california-voodoo-room-at-the-house-of-blues-san-diego-2-2026-12-14-8-pm/concert/18356517",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18865166",
@@ -5045,7 +4017,7 @@
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-15-4-pm/18865166",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "luma-https luma com 4h4memgx",
@@ -5071,7 +4043,7 @@
       "url": "https://luma.com/4h4memgx",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577b0002",
@@ -5097,7 +4069,7 @@
       "url": "https://www.kpbs.org/events/ongoing/trivia-nights-at-landshark-bar-grill",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf57790006",
@@ -5123,7 +4095,7 @@
       "url": "https://www.kpbs.org/events/ongoing/trivia-night-at-the-crack-shack-pacific-beach",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18742870",
@@ -5149,7 +4121,7 @@
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-15-7-pm/18742870",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18146808",
@@ -5175,7 +4147,7 @@
       "url": "https://seatgeek.com/boogie-t-squnto-tickets/dance/2026-12-15-7-pm/18146808",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18266301",
@@ -5201,7 +4173,7 @@
       "url": "https://seatgeek.com/feeble-little-horse-tickets/san-diego-california-music-box-san-diego-2026-12-15-8-pm/concert/18266301",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18404300",
@@ -5227,7 +4199,7 @@
       "url": "https://seatgeek.com/tyla-tickets/san-diego-california-viejas-arena-at-aztec-bowl-2026-12-15-8-pm/concert/18404300",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     },
     {
       "id": "sg-18708171",
@@ -5253,7 +4225,343 @@
       "url": "https://seatgeek.com/amigo-the-devil-tickets/san-diego-california-house-of-blues-san-diego-2026-12-15-8-pm/concert/18708171",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-09T21:39:48.027Z"
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "kpbs-000001a1-1856-d385-a3ed-7b5e807b0000",
+      "source": "kpbs",
+      "name": "Historic Places Lunch & Learn: Women Who Built San Diego",
+      "category": "Lectures & Classes",
+      "date": "2026-12-16",
+      "startTime": "11:30",
+      "startTimeEstimated": false,
+      "endTime": "14:00",
+      "endTimeEstimated": false,
+      "venueId": "kpbs-conrad-prebys-media-complex-at-copley-center",
+      "venueName": "KPBS Conrad Prebys Media Complex at Copley Center",
+      "venueAddress": "5200 Campanile Dr. San Diego CA 92182",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.kpbs.org/events/2026/12/16/historic-places-lunch-learn-women-who-built-san-diego",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "kpbs-000001a2-56bb-d385-afe2-f7ff7f460000",
+      "source": "kpbs",
+      "name": "Scripps Polar Pop-up Science Returns to Birch Aquarium",
+      "category": "Animals",
+      "date": "2026-12-16",
+      "startTime": "12:00",
+      "startTimeEstimated": false,
+      "endTime": "15:00",
+      "endTimeEstimated": false,
+      "venueId": "birch-aquarium-at-scripps",
+      "venueName": "Birch Aquarium at Scripps",
+      "venueAddress": "2300 Expedition Way La Jolla CA 92037",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.kpbs.org/events/2026/12/16/scripps-polar-pop-up-science-returns-to-birch-aquarium",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18697263",
+      "source": "seatgeek",
+      "name": "A Christmas Carol - San Diego",
+      "category": "Theater",
+      "date": "2026-12-16",
+      "startTime": "14:00",
+      "startTimeEstimated": false,
+      "endTime": "16:30",
+      "endTimeEstimated": true,
+      "venueId": "cygnet-theatre",
+      "venueName": "Cygnet Theatre",
+      "venueAddress": "4040 Twiggs Street, San Diego, CA 92110",
+      "area": "San Diego",
+      "lat": 32.7541,
+      "lng": -117.195,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-16-2-pm/18697263",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18865172",
+      "source": "seatgeek",
+      "name": "How the Grinch Stole Christmas - Film",
+      "category": "Film",
+      "date": "2026-12-16",
+      "startTime": "16:00",
+      "startTimeEstimated": false,
+      "endTime": "19:00",
+      "endTimeEstimated": true,
+      "venueId": "old-globe-theatre",
+      "venueName": "The Old Globe Theatre",
+      "venueAddress": "1363 Old Globe Way, San Diego, CA 92101",
+      "area": "San Diego",
+      "lat": 32.7322,
+      "lng": -117.152,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-16-4-pm/18865172",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 16 sunbird speed dating ages 29 42 fancy",
+      "source": "google-events",
+      "name": "Speed Dating | Ages 29-42 | Fancy a Go?",
+      "category": "Local Event",
+      "date": "2026-12-16",
+      "startTime": "17:00",
+      "startTimeEstimated": false,
+      "endTime": "20:00",
+      "endTimeEstimated": true,
+      "venueId": "sunbird",
+      "venueName": "Sunbird",
+      "venueAddress": "Sunbird, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.eventbrite.com/e/2005906908561?aff=ebdiglgoogleliveevents",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18844212",
+      "source": "seatgeek",
+      "name": "Our Lady of Mt Carmel (Pueril) Choir - San Diego",
+      "category": "Classical",
+      "date": "2026-12-16",
+      "startTime": "18:00",
+      "startTimeEstimated": false,
+      "endTime": "21:00",
+      "endTimeEstimated": true,
+      "venueId": "balboa-theatre",
+      "venueName": "Balboa Theatre",
+      "venueAddress": "868 Fourth Ave, San Diego, CA 92101",
+      "area": "Downtown / Gaslamp",
+      "lat": 32.7145,
+      "lng": -117.161,
+      "estimatedAttendees": 1339,
+      "attendanceSource": "venue-capacity",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/our-lady-of-mt-carmel-pueril-choir-tickets/classical/2026-12-16-6-pm/18844212",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 16 brigantine seafood oyster bar wine di",
+      "source": "google-events",
+      "name": "Wine, Dine and Paint Night",
+      "category": "Local Event",
+      "date": "2026-12-16",
+      "startTime": "18:00",
+      "startTimeEstimated": false,
+      "endTime": "21:00",
+      "endTimeEstimated": true,
+      "venueId": "brigantine-seafood-oyster-bar",
+      "venueName": "Brigantine Seafood & Oyster Bar",
+      "venueAddress": "Brigantine Seafood & Oyster Bar, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.weddingwire.com/biz/brigantine-seafood-oyster-bar-del-mar/b130bcef2ea6500d.html",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18755631",
+      "source": "seatgeek",
+      "name": "Danny Gonzalez (18+)",
+      "category": "Concert",
+      "date": "2026-12-16",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "22:00",
+      "endTimeEstimated": true,
+      "venueId": "grand-comedy-club-pizzeria",
+      "venueName": "Grand Comedy Club & Pizzeria",
+      "venueAddress": "200 E Via Rancho Pkwy, Escondido, CA 92025",
+      "area": "Escondido",
+      "lat": 33.07173,
+      "lng": -117.06599,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/danny-gonzalez-tickets/escondido-california-grand-comedy-club-and-pizzeria-2026-12-16-7-pm/concert/18755631",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18742871",
+      "source": "seatgeek",
+      "name": "Ebenezer Scrooges BIG San Diego Christmas Show",
+      "category": "Theater",
+      "date": "2026-12-16",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "21:30",
+      "endTimeEstimated": true,
+      "venueId": "sheryl-and-harvey-white-theatre-at-the-old-globe",
+      "venueName": "The Sheryl and Harvey White Theatre at The Old Globe",
+      "venueAddress": "1362 Old Globe Way, San Diego, CA 92101",
+      "area": "San Diego",
+      "lat": 32.7328,
+      "lng": -117.152,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-16-7-pm/18742871",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "ge-2026 12 16 pure project balboa park matched spee",
+      "source": "google-events",
+      "name": "Matched Speed Dating | Cityswoon | Ages 39-54",
+      "category": "Local Event",
+      "date": "2026-12-16",
+      "startTime": "19:00",
+      "startTimeEstimated": false,
+      "endTime": "22:00",
+      "endTimeEstimated": true,
+      "venueId": "pure-project-balboa-park",
+      "venueName": "Pure Project Balboa Park",
+      "venueAddress": "Pure Project Balboa Park, San Diego, CA",
+      "area": "San Diego",
+      "lat": null,
+      "lng": null,
+      "estimatedAttendees": 250,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://www.eventbrite.com/e/2003388757704?aff=ebdiglgoogleliveevents",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18847274",
+      "source": "seatgeek",
+      "name": "Lucius",
+      "category": "Concert",
+      "date": "2026-12-16",
+      "startTime": "19:30",
+      "startTimeEstimated": false,
+      "endTime": "22:30",
+      "endTimeEstimated": true,
+      "venueId": "ucsd-mandeville-auditorium",
+      "venueName": "UCSD Mandeville Auditorium",
+      "venueAddress": "9500 Gillman Drive, La Jolla, CA 92093",
+      "area": "La Jolla",
+      "lat": 32.8328,
+      "lng": -117.271,
+      "estimatedAttendees": 300,
+      "attendanceSource": "estimated",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/lucius-tickets/la-jolla-california-ucsd-mandeville-auditorium-2026-12-16-7-30-pm/concert/18847274",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18844652",
+      "source": "seatgeek",
+      "name": "Venna",
+      "category": "Concert",
+      "date": "2026-12-16",
+      "startTime": "20:00",
+      "startTimeEstimated": false,
+      "endTime": "23:00",
+      "endTimeEstimated": true,
+      "venueId": "music-box",
+      "venueName": "Music Box",
+      "venueAddress": "1337 India St, San Diego, CA 92101",
+      "area": "Downtown / Little Italy",
+      "lat": 32.7194,
+      "lng": -117.168,
+      "estimatedAttendees": 700,
+      "attendanceSource": "venue-capacity",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/venna-tickets/san-diego-california-music-box-san-diego-2026-12-16-8-pm/concert/18844652",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "sg-18668644",
+      "source": "seatgeek",
+      "name": "The Venice Christmas Show",
+      "category": "Concert",
+      "date": "2026-12-16",
+      "startTime": "20:00",
+      "startTimeEstimated": false,
+      "endTime": "23:00",
+      "endTimeEstimated": true,
+      "venueId": "belly-up",
+      "venueName": "Belly Up Tavern",
+      "venueAddress": "143 S Cedros Ave, Solana Beach, CA 92075",
+      "area": "North County Coastal",
+      "lat": 32.9906,
+      "lng": -117.27,
+      "estimatedAttendees": 600,
+      "attendanceSource": "venue-capacity",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://seatgeek.com/the-venice-christmas-show-tickets/solana-beach-california-belly-up-tavern-2026-12-16-8-pm/concert/18668644",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
+    },
+    {
+      "id": "mb-2026 12 16 venna north america tour 26 malik w k",
+      "source": "music-box",
+      "name": "Venna - North America Tour 26' Malik w/ Khal!l",
+      "category": "Concerts & Nightlife",
+      "date": "2026-12-16",
+      "startTime": "20:00",
+      "startTimeEstimated": false,
+      "endTime": "23:00",
+      "endTimeEstimated": true,
+      "venueId": "music-box",
+      "venueName": "Music Box",
+      "venueAddress": "1337 India St, San Diego, CA 92101",
+      "area": "Downtown / Little Italy",
+      "lat": 32.7195,
+      "lng": -117.1684,
+      "estimatedAttendees": 700,
+      "attendanceSource": "venue-capacity",
+      "tier": "hotspot",
+      "status": "active",
+      "cancelReason": null,
+      "url": "https://musicboxsd.com/event/15018503/venna-north-america-tour-26-malik-w-khal-l/",
+      "lastVerifiedAt": "2026-12-10T08:56:28.642Z"
     }
   ]
 }
