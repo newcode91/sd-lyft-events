@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'sd-lyft-shell-v5';
+const SHELL_CACHE = 'sd-lyft-shell-v6';
 const SHELL_ASSETS = [
   './',
   './index.html',

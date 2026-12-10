@@ -138,6 +138,16 @@ body {
   transform: scale(0.97);
 }
 
+.icon-btn.is-active {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  color: var(--brand);
+}
+
+.icon-btn.is-locating {
+  opacity: 0.7;
+}
+
 .icon-btn.is-spinning .sync-icon {
   display: inline-block;
   animation: spin 0.9s linear infinite;
@@ -161,6 +171,13 @@ body {
   font-size: 0.78rem;
 }
 
+.status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -171,6 +188,21 @@ body {
   border: 1px solid var(--border);
   color: var(--brand);
   font-weight: 600;
+}
+
+.status-pill-btn {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.status-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.status-pill-btn.is-error {
+  color: var(--surge);
+  border-color: color-mix(in srgb, var(--surge) 45%, var(--border));
 }
 
 .verified-text {
@@ -462,6 +494,16 @@ body {
   color: var(--text-muted);
   text-transform: none;
   font-weight: 600;
+}
+
+.badge-distance {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--brand) 14%, var(--surface-elevated));
+  color: var(--brand);
+  border: 1px solid color-mix(in srgb, var(--brand) 32%, transparent);
+  text-transform: none;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .event-info {

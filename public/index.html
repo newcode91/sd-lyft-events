@@ -25,6 +25,16 @@
         </div>
         <div class="header-actions">
           <button
+            id="btn-location"
+            class="icon-btn"
+            type="button"
+            title="Toggle approximate road distance"
+            aria-label="Toggle approximate road distance"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">📍</span>
+          </button>
+          <button
             id="btn-theme"
             class="icon-btn"
             type="button"
@@ -47,7 +57,16 @@
       </div>
 
       <div class="status-strip" id="status-strip" role="status" aria-live="polite">
-        <span id="cache-badge" class="status-pill">Loading local cache…</span>
+        <div class="status-pills">
+          <span id="cache-badge" class="status-pill">Loading local cache…</span>
+          <button
+            id="location-badge"
+            class="status-pill status-pill-btn"
+            type="button"
+            title="Tap to refresh your location"
+            hidden
+          ></button>
+        </div>
         <span id="verified-text" class="verified-text"></span>
       </div>
 

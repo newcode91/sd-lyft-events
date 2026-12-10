@@ -1,24 +1,35 @@
 const CACHE_KEY = 'sd_lyft_events_cache_v1';
 const PREF_HOTSPOTS_KEY = 'sd_lyft_show_hotspots_v1';
 const PREF_THEME_KEY = 'sd_lyft_theme_v1';
+const PREF_DISTANCE_KEY = 'sd_lyft_show_distance_v1';
 const TIMEZONE = 'America/Los_Angeles';
 const MAJOR_THRESHOLD = 3000;
 const DAILY_VERIFY_HOUR = 6; // 6:00 AM Pacific Time
+const ROAD_DISTANCE_FACTOR = 1.25;
+const LOCATION_REFRESH_MS = 120_000; // 2 min while app is open & visible
+const LOCATION_MAX_AGE_MS = 60_000;  // Reuse cached OS fix up to 60s old
+const LOCATION_TIMEOUT_MS = 10_000;
+const LOCATION_MIN_MOVE_MI = 0.15;   // Skip re-render if driver hasn't moved
 
 const state = {
   snapshot: null,
   showHotspots: false,
   servedFromCache: false,
   theme: 'dark',
+  distanceEnabled: false,
+  userLocation: null, // { lat, lng, updatedAt }
+  locationStatus: 'off', // 'off' | 'loading' | 'ready' | 'denied' | 'unavailable' | 'error'
 };
 
 const els = {
   root: document.getElementById('events-root'),
   cacheBadge: document.getElementById('cache-badge'),
+  locationBadge: document.getElementById('location-badge'),
   verifiedText: document.getElementById('verified-text'),
   demoBanner: document.getElementById('demo-banner'),
   toggleHotspots: document.getElementById('toggle-hotspots'),
   hotspotCount: document.getElementById('hotspot-count'),
+  btnLocation: document.getElementById('btn-location'),
   btnSync: document.getElementById('btn-sync'),
   btnTheme: document.getElementById('btn-theme'),
   themeIcon: document.getElementById('theme-icon'),
@@ -199,6 +210,111 @@ function isMajorEvent(ev) {
   return (ev.estimatedAttendees || 0) >= MAJOR_THRESHOLD || ev.tier === 'major';
 }
 
+/**
+ * Computes approximate road distance in miles using local Haversine math
+ * multiplied by a 1.25x urban road factor (zero external API calls).
+ */
+function calcApproxRoadMiles(lat1, lng1, lat2, lng2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  const earthMiles = 3958.7613;
+  const straightMiles = 2 * earthMiles * Math.asin(Math.sqrt(a));
+  return straightMiles * ROAD_DISTANCE_FACTOR;
+}
+
+function formatApproxMiles(miles) {
+  if (miles < 0.2) return '~0.2 mi';
+  if (miles < 10) return `~${miles.toFixed(1)} mi`;
+  return `~${Math.round(miles)} mi`;
+}
+
+function updateLocationUI() {
+  if (!els.btnLocation || !els.locationBadge) return;
+
+  els.btnLocation.classList.toggle('is-active', state.distanceEnabled);
+  els.btnLocation.classList.toggle('is-locating', state.locationStatus === 'loading');
+  els.btnLocation.setAttribute('aria-pressed', String(state.distanceEnabled));
+
+  if (!state.distanceEnabled) {
+    els.locationBadge.hidden = true;
+    els.locationBadge.classList.remove('is-error');
+    return;
+  }
+
+  els.locationBadge.hidden = false;
+  els.locationBadge.classList.remove('is-error');
+
+  if (state.locationStatus === 'loading' && !state.userLocation) {
+    els.locationBadge.textContent = '📍 Locating…';
+  } else if (state.locationStatus === 'denied') {
+    els.locationBadge.textContent = '📍 Location blocked';
+    els.locationBadge.classList.add('is-error');
+  } else if (state.locationStatus === 'unavailable') {
+    els.locationBadge.textContent = '📍 GPS unsupported';
+    els.locationBadge.classList.add('is-error');
+  } else if (state.locationStatus === 'error' && !state.userLocation) {
+    els.locationBadge.textContent = '📍 Retry location';
+    els.locationBadge.classList.add('is-error');
+  } else if (state.userLocation) {
+    const ageMins = Math.floor((Date.now() - state.userLocation.updatedAt) / 60_000);
+    const ageText = ageMins < 1 ? 'now' : `${ageMins}m ago`;
+    els.locationBadge.textContent = `📍 Dist • ${ageText} ↻`;
+  }
+}
+
+let locationRequestInFlight = false;
+
+function refreshUserLocation({ forceFresh = false } = {}) {
+  if (!state.distanceEnabled || locationRequestInFlight) return;
+  if (!('geolocation' in navigator)) {
+    state.locationStatus = 'unavailable';
+    updateLocationUI();
+    return;
+  }
+
+  locationRequestInFlight = true;
+  if (!state.userLocation) {
+    state.locationStatus = 'loading';
+    updateLocationUI();
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      locationRequestInFlight = false;
+      if (!state.distanceEnabled) return;
+
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const prev = state.userLocation;
+      const movedEnough =
+        !prev ||
+        calcApproxRoadMiles(prev.lat, prev.lng, lat, lng) >= LOCATION_MIN_MOVE_MI;
+
+      state.userLocation = { lat, lng, updatedAt: Date.now() };
+      state.locationStatus = 'ready';
+      updateLocationUI();
+      if (movedEnough && state.snapshot) {
+        render();
+      }
+    },
+    (err) => {
+      locationRequestInFlight = false;
+      if (!state.distanceEnabled) return;
+      state.locationStatus = err?.code === 1 ? 'denied' : 'error';
+      updateLocationUI();
+    },
+    {
+      enableHighAccuracy: false,
+      maximumAge: forceFresh ? 0 : LOCATION_MAX_AGE_MS,
+      timeout: LOCATION_TIMEOUT_MS,
+    }
+  );
+}
+
 function buildWazeUrl(ev) {
   if (typeof ev.lat === 'number' && typeof ev.lng === 'number') {
     return `https://waze.com/ul?ll=${ev.lat},${ev.lng}&navigate=yes`;
@@ -278,6 +394,21 @@ function createEventCard(ev, timing, isFirstUpcoming) {
 
   if (isHotspot) addBadge('Hotspot', 'badge-hotspot');
   if (ev.category) addBadge(ev.category, 'badge-category');
+
+  if (
+    state.distanceEnabled &&
+    state.userLocation &&
+    typeof ev.lat === 'number' &&
+    typeof ev.lng === 'number'
+  ) {
+    const approxMi = calcApproxRoadMiles(
+      state.userLocation.lat,
+      state.userLocation.lng,
+      ev.lat,
+      ev.lng
+    );
+    addBadge(`📍 ${formatApproxMiles(approxMi)}`, 'badge-distance');
+  }
 
   li.appendChild(badges);
 
@@ -489,7 +620,14 @@ function render() {
       ? items.filter((it) => !it.timing.isEnded || it.ev.status === 'cancelled')
       : items;
     const endedItems = isToday
-      ? items.filter((it) => it.timing.isEnded && it.ev.status !== 'cancelled')
+      ? items
+          .filter((it) => it.timing.isEnded && it.ev.status !== 'cancelled')
+          .sort((a, b) => {
+            if (b.timing.endMs !== a.timing.endMs) {
+              return b.timing.endMs - a.timing.endMs;
+            }
+            return b.timing.startMs - a.timing.startMs;
+          })
       : [];
 
     if (upcomingItems.length > 0) {
@@ -594,6 +732,44 @@ function initUI() {
     loadEvents({ forceNetwork: true });
   });
 
+  // Low-power approximate road distance toggle (off by default until tapped)
+  state.distanceEnabled = localStorage.getItem(PREF_DISTANCE_KEY) === 'true';
+  updateLocationUI();
+
+  els.btnLocation.addEventListener('click', () => {
+    state.distanceEnabled = !state.distanceEnabled;
+    localStorage.setItem(PREF_DISTANCE_KEY, String(state.distanceEnabled));
+    if (state.distanceEnabled) {
+      updateLocationUI();
+      if (state.userLocation && state.snapshot) render();
+      refreshUserLocation({ forceFresh: false });
+    } else {
+      state.locationStatus = 'off';
+      updateLocationUI();
+      if (state.snapshot) render();
+    }
+  });
+
+  els.locationBadge.addEventListener('click', () => {
+    if (state.distanceEnabled) {
+      refreshUserLocation({ forceFresh: true });
+    }
+  });
+
+  // Refresh location once when returning to the PWA from Lyft/Waze (if > 20s stale)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !state.distanceEnabled) return;
+    const stale =
+      !state.userLocation || Date.now() - state.userLocation.updatedAt >= 20_000;
+    if (stale) {
+      refreshUserLocation({ forceFresh: false });
+    }
+  });
+
+  if (state.distanceEnabled) {
+    refreshUserLocation({ forceFresh: false });
+  }
+
   // Register Service Worker for Android PWA "Add to Home Screen" & offline shell
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -603,8 +779,16 @@ function initUI() {
 
   // Refresh "Live Now" / "Let-Out Soon" countdown badges every minute locally (zero network calls)
   setInterval(() => {
+    if (state.distanceEnabled) updateLocationUI();
     if (state.snapshot) render();
   }, 60_000);
+
+  // Gentle 2-minute location refresh only while the PWA is open & visible
+  setInterval(() => {
+    if (!document.hidden && state.distanceEnabled) {
+      refreshUserLocation({ forceFresh: false });
+    }
+  }, LOCATION_REFRESH_MS);
 }
 
 initUI();
