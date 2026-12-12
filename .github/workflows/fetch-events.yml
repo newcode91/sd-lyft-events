@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/events.json public/data/events.json
+          git add data/events.json public/data/events.json data/geocode-cache.json
           if git diff --cached --quiet; then
             echo "No changes to events.json."
           else

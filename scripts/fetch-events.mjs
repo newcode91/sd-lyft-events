@@ -6,11 +6,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const VENUES_PATH = path.join(ROOT_DIR, 'data', 'venues.json');
 const STREET_FAIRS_PATH = path.join(ROOT_DIR, 'data', 'street-fairs.json');
+const GEOCODE_CACHE_PATH = path.join(ROOT_DIR, 'data', 'geocode-cache.json');
 const DATA_EVENTS_PATH = path.join(ROOT_DIR, 'data', 'events.json');
 const PUBLIC_EVENTS_PATH = path.join(ROOT_DIR, 'public', 'data', 'events.json');
 
 const TIMEZONE = 'America/Los_Angeles';
 const WINDOW_DAYS = 7;
+const MAX_GEOCODE_PER_RUN = 25;
 
 /**
  * Formats a Date into YYYY-MM-DD in San Diego (America/Los_Angeles) time.
@@ -35,28 +37,146 @@ export function addDays(dateStr, days) {
   return dt.toISOString().slice(0, 10);
 }
 
-/**
- * Adds hours to an HH:MM string (24-hour), clamping/wrapping cleanly.
- */
-function addHoursToTime(hhmm, hoursToAdd) {
+function hhmmToMinutes(hhmm) {
   if (!hhmm || !/^\d{2}:\d{2}/.test(hhmm)) return null;
   const [h, m] = hhmm.split(':').map(Number);
-  const totalMinutes = (h * 60 + m + Math.round(hoursToAdd * 60)) % (24 * 60);
-  const nh = Math.floor(totalMinutes / 60);
-  const nm = totalMinutes % 60;
+  return h * 60 + m;
+}
+
+function minutesToHhmm(totalMinutes) {
+  const wrapped = ((Math.round(totalMinutes) % (24 * 60)) + 24 * 60) % (24 * 60);
+  const nh = Math.floor(wrapped / 60);
+  const nm = wrapped % 60;
   return `${String(nh).padStart(2, '0')}:${String(nm).padStart(2, '0')}`;
 }
 
 /**
- * Estimates event duration in hours when the source does not publish an end time.
+ * Adds hours to an HH:MM string (24-hour), clamping/wrapping cleanly.
  */
-function estimateDurationHours(category = '') {
-  const c = category.toLowerCase();
-  if (c.includes('convention') || c.includes('conference') || c.includes('expo') || c.includes('fair')) return 8;
-  if (c.includes('festival')) return 6;
-  if (c.includes('baseball') || c.includes('mlb') || c.includes('football') || c.includes('sports')) return 3;
-  if (c.includes('comedy') || c.includes('theatre') || c.includes('theater')) return 2.5;
-  return 3;
+function addHoursToTime(hhmm, hoursToAdd) {
+  const mins = hhmmToMinutes(hhmm);
+  if (mins == null) return null;
+  return minutesToHhmm(mins + hoursToAdd * 60);
+}
+
+/**
+ * Estimates realistic event duration in hours when the source does not publish an end time.
+ * Tuned for San Diego venues & Lyft let-out timing (err slightly on time rather than 30-45m late).
+ */
+export function estimateDurationHours(category = '', venue = null, eventName = '') {
+  const c = String(category || '').toLowerCase();
+  const vName = String(venue?.name || '').toLowerCase();
+  const vCat = String(venue?.category || '').toLowerCase();
+  const eName = String(eventName || '').toLowerCase();
+
+  // Explicit venue-level typical duration (e.g., Comedy clubs = 1.5h, Rady Shell = 2.25h)
+  if (typeof venue?.defaultDurationHours === 'number' && venue.defaultDurationHours > 0) {
+    return venue.defaultDurationHours;
+  }
+
+  // Comedy clubs vs theatre/arena comedy
+  const isComedyClub =
+    /\b(comedy store|comedy club|comedy co|improv|mic drop|laugh factory)\b/.test(vName) ||
+    vCat === 'comedy';
+  if (isComedyClub) return 1.5;
+  if (c.includes('comedy') || /\bcomedy\b/.test(eName)) return 1.75;
+
+  // Multi-hour daytime conventions, expos, fairs, festivals
+  if (c.includes('convention') || c.includes('conference') || c.includes('expo') || c.includes('fair')) return 7;
+  if (c.includes('festival')) return 5;
+
+  // Sports (realistic modern runtimes)
+  if (c.includes('football') || c.includes('nfl')) return 3.25;
+  if (c.includes('baseball') || c.includes('mlb')) return 2.75;
+  if (c.includes('hockey') || c.includes('nhl') || c.includes('ahl')) return 2.5;
+  if (c.includes('basketball') || c.includes('nba') || c.includes('g league') || c.includes('soccer') || c.includes('mls')) {
+    return 2.0;
+  }
+  if (c.includes('sports')) return 2.5;
+
+  // Symphony, orchestral, classical, film, dance, ballet, cirque
+  if (c.includes('orchestral') || c.includes('symphony') || /\bsymphony\b|\bin concert\b/.test(eName)) return 2.25;
+  if (c.includes('classical') || c.includes('film') || c.includes('dance') || c.includes('ballet') || c.includes('nutcracker') || c.includes('cirque')) {
+    return 2.0;
+  }
+
+  // Theatre & musicals
+  if (c.includes('theatre') || c.includes('theater') || c.includes('broadway') || c.includes('musical')) {
+    return 2.25;
+  }
+
+  // Concerts: large arenas/stadiums vs mid-size clubs/theatres
+  if (c.includes('concert') || c.includes('music')) {
+    if (venue?.tier === 'major' && (venue?.capacity || 0) >= 5000) return 2.5;
+    return 2.25;
+  }
+
+  // Community, nightlife, local happenings
+  if (c.includes('lecture') || c.includes('class') || c.includes('community') || c.includes('local event')) {
+    return 2.0;
+  }
+
+  return 2.25;
+}
+
+/**
+ * Computes an estimated end time, applying venue outdoor noise curfew clamping when configured
+ * (e.g., Rady Shell & Humphreys 10:00 PM curfew for evening shows).
+ */
+export function estimateEndTime(startTime, category = '', venue = null, eventName = '') {
+  const startMins = hhmmToMinutes(startTime);
+  if (startMins == null) return null;
+  const durationHours = estimateDurationHours(category, venue, eventName);
+  let endMins = startMins + Math.round(durationHours * 60);
+
+  if (venue?.curfewTime) {
+    const curfewMins = hhmmToMinutes(venue.curfewTime);
+    // Only clamp evening shows starting at least 60 min before curfew (e.g., 5:00 PM–9:00 PM)
+    if (curfewMins != null && startMins >= 16 * 60 && startMins <= curfewMins - 60 && endMins > curfewMins) {
+      endMins = curfewMins;
+    }
+  }
+
+  return minutesToHhmm(endMins);
+}
+
+/**
+ * Clamps estimated end times when the same venue hosts back-to-back shows on the same date
+ * (e.g., 7:00 PM and 9:30 PM comedy club sets -> 7:00 PM show ends by 9:00 PM for room turnover).
+ */
+export function clampBackToBackEstimatedEndTimes(events) {
+  const byDateVenue = new Map();
+  for (const ev of events || []) {
+    if (!ev.date || !ev.venueId || ev.status === 'cancelled') continue;
+    const key = `${ev.date}|${ev.venueId}`;
+    if (!byDateVenue.has(key)) byDateVenue.set(key, []);
+    byDateVenue.get(key).push(ev);
+  }
+
+  for (const group of byDateVenue.values()) {
+    if (group.length < 2) continue;
+    group.sort((a, b) => (hhmmToMinutes(a.startTime) ?? 0) - (hhmmToMinutes(b.startTime) ?? 0));
+    for (let i = 0; i < group.length - 1; i++) {
+      const curr = group[i];
+      const next = group[i + 1];
+      if (!curr.endTimeEstimated) continue;
+
+      const currStart = hhmmToMinutes(curr.startTime);
+      let currEnd = hhmmToMinutes(curr.endTime);
+      const nextStart = hhmmToMinutes(next.startTime);
+      if (currStart == null || currEnd == null || nextStart == null) continue;
+      if (currEnd <= currStart) currEnd += 24 * 60;
+
+      const gapMins = nextStart - currStart;
+      // Back-to-back showings at the same venue (75m to 210m apart) need >= 30m turnover
+      if (gapMins >= 75 && gapMins <= 210) {
+        const maxAllowedEnd = nextStart - 30;
+        if (currEnd > maxAllowedEnd && maxAllowedEnd >= currStart + 60) {
+          curr.endTime = minutesToHhmm(maxAllowedEnd);
+        }
+      }
+    }
+  }
 }
 
 /**
@@ -358,7 +478,7 @@ async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
           ? typeLabel.replace(/\b\w/g, (c) => c.toUpperCase())
           : venue.category;
 
-        const endTime = addHoursToTime(startTime, estimateDurationHours(category));
+        const endTime = estimateEndTime(startTime, category, venue, title);
         const endTimeEstimated = true;
 
         const statusRaw = String(ev?.status || 'normal').toLowerCase();
@@ -491,7 +611,7 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
         const rawEndTime = ev?.dates?.end?.localTime;
         const endTime = rawEndTime
           ? rawEndTime.slice(0, 5)
-          : addHoursToTime(startTime, estimateDurationHours(category));
+          : estimateEndTime(startTime, category, venue, ev.name);
         const endTimeEstimated = !rawEndTime;
 
         const statusCode = (ev?.dates?.status?.code || 'onsale').toLowerCase();
@@ -865,7 +985,7 @@ async function fetchLumaEvents(venueConfig, todayStr, endStr) {
       const checkLng = lng ?? venue.lng;
       if (checkLat != null && checkLng != null && !isWithinBounds(checkLat, checkLng, bounds)) continue;
 
-      const endTime = endPt ? endPt.time : addHoursToTime(startPt.time, 2.5);
+      const endTime = endPt ? endPt.time : estimateEndTime(startPt.time, 'Community & Culture', venue, name);
       collected.push({
         id: `luma-${normalizeText(ev['@id'] || ev.url || `${startPt.date}-${name}`).slice(0, 48)}`,
         source: 'luma',
@@ -935,7 +1055,6 @@ async function fetchSanDiegoReaderEvents(venueConfig, todayStr, endStr) {
       const parsedTime = parse12HourTime(timeRaw);
       const startTime = parsedTime || '19:00';
       const startTimeEstimated = !parsedTime;
-      const endTime = addHoursToTime(startTime, estimateDurationHours(category));
 
       const venue = canonicalizeVenue(place || 'San Diego', venueConfig, {
         address: place ? `${place}, San Diego, CA` : 'San Diego, CA',
@@ -944,6 +1063,7 @@ async function fetchSanDiegoReaderEvents(venueConfig, todayStr, endStr) {
         tier: 'hotspot',
         category,
       });
+      const endTime = estimateEndTime(startTime, category, venue, title);
 
       collected.push({
         id: `sdr-${id || normalizeText(`${date}-${place}-${title}`).slice(0, 48)}`,
@@ -1034,7 +1154,7 @@ async function fetchKpbsEvents(venueConfig, todayStr, endStr) {
         category,
       });
 
-      const endTime = endPt ? endPt.time : addHoursToTime(startPt.time, estimateDurationHours(category));
+      const endTime = endPt ? endPt.time : estimateEndTime(startPt.time, category, venue, title);
       collected.push({
         id: `kpbs-${uid || normalizeText(`${startPt.date}-${title}`).slice(0, 48)}`,
         source: 'kpbs',
@@ -1089,7 +1209,7 @@ async function fetchMusicBoxEvents(venueConfig, todayStr, endStr) {
       const startPt = utcToPacificDateTime(ev.startDate);
       if (!startPt || startPt.date < todayStr || startPt.date > endStr) continue;
 
-      const endTime = addHoursToTime(startPt.time, 3);
+      const endTime = estimateEndTime(startPt.time, 'Concerts & Nightlife', venue, name);
       collected.push({
         id: `mb-${normalizeText(`${startPt.date}-${name}`).slice(0, 48)}`,
         source: 'music-box',
@@ -1197,7 +1317,7 @@ async function fetchSerpApiGoogleEvents(venueConfig, todayStr, endStr) {
           category: 'Local Event',
         });
 
-        const endTime = dt.endTime || addHoursToTime(dt.startTime, 3);
+        const endTime = dt.endTime || estimateEndTime(dt.startTime, venue.category || 'Local Event', venue, title);
         collected.push({
           id: `ge-${normalizeText(`${dt.date}-${venue.id}-${title}`).slice(0, 48)}`,
           source: 'google-events',
@@ -1262,11 +1382,6 @@ async function fetchWpTribeEvents(venueConfig, todayStr, endStr) {
         const date = startRaw.slice(0, 10);
         if (!date || date < todayStr || date > endStr) continue;
         const startTime = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(startRaw) ? startRaw.slice(11, 16) : '19:00';
-        const endRaw = String(ev.end_date || '');
-        const endTime = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(endRaw)
-          ? endRaw.slice(11, 16)
-          : addHoursToTime(startTime, 3);
-
         const rawVenueName = ev.venue?.venue || site.name || 'San Diego';
         const addr = [ev.venue?.address, ev.venue?.city, ev.venue?.state, ev.venue?.zip].filter(Boolean).join(', ');
         const venue = canonicalizeVenue(rawVenueName, venueConfig, {
@@ -1275,12 +1390,17 @@ async function fetchWpTribeEvents(venueConfig, todayStr, endStr) {
           capacity: 250,
           tier: 'hotspot',
         });
+        const wpCategory = ev.categories?.[0]?.name || venue.category;
+        const endRaw = String(ev.end_date || '');
+        const endTime = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(endRaw)
+          ? endRaw.slice(11, 16)
+          : estimateEndTime(startTime, wpCategory, venue, title);
 
         collected.push({
           id: `wp-${ev.id || normalizeText(`${date}-${title}`).slice(0, 40)}`,
           source: 'wp-tribe',
           name: title,
-          category: ev.categories?.[0]?.name || venue.category,
+          category: wpCategory,
           date,
           startTime,
           startTimeEstimated: Boolean(ev.all_day),
@@ -1368,6 +1488,10 @@ export function reconcileEvents(previousEvents, freshEvents, healthySources, tod
       if (existingDup.startTimeEstimated && !fresh.startTimeEstimated) {
         existingDup.startTime = fresh.startTime;
         existingDup.startTimeEstimated = false;
+      }
+      if (existingDup.endTimeEstimated && !fresh.endTimeEstimated && fresh.endTime) {
+        existingDup.endTime = fresh.endTime;
+        existingDup.endTimeEstimated = false;
       }
       continue;
     }
@@ -1462,7 +1586,123 @@ export function reconcileEvents(previousEvents, freshEvents, healthySources, tod
     return dtA.localeCompare(dtB);
   });
 
+  clampBackToBackEstimatedEndTimes(sorted);
+
   return { events: sorted, summary };
+}
+
+/**
+ * Geocodes remaining events missing lat/lng (e.g., uncataloged KPBS / Google Events hotspots)
+ * using OpenStreetMap Nominatim with a persistent local cache (data/geocode-cache.json).
+ */
+export async function geocodeMissingCoordinates(events, venueConfig) {
+  const { bounds } = venueConfig.region;
+  let cache = {};
+  try {
+    cache = JSON.parse(await fs.readFile(GEOCODE_CACHE_PATH, 'utf8'));
+  } catch {
+    cache = {};
+  }
+
+  let cacheDirty = false;
+  let lookupsThisRun = 0;
+  let filled = 0;
+
+  // Build unique query list for events missing coordinates
+  const missingEvents = (events || []).filter(
+    (ev) => typeof ev.lat !== 'number' || typeof ev.lng !== 'number'
+  );
+  if (missingEvents.length === 0) return;
+
+  for (const ev of missingEvents) {
+    // First re-check curated venues in case address or venueName now matches
+    const matched = matchVenue(ev.venueName, venueConfig);
+    if (matched && typeof matched.lat === 'number' && typeof matched.lng === 'number') {
+      ev.venueId = matched.id;
+      ev.venueName = matched.name;
+      ev.venueAddress = matched.address;
+      ev.area = matched.area;
+      ev.lat = matched.lat;
+      ev.lng = matched.lng;
+      filled += 1;
+      continue;
+    }
+
+    const rawAddr = String(ev.venueAddress || '').replace(/\s+/g, ' ').trim();
+    const rawName = String(ev.venueName || '').replace(/\s+/g, ' ').trim();
+    const queryText = rawAddr && /\d/.test(rawAddr) ? rawAddr : `${rawName}, San Diego, CA`;
+    const cacheKey = normalizeText(queryText);
+    if (!cacheKey) continue;
+
+    if (Object.prototype.hasOwnProperty.call(cache, cacheKey)) {
+      const hit = cache[cacheKey];
+      if (hit && typeof hit.lat === 'number' && typeof hit.lng === 'number') {
+        ev.lat = hit.lat;
+        ev.lng = hit.lng;
+        filled += 1;
+      }
+      continue;
+    }
+
+    if (lookupsThisRun >= MAX_GEOCODE_PER_RUN) continue;
+
+    // Respect Nominatim 1 req/sec policy
+    if (lookupsThisRun > 0) {
+      await new Promise((r) => setTimeout(r, 1100));
+    }
+    lookupsThisRun += 1;
+
+    try {
+      const url = new URL('https://nominatim.openstreetmap.org/search');
+      url.searchParams.set('q', queryText);
+      url.searchParams.set('format', 'json');
+      url.searchParams.set('limit', '1');
+      url.searchParams.set('countrycodes', 'us');
+      url.searchParams.set('viewbox', '-117.55,33.35,-116.50,32.50');
+
+      const res = await fetch(url, {
+        headers: {
+          'User-Agent': 'SDLyftEventRadar/1.0 (personal San Diego event schedule)',
+          Accept: 'application/json',
+        },
+      });
+      if (!res.ok) {
+        console.warn(`[Geocode] HTTP ${res.status} for "${queryText}"`);
+        continue;
+      }
+      const data = await res.json();
+      const top = Array.isArray(data) ? data[0] : null;
+      const lat = top?.lat != null ? Number(top.lat) : null;
+      const lng = top?.lon != null ? Number(top.lon) : null;
+
+      if (lat != null && lng != null && !Number.isNaN(lat) && !Number.isNaN(lng)) {
+        // Keep San Diego County coordinates (slightly wider than core Lyft zone so valid edge events still show distance)
+        const inSdCounty = lat >= 32.50 && lat <= 33.45 && lng >= -117.60 && lng <= -116.35;
+        if (inSdCounty) {
+          const rounded = { lat: Number(lat.toFixed(4)), lng: Number(lng.toFixed(4)) };
+          cache[cacheKey] = rounded;
+          ev.lat = rounded.lat;
+          ev.lng = rounded.lng;
+          filled += 1;
+        } else {
+          cache[cacheKey] = null;
+        }
+      } else {
+        cache[cacheKey] = null;
+      }
+      cacheDirty = true;
+    } catch (err) {
+      console.warn(`[Geocode] Error for "${queryText}": ${err.message}`);
+    }
+  }
+
+  if (cacheDirty) {
+    await fs.writeFile(GEOCODE_CACHE_PATH, JSON.stringify(cache, null, 2) + '\n', 'utf8');
+  }
+  if (filled > 0 || lookupsThisRun > 0) {
+    console.log(`[Geocode] Filled coordinates for ${filled} event(s) (${lookupsThisRun} new Nominatim lookup(s)).`);
+  }
+  return bounds;
 }
 
 /**
@@ -1650,6 +1890,8 @@ async function main() {
       endStr,
       nowIso
     );
+
+    await geocodeMissingCoordinates(events, venueConfig);
 
     output = {
       schemaVersion: 1,

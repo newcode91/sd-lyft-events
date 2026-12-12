@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import {
   areTitlesFuzzyMatch,
   canonicalizeVenue,
+  clampBackToBackEstimatedEndTimes,
+  estimateEndTime,
   reconcileEvents,
   resolveFairDatesForYear,
 } from './fetch-events.mjs';
@@ -194,4 +196,76 @@ assert.equal(
   'Missing URL on winner should be backfilled from secondary source'
 );
 
-console.log('✅ All 6:00 AM verification, canonical venue & fuzzy deduplication assertions passed!');
+// Verify realistic end-time estimates & venue curfew clamping
+const comedyStore = canonicalizeVenue('The Comedy Store - La Jolla', venueConfig);
+assert.equal(comedyStore.id, 'comedy-store-la-jolla');
+assert.equal(
+  estimateEndTime('19:00', 'Comedy', comedyStore, 'Geoffrey Asmus'),
+  '20:30',
+  'Comedy club show should estimate 1.5h (7:00 PM -> 8:30 PM)'
+);
+
+const radyShell = canonicalizeVenue('The Rady Shell at Jacobs Park', venueConfig);
+assert.equal(
+  estimateEndTime('19:30', 'Orchestral', radyShell, 'San Diego Symphony - Sleepless in Seattle in Concert'),
+  '21:45',
+  'Rady Shell orchestral show should estimate 2.25h (7:30 PM -> 9:45 PM)'
+);
+assert.equal(
+  estimateEndTime('20:30', 'Concert', radyShell, 'Late Evening Concert'),
+  '22:00',
+  'Rady Shell evening show should clamp to 10:00 PM outdoor noise curfew'
+);
+assert.equal(
+  estimateEndTime('19:00', 'Ncaa Basketball', null, 'SDSU Basketball'),
+  '21:00',
+  'Basketball should estimate 2.0h'
+);
+
+// Verify back-to-back show room-turnover clamping
+const backToBack = [
+  { id: 'c1', date: today, venueId: 'comedy-store-la-jolla', startTime: '19:00', endTime: '21:00', endTimeEstimated: true, status: 'active' },
+  { id: 'c2', date: today, venueId: 'comedy-store-la-jolla', startTime: '21:00', endTime: '22:30', endTimeEstimated: true, status: 'active' },
+];
+clampBackToBackEstimatedEndTimes(backToBack);
+assert.equal(backToBack[0].endTime, '20:30', 'Earlier back-to-back show must end >=30m before next show starts');
+
+// Verify cross-source exact endTime backfill
+const endTimeBackfill = reconcileEvents(
+  [],
+  [
+    {
+      id: 'sg-500',
+      source: 'seatgeek',
+      name: 'Symphony Gala',
+      date: today,
+      startTime: '19:30',
+      startTimeEstimated: false,
+      endTime: '21:45',
+      endTimeEstimated: true,
+      venueId: 'rady-shell',
+      status: 'active',
+    },
+    {
+      id: 'kpbs-500',
+      source: 'kpbs',
+      name: 'Symphony Gala',
+      date: today,
+      startTime: '19:30',
+      startTimeEstimated: false,
+      endTime: '21:30',
+      endTimeEstimated: false,
+      venueId: 'rady-shell',
+      status: 'active',
+    },
+  ],
+  new Set(['seatgeek', 'kpbs']),
+  today,
+  end,
+  nowIso
+);
+assert.equal(endTimeBackfill.events.length, 1);
+assert.equal(endTimeBackfill.events[0].endTime, '21:30', 'Exact endTime from secondary source should replace estimated endTime');
+assert.equal(endTimeBackfill.events[0].endTimeEstimated, false);
+
+console.log('✅ All 6:00 AM verification, end-time accuracy, canonical venue & fuzzy deduplication assertions passed!');

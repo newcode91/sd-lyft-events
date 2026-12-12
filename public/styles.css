@@ -13,6 +13,7 @@
   --live: #34d399;
   --cancelled: #94a3b8;
   --hotspot: #f472b6;
+  --bookmark: #f59e0b;
   --scroll-track: #0f172a;
   --scroll-thumb: #475569;
 
@@ -35,6 +36,7 @@
   --live: #047857;
   --cancelled: #64748b;
   --hotspot: #be185d;
+  --bookmark: #d97706;
   --scroll-track: #e2e8f0;
   --scroll-thumb: #64748b;
 
@@ -142,6 +144,18 @@ body {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 16%, var(--surface));
   color: var(--brand);
+}
+
+.saved-filter-btn.is-active {
+  border-color: var(--bookmark);
+  background: color-mix(in srgb, var(--bookmark) 18%, var(--surface));
+  color: var(--bookmark);
+}
+
+.saved-count {
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .icon-btn.is-locating {
@@ -434,6 +448,18 @@ body {
   background: var(--surface);
 }
 
+/* Bookmarked card: warm gold background while strictly preserving the left-edge timing border */
+.event-card.is-bookmarked {
+  background: color-mix(in srgb, var(--bookmark) 18%, var(--surface));
+  border-top-color: color-mix(in srgb, var(--bookmark) 52%, var(--border));
+  border-right-color: color-mix(in srgb, var(--bookmark) 52%, var(--border));
+  border-bottom-color: color-mix(in srgb, var(--bookmark) 52%, var(--border));
+}
+
+.event-card.is-letout.is-bookmarked {
+  background: color-mix(in srgb, var(--bookmark) 22%, color-mix(in srgb, var(--ending-soon) 12%, var(--surface)));
+}
+
 /* Strikethrough passing through the middle of cancelled event information */
 .event-card.is-cancelled .event-info {
   text-decoration: line-through;
@@ -487,6 +513,12 @@ body {
 .badge-hotspot {
   background: color-mix(in srgb, var(--hotspot) 18%, transparent);
   color: var(--hotspot);
+}
+
+.badge-saved {
+  background: color-mix(in srgb, var(--bookmark) 24%, transparent);
+  color: var(--bookmark);
+  border: 1px solid color-mix(in srgb, var(--bookmark) 45%, transparent);
 }
 
 .badge-category {
@@ -571,7 +603,7 @@ body {
 
 .card-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: auto 1fr 1fr;
   gap: 8px;
   margin-top: 2px;
 }
@@ -609,6 +641,18 @@ body {
 .waze-btn {
   border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
   color: var(--brand);
+}
+
+.bookmark-btn {
+  min-width: 48px;
+  padding: 8px 11px;
+  color: var(--text-muted);
+}
+
+.bookmark-btn.is-bookmarked {
+  border-color: var(--bookmark);
+  background: color-mix(in srgb, var(--bookmark) 22%, var(--surface-elevated));
+  color: var(--bookmark);
 }
 
 .cancel-note {

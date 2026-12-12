@@ -25,6 +25,17 @@
         </div>
         <div class="header-actions">
           <button
+            id="btn-saved-filter"
+            class="icon-btn saved-filter-btn"
+            type="button"
+            title="Show only bookmarked events"
+            aria-label="Show only bookmarked events"
+            aria-pressed="false"
+          >
+            <span class="saved-filter-icon" aria-hidden="true">☆</span>
+            <span id="saved-count" class="saved-count" hidden>0</span>
+          </button>
+          <button
             id="btn-location"
             class="icon-btn"
             type="button"

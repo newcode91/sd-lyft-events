@@ -2,6 +2,7 @@ const CACHE_KEY = 'sd_lyft_events_cache_v1';
 const PREF_HOTSPOTS_KEY = 'sd_lyft_show_hotspots_v1';
 const PREF_THEME_KEY = 'sd_lyft_theme_v1';
 const PREF_DISTANCE_KEY = 'sd_lyft_show_distance_v1';
+const BOOKMARKS_KEY = 'sd_lyft_bookmarks_v1';
 const TIMEZONE = 'America/Los_Angeles';
 const MAJOR_THRESHOLD = 3000;
 const DAILY_VERIFY_HOUR = 6; // 6:00 AM Pacific Time
@@ -14,6 +15,8 @@ const LOCATION_MIN_MOVE_MI = 0.15;   // Skip re-render if driver hasn't moved
 const state = {
   snapshot: null,
   showHotspots: false,
+  savedOnly: false,
+  bookmarks: {}, // { [eventId]: 'YYYY-MM-DD' }
   servedFromCache: false,
   theme: 'dark',
   distanceEnabled: false,
@@ -29,6 +32,8 @@ const els = {
   demoBanner: document.getElementById('demo-banner'),
   toggleHotspots: document.getElementById('toggle-hotspots'),
   hotspotCount: document.getElementById('hotspot-count'),
+  btnSavedFilter: document.getElementById('btn-saved-filter'),
+  savedCount: document.getElementById('saved-count'),
   btnLocation: document.getElementById('btn-location'),
   btnSync: document.getElementById('btn-sync'),
   btnTheme: document.getElementById('btn-theme'),
@@ -206,6 +211,51 @@ function getEventTiming(ev, nowMs) {
   return { startMs, endMs, isEnded, isLive, isLetOutSoon, minsUntilEnd };
 }
 
+function readBookmarks() {
+  try {
+    const raw = localStorage.getItem(BOOKMARKS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeBookmarks(bookmarks) {
+  try {
+    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks));
+  } catch (err) {
+    console.warn('Could not save bookmarks to localStorage:', err);
+  }
+}
+
+function pruneOldBookmarks(todayStr) {
+  let changed = false;
+  for (const [id, dateStr] of Object.entries(state.bookmarks)) {
+    if (typeof dateStr === 'string' && dateStr < todayStr) {
+      delete state.bookmarks[id];
+      changed = true;
+    }
+  }
+  if (changed) writeBookmarks(state.bookmarks);
+}
+
+function isBookmarked(ev) {
+  return Boolean(ev?.id && state.bookmarks[ev.id]);
+}
+
+function updateSavedFilterUI(activeCount = null) {
+  if (!els.btnSavedFilter || !els.savedCount) return;
+  const count =
+    typeof activeCount === 'number' ? activeCount : Object.keys(state.bookmarks).length;
+  els.btnSavedFilter.classList.toggle('is-active', state.savedOnly);
+  els.btnSavedFilter.setAttribute('aria-pressed', String(state.savedOnly));
+  const iconEl = els.btnSavedFilter.querySelector('.saved-filter-icon');
+  if (iconEl) iconEl.textContent = state.savedOnly || count > 0 ? '★' : '☆';
+  els.savedCount.hidden = count === 0;
+  els.savedCount.textContent = String(count);
+}
+
 function isMajorEvent(ev) {
   return (ev.estimatedAttendees || 0) >= MAJOR_THRESHOLD || ev.tier === 'major';
 }
@@ -359,6 +409,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   const isCancelled = ev.status === 'cancelled';
   const isUpdated = ev.status === 'updated';
   const isHotspot = !isMajorEvent(ev);
+  const bookmarked = isBookmarked(ev);
 
   if (isHotspot) li.classList.add('is-hotspot');
   if (isCancelled) {
@@ -368,6 +419,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   } else if (timing.isLive) {
     li.classList.add('is-live');
   }
+  if (bookmarked) li.classList.add('is-bookmarked');
 
   // Badges row (not struck through so CANCELLED / TIME CHANGED remain super clear)
   const badges = document.createElement('div');
@@ -379,6 +431,8 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     span.textContent = text;
     badges.appendChild(span);
   };
+
+  if (bookmarked) addBadge('★ Saved', 'badge-saved');
 
   if (isCancelled) {
     addBadge('Cancelled', 'badge-cancelled');
@@ -470,14 +524,68 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   info.appendChild(venueBlock);
   li.appendChild(info);
 
-  // Driver Actions: Copy Address & Open in Waze
+  // Driver Actions: Bookmark, Copy Address & Open in Waze
   const actions = document.createElement('div');
   actions.className = 'card-actions';
+
+  const bookmarkBtn = document.createElement('button');
+  bookmarkBtn.type = 'button';
+  bookmarkBtn.className = `action-btn bookmark-btn${bookmarked ? ' is-bookmarked' : ''}`;
+  bookmarkBtn.textContent = bookmarked ? '★' : '☆';
+  bookmarkBtn.title = bookmarked ? 'Remove bookmark' : 'Bookmark this event';
+  bookmarkBtn.setAttribute('aria-pressed', String(bookmarked));
+  bookmarkBtn.setAttribute(
+    'aria-label',
+    bookmarked ? `Remove bookmark for ${ev.name}` : `Bookmark ${ev.name}`
+  );
+  bookmarkBtn.addEventListener('click', () => {
+    const nowSaved = !isBookmarked(ev);
+    if (nowSaved) {
+      state.bookmarks[ev.id] = ev.date;
+    } else {
+      delete state.bookmarks[ev.id];
+    }
+    writeBookmarks(state.bookmarks);
+
+    if (state.savedOnly) {
+      render();
+      return;
+    }
+
+    // Update card in-place so scroll position never jumps while driving
+    li.classList.toggle('is-bookmarked', nowSaved);
+    bookmarkBtn.classList.toggle('is-bookmarked', nowSaved);
+    bookmarkBtn.textContent = nowSaved ? '★' : '☆';
+    bookmarkBtn.title = nowSaved ? 'Remove bookmark' : 'Bookmark this event';
+    bookmarkBtn.setAttribute('aria-pressed', String(nowSaved));
+    bookmarkBtn.setAttribute(
+      'aria-label',
+      nowSaved ? `Remove bookmark for ${ev.name}` : `Bookmark ${ev.name}`
+    );
+
+    const existingBadge = badges.querySelector('.badge-saved');
+    if (nowSaved && !existingBadge) {
+      const span = document.createElement('span');
+      span.className = 'badge badge-saved';
+      span.textContent = '★ Saved';
+      badges.prepend(span);
+    } else if (!nowSaved && existingBadge) {
+      existingBadge.remove();
+    }
+
+    const ptNow = getPacificNowParts();
+    const maxD = addDaysStr(ptNow.dateStr, 6);
+    const activeSaved = (state.snapshot?.events || []).filter(
+      (e) => e.date >= ptNow.dateStr && e.date <= maxD && isBookmarked(e)
+    ).length;
+    updateSavedFilterUI(activeSaved);
+  });
+  actions.appendChild(bookmarkBtn);
 
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
   copyBtn.className = 'action-btn copy-btn';
-  copyBtn.textContent = '📋 Copy Address';
+  copyBtn.textContent = '📋 Address';
   copyBtn.setAttribute('aria-label', `Copy address for ${ev.venueName}`);
   let copyTimer = null;
   copyBtn.addEventListener('click', async () => {
@@ -487,7 +595,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     copyBtn.textContent = ok ? '✓ Copied' : 'Copy failed';
     copyTimer = setTimeout(() => {
       copyBtn.classList.remove('is-copied');
-      copyBtn.textContent = '📋 Copy Address';
+      copyBtn.textContent = '📋 Address';
       copyTimer = null;
     }, 1500);
   });
@@ -531,18 +639,27 @@ function render() {
     ? `Verified ${formatVerifiedTime(snapshot.generatedAt)} PT`
     : '';
 
+  // Prune expired bookmarks before today
+  pruneOldBookmarks(todayStr);
+
   // Filter to active 7-day window (today through today + 6)
   const inWindow = (snapshot.events || []).filter(
     (ev) => ev.date >= todayStr && ev.date <= maxDateStr
   );
+
+  // Update header saved count badge
+  const savedTotal = inWindow.filter((ev) => isBookmarked(ev)).length;
+  updateSavedFilterUI(savedTotal);
 
   // Count smaller hotspot events for the checkbox pill
   const hotspotTotal = inWindow.filter((ev) => !isMajorEvent(ev)).length;
   els.hotspotCount.hidden = hotspotTotal === 0;
   els.hotspotCount.textContent = `+${hotspotTotal}`;
 
-  // Apply 3k+ vs hotspots toggle (single unified 7-day list separated by date)
-  const visible = inWindow.filter((ev) => state.showHotspots || isMajorEvent(ev));
+  // Apply Saved-only filter OR 3k+ vs hotspots toggle (always keep bookmarked events visible!)
+  const visible = state.savedOnly
+    ? inWindow.filter((ev) => isBookmarked(ev))
+    : inWindow.filter((ev) => state.showHotspots || isMajorEvent(ev) || isBookmarked(ev));
 
   // Annotate with timing
   const enriched = visible.map((ev) => ({
@@ -557,7 +674,10 @@ function render() {
     empty.className = 'empty-state';
     const heading = document.createElement('h2');
     const desc = document.createElement('p');
-    if (!state.showHotspots && hotspotTotal > 0) {
+    if (state.savedOnly) {
+      heading.textContent = 'No bookmarked events yet';
+      desc.textContent = 'Tap ☆ on any event card to highlight and pin it here for quick access while driving.';
+    } else if (!state.showHotspots && hotspotTotal > 0) {
       heading.textContent = 'No 3,000+ attendee events in the next 7 days';
       desc.textContent = `Check "Include smaller Lyft hotspots" above to see ${hotspotTotal} smaller venue event(s).`;
     } else {
@@ -716,6 +836,16 @@ function initUI() {
     const next = state.theme === 'dark' ? 'light' : 'dark';
     localStorage.setItem(PREF_THEME_KEY, next);
     applyTheme(next);
+  });
+
+  // Load saved event bookmarks from localStorage
+  state.bookmarks = readBookmarks();
+  updateSavedFilterUI();
+
+  els.btnSavedFilter.addEventListener('click', () => {
+    state.savedOnly = !state.savedOnly;
+    updateSavedFilterUI();
+    if (state.snapshot) render();
   });
 
   // Default unchecked: show only 3,000+ attendee events unless toggled on
