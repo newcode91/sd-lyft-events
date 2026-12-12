@@ -71,5 +71,87 @@
   "sunbird san diego ca": {
     "lat": 32.8116,
     "lng": -117.1052
-  }
+  },
+  "401 k st c san diego ca 92101": {
+    "lat": 32.7168,
+    "lng": -117.154
+  },
+  "1363 old globe way san diego ca 92101": {
+    "lat": 32.7322,
+    "lng": -117.1524
+  },
+  "251 north city drive san marcos ca 92078": {
+    "lat": 33.1347,
+    "lng": -117.1593
+  },
+  "1460 island ave san diego ca 92101": {
+    "lat": 32.7105,
+    "lng": -117.151
+  },
+  "location to be announced san diego ca": null,
+  "8820 kenamar drive 504 san diego ca 92121": null,
+  "1500 orange ave coronado ca 92118": {
+    "lat": 32.6809,
+    "lng": -117.1778
+  },
+  "1245 seventh ave san diego ca 92101": {
+    "lat": 33.1122,
+    "lng": -117.0858
+  },
+  "2590 truxtun rd studio 106 san diego ca 92106": null,
+  "3821 park blvd san diego ca 92103": {
+    "lat": 32.7478,
+    "lng": -117.1462
+  },
+  "16666 san pasqual valley rd escondido ca 92027": {
+    "lat": 33.1248,
+    "lng": -117.0636
+  },
+  "2765 fifth avenue suite 15 san diego ca 92103": null,
+  "1980 gillespie way el cajon ca 92020": {
+    "lat": 32.8241,
+    "lng": -116.9839
+  },
+  "702 fifth ave san diego ca 92101": {
+    "lat": 33.114,
+    "lng": -117.0872
+  },
+  "4856 voltaire st san diego ca 92107": {
+    "lat": 32.7507,
+    "lng": -117.2439
+  },
+  "101 state place suite n escondido ca 92029 escondido ca 92029": null,
+  "1142 orange ave coronado ca 92118": {
+    "lat": 32.6842,
+    "lng": -117.1788
+  },
+  "2880 roosevelt rd san diego ca 92106": {
+    "lat": 32.737,
+    "lng": -117.2137
+  },
+  "5003 willows road alpine ca 91901": {
+    "lat": 32.8358,
+    "lng": -116.7213
+  },
+  "503 grand caribe causeway coronado ca 92118": {
+    "lat": 32.6226,
+    "lng": -117.134
+  },
+  "207 5th ave san diego ca 92101": {
+    "lat": 32.7078,
+    "lng": -117.1594
+  },
+  "5300 grand del mar ct san diego ca 92130": {
+    "lat": 32.9382,
+    "lng": -117.1972
+  },
+  "300 quail gardens drive encinitas ca": {
+    "lat": 33.0556,
+    "lng": -117.2794
+  },
+  "2836 juan st san diego ca 92110": {
+    "lat": 32.7564,
+    "lng": -117.1975
+  },
+  "7100 aviara resort drive carlsbad ca 92011": null
 }
