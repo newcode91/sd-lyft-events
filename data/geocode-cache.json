@@ -153,5 +153,31 @@
     "lat": 32.7564,
     "lng": -117.1975
   },
-  "7100 aviara resort drive carlsbad ca 92011": null
+  "7100 aviara resort drive carlsbad ca 92011": null,
+  "cloak and petal little italy san diego ca": null,
+  "cafeina cafe san diego ca": {
+    "lat": 32.7499,
+    "lng": -117.0939
+  },
+  "counterpoint san diego ca": {
+    "lat": 32.7144,
+    "lng": -117.1405
+  },
+  "san diego children s park san diego ca": null,
+  "brigantine seafood oyster bar san diego ca": {
+    "lat": 32.5798,
+    "lng": -117.1316
+  },
+  "pure project balboa park san diego ca": null,
+  "castelli pizarro coffee shop wine bar san diego ca": null,
+  "national city historical society san diego ca": null,
+  "900 otay lakes rd chula vista ca 91910 7297": {
+    "lat": 32.6399,
+    "lng": -116.998
+  },
+  "blue wave bar grill san diego ca": null,
+  "1649 el prado san diego ca 92101": {
+    "lat": 32.7312,
+    "lng": -117.1489
+  }
 }
