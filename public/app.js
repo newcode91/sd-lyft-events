@@ -428,9 +428,12 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     return span;
   };
 
-  // 1. Very top urgent alert line (only when ending soon, cancelled, or time changed)
+  // 1. Very top important badges line (Alcohol, Ending Soon, Cancelled, Time Changed)
   const topAlert = document.createElement('div');
   topAlert.className = 'card-top-alert';
+  if (ev.servesAlcohol) {
+    topAlert.appendChild(makeBadge('🍺 Alcohol', 'badge-alcohol'));
+  }
   if (isCancelled) {
     topAlert.appendChild(makeBadge('Cancelled', 'badge-cancelled'));
   } else {
@@ -519,7 +522,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   info.appendChild(venueBlock);
   li.appendChild(info);
 
-  // 3. Tags row (below Address; Alcohol is always first if present)
+  // 3. Tags row (below Address)
   const badges = document.createElement('div');
   badges.className = 'card-badges';
 
@@ -527,7 +530,6 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     badges.appendChild(makeBadge(text, cls));
   };
 
-  if (ev.servesAlcohol) addBadge('🍺 Alcohol', 'badge-alcohol');
   if (bookmarked) addBadge('★ Saved', 'badge-saved');
 
   if (!isCancelled) {
@@ -589,12 +591,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
       const span = document.createElement('span');
       span.className = 'badge badge-saved';
       span.textContent = '★ Saved';
-      const alcoholBadge = badges.querySelector('.badge-alcohol');
-      if (alcoholBadge) {
-        alcoholBadge.after(span);
-      } else {
-        badges.prepend(span);
-      }
+      badges.prepend(span);
       if (!badges.isConnected) {
         actions.before(badges);
       }
