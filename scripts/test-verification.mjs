@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {
+  adjustOngoingThemeParkTiming,
   areTitlesFuzzyMatch,
   canonicalizeVenue,
   clampBackToBackEstimatedEndTimes,
+  detectServesAlcohol,
   estimateEndTime,
+  estimateEventAttendance,
   reconcileEvents,
   resolveFairDatesForYear,
 } from './fetch-events.mjs';
@@ -268,4 +271,50 @@ assert.equal(endTimeBackfill.events.length, 1);
 assert.equal(endTimeBackfill.events[0].endTime, '21:30', 'Exact endTime from secondary source should replace estimated endTime');
 assert.equal(endTimeBackfill.events[0].endTimeEstimated, false);
 
-console.log('✅ All 6:00 AM verification, end-time accuracy, canonical venue & fuzzy deduplication assertions passed!');
+// Verify alcohol detection (high-signal nightlife/bar/comedy/21+ vs non-alcoholic exclusions)
+assert.equal(
+  detectServesAlcohol('Indie Night', 'Concerts', canonicalizeVenue('The Casbah', venueConfig)),
+  true,
+  'Curated nightlife/music club venue should be tagged servesAlcohol'
+);
+assert.equal(
+  detectServesAlcohol('San Diego SantaCon 2026', 'Christmas', { name: 'Whiskey Girl' }),
+  true,
+  'SantaCon / Whiskey bar should be tagged servesAlcohol'
+);
+assert.equal(
+  detectServesAlcohol('Flower Arranging 101 Workshop + Mocktails', 'Arts & Crafts', { name: 'Good News Bar' }),
+  false,
+  'Mocktail workshop must not be tagged servesAlcohol'
+);
+assert.equal(
+  detectServesAlcohol('Annual Christmas at the Barn', 'Christmas', { name: 'Ramona Town Hall' }),
+  false,
+  'Word "Barn" must not false-positive on "bar"'
+);
+
+// Verify ongoing theme-park generic 10:00-17:00 safeguard (SeaWorld holiday/weekend -> ~20:00)
+const seaWorldVenue = canonicalizeVenue('SeaWorld San Diego', venueConfig);
+const seaWorldEv = adjustOngoingThemeParkTiming(
+  {
+    name: 'SeaWorld Christmas Celebration',
+    date: '2026-12-12',
+    startTime: '10:00',
+    endTime: '17:00',
+    endTimeEstimated: false,
+    url: 'https://www.kpbs.org/events/ongoing/seaworld-christmas',
+  },
+  seaWorldVenue
+);
+assert.equal(seaWorldEv.endTime, '20:00', 'SeaWorld December ongoing listing should not stick at 17:00');
+assert.equal(seaWorldEv.endTimeEstimated, true, 'Ongoing theme park end time must be marked estimated');
+assert.equal(seaWorldEv.isOngoing, true, 'Ongoing theme park listing should be flagged isOngoing');
+
+// Verify road-race attendance bump (e.g. San Diego Santa Run at uncataloged neighborhood venue)
+assert.equal(
+  estimateEventAttendance(250, '2026 San Diego Santa Run', 'Winter Holidays', false),
+  3000,
+  'Santa Run at uncataloged venue should bump to 3,000 attendees'
+);
+
+console.log('✅ All 6:00 AM verification, end-time accuracy, alcohol tagging & ongoing-park assertions passed!');

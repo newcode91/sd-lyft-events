@@ -115,7 +115,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/hilton-san-diego-gaslamp-quarter-unveils-tinsel-martinis-a-glamorous-holiday-cocktail-pop-up",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a1-efe2-d484-a9e9-effa98330000",
@@ -133,15 +135,16 @@
       "area": "San Diego",
       "lat": 32.7978,
       "lng": -117.2403,
-      "estimatedAttendees": 250,
+      "estimatedAttendees": 3000,
       "attendanceSource": "estimated",
-      "tier": "hotspot",
+      "tier": "major",
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/2026-san-diego-santa-run",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-4278-d1f8-a9af-5ff9a6580000",
@@ -165,7 +168,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/axis-grinch-sensory-friendly-event",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-5c83-d385-afe2-fddf34a10000",
@@ -189,7 +193,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/north-city-hosts-holiday-toy-swap-at-necessity-coffee",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-33d6-db8b-a9fa-37fefb340000",
@@ -213,7 +218,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/deck-the-dance-floor-daybreaker-san-diego-13th-anniversary",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-3d8b-db5f-affb-3dab60f70000",
@@ -237,7 +243,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/shrub-club-volunteer-event",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-56fe-d418-a1ef-57ff89e80000",
@@ -261,7 +268,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/san-diego-cars-and-coffee-holiday-toy-drive",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06550005",
@@ -285,7 +293,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/rady-childrens-ice-rink-at-liberty-station-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540000",
@@ -309,7 +319,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/skating-by-the-sea-the-dels-world-famous-beachfront-ice-rink-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf703c0002",
@@ -319,8 +331,8 @@
       "date": "2026-12-12",
       "startTime": "10:00",
       "startTimeEstimated": false,
-      "endTime": "17:00",
-      "endTimeEstimated": false,
+      "endTime": "20:00",
+      "endTimeEstimated": true,
       "venueId": "seaworld-san-diego",
       "venueName": "SeaWorld San Diego",
       "venueAddress": "500 SeaWorld Dr, San Diego, CA 92109",
@@ -333,7 +345,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/seaworld-san-diegos-christmas-celebration-returns-with-all-new-shows-and-timeless-holiday-joy",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf703d0001",
@@ -357,7 +371,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/westfield-utcs-peppermint-beach-club",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf70400000",
@@ -381,7 +397,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/annual-christmas-at-the-barn-pop-up-returns-to-ramona",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-8366-d334-a3e1-8b7e25e40000",
@@ -392,7 +410,7 @@
       "startTime": "10:00",
       "startTimeEstimated": false,
       "endTime": "17:00",
-      "endTimeEstimated": false,
+      "endTimeEstimated": true,
       "venueId": "port-pavilion-broadway-pier",
       "venueName": "The Port Pavilion on Broadway Pier",
       "venueAddress": "1000 N Harbor Dr, San Diego, CA 92101",
@@ -407,7 +425,9 @@
       "url": "https://www.kpbs.org/events/ongoing/makers-arcade-holiday-fair-2026",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a0-8c7d-dbe5-adb2-ad7d7f4e0001",
@@ -431,7 +451,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/meet-the-brass-march-of-the-toys-sensory-friendly-concerts",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-5f4c-dab9-a1b5-df4ffc1b0000",
@@ -455,7 +476,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/sew-a-handmade-embroidered-ornament",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-8e98-df7b-ada7-ceb8d63c0000",
@@ -479,7 +501,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/flower-arranging-101-workshop-mocktails-at-good-news",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-d127-de2a-adb5-d57741900000",
@@ -503,7 +526,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/art-with-an-archaeologist-free-kids-event-holiday-ornaments",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-57a2-d385-afe2-f7ff3a220000",
@@ -527,7 +551,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/eye-eye-x-akila-holiday-pop-up",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-5c0c-dc48-a3e3-fd2d81980000",
@@ -551,7 +576,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/taylor-guitars-one-day-friends-and-family-sale",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18308507",
@@ -578,7 +604,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18646407",
@@ -605,7 +632,8 @@
       "previousStartTime": "11:00",
       "previousEndTime": "14:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf70420000",
@@ -629,7 +657,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/unique-holiday-gifts-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-2d75-d484-a9eb-6dff35700000",
@@ -655,7 +685,9 @@
       "url": "https://www.kpbs.org/events/ongoing/chula-vista-winter-magic",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf70420001",
@@ -679,7 +711,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/holiday-in-the-village-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-13ee-defc-a5b7-ffef584d0001",
@@ -705,7 +739,9 @@
       "url": "https://www.kpbs.org/events/ongoing/santas-storytime-brunch",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540003",
@@ -729,7 +765,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/swiss-winter-village-at-liberty-station",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-0a43-defc-a5b7-fe47ec600000",
@@ -753,7 +791,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/san-diego-santacon-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-381d-d5c5-a9aa-fb7d74fd0000",
@@ -777,7 +816,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/meet-cute-a-dog-adoption-pop-up",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 12 national city chamber of commerce com",
@@ -804,7 +844,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 12 mic drop comedy die hard a christmas ",
@@ -832,7 +873,8 @@
       "previousEndTime": "16:00",
       "updatedAt": "2026-12-10T08:56:28.642Z",
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "luma-https luma com yj47i5mt",
@@ -858,7 +900,8 @@
       "url": "https://luma.com/yj47i5mt",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "luma-https luma com svmld55q",
@@ -884,7 +927,8 @@
       "url": "https://luma.com/svmld55q",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-5847-d385-afe2-f95f6c750000",
@@ -910,7 +954,8 @@
       "url": "https://www.kpbs.org/events/2026/12/12/north-park-winter-fair",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-1434-d104-a3ff-9d3406840000",
@@ -936,7 +981,8 @@
       "url": "https://www.kpbs.org/events/2026/12/12/holiday-in-la-mesa-village",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf703b0003",
@@ -960,7 +1006,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/escondidos-ups-downs-pop-up-holiday-roller-rink",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-4edf-d5d2-a5e3-dfffa25a0000",
@@ -986,7 +1034,9 @@
       "url": "https://www.kpbs.org/events/ongoing/ramona-wineries-holiday-wine-trail-2026",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a1-e656-d5bb-adf7-f6ff686a0000",
@@ -1010,7 +1060,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/la-posada-de-corazon",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 12 art scene west saturday 12 12 at 1pm",
@@ -1037,7 +1088,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-10T08:56:28.642Z"
+      "cancelledAt": "2026-12-10T08:56:28.642Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18697256",
@@ -1064,7 +1116,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "16:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18727704",
@@ -1091,7 +1144,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "17:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18742862",
@@ -1118,7 +1172,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "16:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18779094",
@@ -1145,7 +1200,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "17:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18970868",
@@ -1169,7 +1225,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-nutcracker-tickets/dance/2026-12-12-2-pm/18970868",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540006",
@@ -1193,7 +1250,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/fargo-north-of-normal",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06520009",
@@ -1217,7 +1276,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/holiday-shows-at-cygnet-theatre-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06520002",
@@ -1241,7 +1302,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/the-nutcracker-presented-by-the-san-diego-civic-youth-ballet",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540007",
@@ -1265,7 +1328,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/viejas-outlet-center-ice-rink-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06550001",
@@ -1289,7 +1354,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/holiday-gondola-cruises-with-the-gondola-company-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06510006",
@@ -1313,7 +1380,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/coastal-christmas-returns-to-del-mar-fairgrounds-this-winter-season",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf70400001",
@@ -1337,7 +1406,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/wild-holidays-at-the-san-diego-zoo-safari-park-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06510009",
@@ -1361,7 +1432,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/holiday-wonderland",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540001",
@@ -1385,7 +1458,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/garibaldi-features-sip-savor-france-menu-this-december",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540004",
@@ -1409,7 +1484,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/mariah-careys-holiday-bar-at-hard-rock",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "sg-18844247",
@@ -1436,7 +1513,8 @@
       "previousStartTime": "17:00",
       "previousEndTime": "19:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-571e-d418-a1ef-57bfbecb0000",
@@ -1462,7 +1540,9 @@
       "url": "https://www.kpbs.org/events/ongoing/escondido-holiday-festival",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06520005",
@@ -1486,7 +1566,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/winter-wonderland-at-fairmont-grand-del-mar",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06520008",
@@ -1510,7 +1592,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/yo-ho-ho-liday-tavern-returns-to-margaritaville-hotel-san-diego",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-689f-d875-a9ee-7ebf703a0000",
@@ -1534,7 +1618,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/north-pole-limited-holiday-train-ride",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06530003",
@@ -1558,7 +1644,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/lightscape-at-san-diego-botanic-garden-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06550000",
@@ -1582,7 +1670,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/santas-lair-el-sueno-holiday-speakeasy",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 tidal boat parade dinner",
@@ -1600,16 +1690,17 @@
       "area": "San Diego",
       "lat": 32.9741,
       "lng": -117.2374,
-      "estimatedAttendees": 250,
+      "estimatedAttendees": 3000,
       "attendanceSource": "estimated",
-      "tier": "hotspot",
+      "tier": "major",
       "status": "cancelled",
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.instagram.com/_b/reel/DfiZ-K8pOls/",
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-143c-df04-aff3-f7befb060000",
@@ -1627,15 +1718,16 @@
       "area": "San Diego",
       "lat": 32.7978,
       "lng": -117.243,
-      "estimatedAttendees": 250,
+      "estimatedAttendees": 3000,
       "attendanceSource": "estimated",
-      "tier": "hotspot",
+      "tier": "major",
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/12/mission-bay-parade-of-lights",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06520000",
@@ -1659,7 +1751,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/buddys-and-the-satin-room-holiday-pop-up-bars-at-park-hyatt-aviara",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540005",
@@ -1683,7 +1777,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/uss-midway-museum-jingle-jets-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "sg-18583448",
@@ -1710,7 +1806,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18843826",
@@ -1737,7 +1834,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18594670",
@@ -1764,7 +1862,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18604849",
@@ -1791,7 +1890,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18542080",
@@ -1818,7 +1918,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "22:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18741773",
@@ -1845,7 +1946,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "21:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 indya restaurant bar singles holiday ",
@@ -1869,7 +1971,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://eatindya.com/indya-event-space-san-diego/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06540008",
@@ -1893,7 +1996,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/christmas-at-the-guild",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "sg-18667559",
@@ -1920,7 +2025,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18478678",
@@ -1947,7 +2053,8 @@
       "previousStartTime": "19:15",
       "previousEndTime": "22:15",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18372177",
@@ -1974,7 +2081,8 @@
       "previousStartTime": "19:30",
       "previousEndTime": "22:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-69e9-d875-a9ee-7feb06510007",
@@ -1998,7 +2106,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/harbor-lights-dinner-cruise",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "sg-18851305",
@@ -2025,7 +2135,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "22:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18741198",
@@ -2052,7 +2163,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18652899",
@@ -2079,7 +2191,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "22:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18662890",
@@ -2106,7 +2219,8 @@
       "previousStartTime": "20:30",
       "previousEndTime": "23:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-4b02-d5d2-a5e3-dfa3dd320005",
@@ -2132,7 +2246,9 @@
       "url": "https://www.kpbs.org/events/ongoing/improv-vs-stand-up",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "sg-18745380",
@@ -2159,7 +2275,8 @@
       "previousStartTime": "21:00",
       "previousEndTime": "00:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18850648",
@@ -2186,7 +2303,8 @@
       "previousStartTime": "21:00",
       "previousEndTime": "00:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 12 vin de syrah drink mingle and dance c",
@@ -2213,7 +2331,8 @@
       "previousStartTime": "21:00",
       "previousEndTime": "00:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 good night john boy santa s naughty c",
@@ -2237,7 +2356,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.eventbrite.com/e/2004315728298?aff=ebdiglgoogleliveevents",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 levinson group events and promotions ",
@@ -2261,7 +2381,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.eventbrite.com/o/levinson-group-16733454945",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 mel mano entertainment salsa bachata ",
@@ -2288,7 +2409,8 @@
       "previousStartTime": "21:00",
       "previousEndTime": "00:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 12 double deuce drink ride sing and danc",
@@ -2313,7 +2435,8 @@
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 f6ix magnum saturdays",
@@ -2340,7 +2463,8 @@
       "previousStartTime": "21:30",
       "previousEndTime": "00:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 urban india restaurant bar party at s",
@@ -2364,7 +2488,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.facebook.com/events/urban-india-restaurant-bar-750-fifth-avenue-san-diego-ca-92101-us/party-at-urban-india-saturday-nights/1757872592172832/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 sevilla nightclub of sevilla saturday",
@@ -2391,7 +2516,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-10T08:56:28.642Z"
+      "cancelledAt": "2026-12-10T08:56:28.642Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 12 urban india restaurant bar party at u",
@@ -2416,7 +2542,8 @@
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.facebook.com/events/urban-india-restaurant-bar-750-fifth-avenue-san-diego-ca-92101-us/party-at-urban-india-saturday-nights/1757872592172832/",
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-09T21:39:17.444Z"
+      "cancelledAt": "2026-12-09T21:39:17.444Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 13 sd museum of art holidays at the muse",
@@ -2440,7 +2567,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.sdmart.org/events/2026-12-13/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 san diego museum of art holidays at t",
@@ -2467,7 +2595,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18865165",
@@ -2494,7 +2623,8 @@
       "previousStartTime": "10:30",
       "previousEndTime": "13:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18646410",
@@ -2521,7 +2651,8 @@
       "previousStartTime": "11:00",
       "previousEndTime": "14:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "luma-https luma com wyjg9fdm",
@@ -2547,7 +2678,8 @@
       "url": "https://luma.com/wyjg9fdm",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 cloak and petal little italy pump pet",
@@ -2571,7 +2703,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.instagram.com/p/DggMWHsPYqE/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 waterfront park random acts of kindne",
@@ -2595,7 +2728,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.eventbrite.com/e/1996852947921?aff=ebdiglgoogleliveevents",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 san diego dance headquarters san dieg",
@@ -2622,7 +2756,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18854017",
@@ -2649,7 +2784,8 @@
       "previousStartTime": "13:30",
       "previousEndTime": "16:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18970869",
@@ -2673,7 +2809,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-nutcracker-tickets/dance/2026-12-13-2-pm/18970869",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18697261",
@@ -2700,7 +2837,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "16:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18742863",
@@ -2727,7 +2865,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "16:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18779096",
@@ -2754,7 +2893,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "17:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "luma-https luma com 2blg5j7g",
@@ -2780,7 +2920,8 @@
       "url": "https://luma.com/2blg5j7g",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 seaport basketball courts can jump do",
@@ -2807,7 +2948,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18594669",
@@ -2834,7 +2976,8 @@
       "previousStartTime": "15:00",
       "previousEndTime": "18:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-19019044",
@@ -2861,7 +3004,8 @@
       "previousStartTime": "16:00",
       "previousEndTime": "19:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-d0d5-d5a3-a9f7-d3ffe34e0000",
@@ -2887,7 +3031,9 @@
       "url": "https://www.kpbs.org/events/ongoing/parade-of-lights-liberty-lights-the-bay",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 maritime museum of berkeley dinner ex",
@@ -2912,7 +3058,8 @@
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.instagram.com/p/Df4tR4XBjKP/",
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-09T21:39:17.444Z"
+      "cancelledAt": "2026-12-09T21:39:17.444Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18584932",
@@ -2939,7 +3086,8 @@
       "previousStartTime": "17:30",
       "previousEndTime": "20:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18741768",
@@ -2966,7 +3114,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "20:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 13 bang lovers friends the sunday social",
@@ -2993,7 +3142,8 @@
       "previousStartTime": null,
       "previousEndTime": null,
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18617481",
@@ -3020,7 +3170,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18844649",
@@ -3047,7 +3198,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18703222",
@@ -3074,7 +3226,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18508906",
@@ -3101,7 +3254,8 @@
       "previousStartTime": "20:30",
       "previousEndTime": "23:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18848536",
@@ -3128,7 +3282,8 @@
       "previousStartTime": "20:30",
       "previousEndTime": "23:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 13 tango del rey del rey",
@@ -3155,7 +3310,8 @@
       "previousStartTime": "21:30",
       "previousEndTime": "00:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "luma-https luma com claude cima",
@@ -3181,7 +3337,8 @@
       "url": "https://luma.com/claude-cima",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18658083",
@@ -3208,7 +3365,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18662977",
@@ -3235,7 +3393,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "22:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "luma-https luma com jo5ubdew",
@@ -3261,7 +3420,8 @@
       "url": "https://luma.com/jo5ubdew",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 14 counterpoint san diego women in busin",
@@ -3285,7 +3445,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.eventbrite.com/e/2004430226766?aff=ebdiglgoogleliveevents",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a0-a66c-d67f-a9b1-efef4d040000",
@@ -3311,7 +3472,9 @@
       "url": "https://www.kpbs.org/events/ongoing/holiday-grooves-motown-mistletoe-more",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "sg-18356517",
@@ -3338,7 +3501,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18865166",
@@ -3365,7 +3529,8 @@
       "previousStartTime": "16:00",
       "previousEndTime": "19:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "luma-https luma com 4h4memgx",
@@ -3391,7 +3556,8 @@
       "url": "https://luma.com/4h4memgx",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf577b0002",
@@ -3417,7 +3583,9 @@
       "url": "https://www.kpbs.org/events/ongoing/trivia-nights-at-landshark-bar-grill",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "kpbs-000001a2-592c-d5d2-a5e3-ddaf57790006",
@@ -3443,7 +3611,9 @@
       "url": "https://www.kpbs.org/events/ongoing/trivia-night-at-the-crack-shack-pacific-beach",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": true
     },
     {
       "id": "sg-18146808",
@@ -3470,7 +3640,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "22:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18742870",
@@ -3497,7 +3668,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "21:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18708171",
@@ -3524,7 +3696,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18404300",
@@ -3551,7 +3724,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18266301",
@@ -3578,7 +3752,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 16 san diego children s park san diego v",
@@ -3602,7 +3777,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.facebook.com/events/san-diego-childrens-park-326-west-harbor-drive-san-diego-92101-san-diego-us/san-diego-vegan-food-tour-san-diego-tickets/4545229099092886/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-1856-d385-a3ed-7b5e807b0000",
@@ -3628,7 +3804,8 @@
       "url": "https://www.kpbs.org/events/2026/12/16/historic-places-lunch-learn-women-who-built-san-diego",
       "previousStartTime": null,
       "previousEndTime": null,
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-621f-d7de-adf3-739f102d0000",
@@ -3652,7 +3829,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/2026/12/16/scripps-polar-pop-up-science-returns-to-birch-aquarium",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a2-56bb-d385-afe2-f7ff7f460000",
@@ -3677,7 +3855,8 @@
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.kpbs.org/events/2026/12/16/scripps-polar-pop-up-science-returns-to-birch-aquarium",
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18697263",
@@ -3704,7 +3883,8 @@
       "previousStartTime": "14:00",
       "previousEndTime": "16:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18865172",
@@ -3731,7 +3911,8 @@
       "previousStartTime": "16:00",
       "previousEndTime": "19:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 16 sunbird speed dating ages 29 42 fancy",
@@ -3756,7 +3937,8 @@
       "cancelReason": "Removed from schedule at 6:00 AM verification",
       "url": "https://www.eventbrite.com/e/2005906908561?aff=ebdiglgoogleliveevents",
       "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
-      "cancelledAt": "2026-12-12T21:17:33.597Z"
+      "cancelledAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18844212",
@@ -3783,7 +3965,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "ge-2026 12 16 brigantine seafood oyster bar wine di",
@@ -3810,7 +3993,8 @@
       "previousStartTime": "18:00",
       "previousEndTime": "21:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18742871",
@@ -3837,7 +4021,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "21:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18755631",
@@ -3864,7 +4049,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "22:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 16 pure project balboa park matched spee",
@@ -3891,7 +4077,8 @@
       "previousStartTime": "19:00",
       "previousEndTime": "22:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18847274",
@@ -3918,7 +4105,8 @@
       "previousStartTime": "19:30",
       "previousEndTime": "22:30",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18668644",
@@ -3945,7 +4133,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18844652",
@@ -3972,7 +4161,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "mb-2026 12 16 venna north america tour 26 malik w k",
@@ -3999,7 +4189,8 @@
       "previousStartTime": "20:00",
       "previousEndTime": "23:00",
       "updatedAt": "2026-12-12T21:17:33.597Z",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 17 castelli pizarro coffee shop wine bar",
@@ -4023,7 +4214,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.facebook.com/events/castelli-and-pizarro-8220-merge-ave-san-diego-ca-92129/connections-on-tap/1900305317832689/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18727724",
@@ -4047,7 +4239,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-tickets/theater/2026-12-17-5-pm/18727724",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18755638",
@@ -4071,7 +4264,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/danny-gonzalez-tickets/escondido-california-grand-comedy-club-and-pizzeria-2026-12-17-7-pm/concert/18755638",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18576686",
@@ -4095,7 +4289,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/josie-edwards-tickets/san-diego-california-voodoo-room-at-the-house-of-blues-san-diego-2-2026-12-17-7-pm/concert/18576686",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18697268",
@@ -4119,7 +4314,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-17-7-pm/18697268",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18530518",
@@ -4143,7 +4339,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/deric-cahill-tickets/comedy/2026-12-17-7-pm/18530518",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18742873",
@@ -4167,7 +4364,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-17-7-pm/18742873",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "kpbs-000001a1-d5cf-dc64-a3b7-f5df793a0001",
@@ -4191,7 +4389,9 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.kpbs.org/events/ongoing/la-pastorela-2026",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "isOngoing": true,
+      "servesAlcohol": false
     },
     {
       "id": "sg-18290222",
@@ -4215,7 +4415,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-nutcracker-tickets/dance/2026-12-17-7-30-pm/18290222",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18357719",
@@ -4239,7 +4440,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/dave-koz-tickets/san-diego-california-balboa-theatre-san-diego-2026-12-17-7-30-pm/concert/18357719",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18866793",
@@ -4263,7 +4465,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/best-of-san-diego-comedy-tickets/comedy/2026-12-17-8-pm/18866793",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18842649",
@@ -4287,7 +4490,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-milk-carton-kids-tickets/solana-beach-california-belly-up-tavern-2026-12-17-8-pm/concert/18842649",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18858214",
@@ -4311,7 +4515,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/bryce-alakai-tickets/san-diego-california-nova-sd-2026-12-17-10-pm/concert/18858214",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "ge-2026 12 18 blue wave bar grill jungle bells",
@@ -4335,7 +4540,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://www.drumandbassproper.com/jungle-bells/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18865177",
@@ -4359,7 +4565,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/dr-seuss-how-the-grinch-stole-christmas-2000-film-tickets/film/2026-12-18-5-pm/18865177",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18842655",
@@ -4383,7 +4590,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/betamaxx-tickets/theater/2026-12-18-5-pm/18842655",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18656018",
@@ -4407,7 +4615,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-vandals-tickets/san-diego-california-the-observatory-north-park-2026-12-18-6-30-pm/concert/18656018",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18717591",
@@ -4431,7 +4640,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/pokey-lafarge-tickets/carlsbad-california-museum-of-making-music-2026-12-18-7-pm/concert/18717591",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18697270",
@@ -4455,7 +4665,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/a-christmas-carol-tickets/theater/2026-12-18-7-pm/18697270",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18717524",
@@ -4479,7 +4690,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/desi-banks-tickets/comedy/2026-12-18-7-pm/18717524",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18742872",
@@ -4503,7 +4715,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/ebenezer-scrooges-big-san-diego-christmas-show-tickets/theater/2026-12-18-7-pm/18742872",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18328264",
@@ -4527,7 +4740,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/matt-mccusker-tickets/comedy/2026-12-18-7-pm/18328264",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18854175",
@@ -4551,7 +4765,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/ryan-long-tickets/comedy/2026-12-18-7-pm/18854175",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18855692",
@@ -4575,7 +4790,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/willi-carlisle-tickets/san-diego-california-soda-bar-2026-12-18-7-pm/concert/18855692",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18530519",
@@ -4599,7 +4815,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/deric-cahill-tickets/comedy/2026-12-18-7-pm/18530519",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18827861",
@@ -4623,7 +4840,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-hot-sardines-tickets/la-jolla-california-the-conrad-prebys-performing-arts-center-2026-12-18-7-30-pm/concert/18827861",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18420108",
@@ -4647,7 +4865,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/anthony-jeselnik-tickets/comedy/2026-12-18-7-30-pm/18420108",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18604853",
@@ -4671,7 +4890,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/san-diego-symphony-tickets/orchestral/2026-12-18-7-30-pm/18604853",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18290227",
@@ -4695,7 +4915,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/the-nutcracker-tickets/dance/2026-12-18-7-30-pm/18290227",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18844611",
@@ -4719,7 +4940,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/kompany-tickets/san-diego-california-music-box-san-diego-2026-12-18-9-pm/concert/18844611",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18662974",
@@ -4743,7 +4965,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/gin-blossoms-tickets/solana-beach-california-belly-up-tavern-2026-12-18-9-pm/concert/18662974",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18743761",
@@ -4767,7 +4990,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/punchis-punchis-banda-rave-experience-tickets/entertainment/2026-12-18-9-pm/18743761",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "sg-18702897",
@@ -4791,7 +5015,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/baby-jane-tickets/san-diego-california-eq-san-diego-2026-12-18-10-pm/concert/18702897",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": false
     },
     {
       "id": "sg-18732999",
@@ -4815,7 +5040,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://seatgeek.com/bryce-alakai-tickets/san-diego-california-nova-sd-2026-12-18-10-pm/concert/18732999",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     },
     {
       "id": "mb-2026 12 18 kompany in the round presents acquisi",
@@ -4839,7 +5065,8 @@
       "status": "active",
       "cancelReason": null,
       "url": "https://musicboxsd.com/event/14376214/kompany-in-the-round-presents-acquisition-socal-w-beastboi-and-careless-castle/",
-      "lastVerifiedAt": "2026-12-12T21:17:33.597Z"
+      "lastVerifiedAt": "2026-12-12T21:17:33.597Z",
+      "servesAlcohol": true
     }
   ]
 }

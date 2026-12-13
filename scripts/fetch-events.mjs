@@ -141,6 +141,131 @@ export function estimateEndTime(startTime, category = '', venue = null, eventNam
 }
 
 /**
+ * Detects whether an event is alcohol-centric / nightlife / 21+ / bar / brewery / comedy-club,
+ * giving Lyft drivers a high-signal indicator for riders likely needing a safe ride home.
+ */
+export function detectServesAlcohol(eventName = '', category = '', venue = null, description = '') {
+  const nameText = String(eventName || '');
+  const catText = String(category || '');
+  const venueText = String(venue?.name || '');
+  const descText = String(description || '');
+  const combined = `${nameText} ${catText} ${venueText} ${descText}`;
+
+  const explicitAlcohol =
+    /\b21\s*\+(?!\w)|\b(bar crawl|pub crawl|santacon|speakeasy|nightclub|brewery|brew house|brewhouse|taproom|tasting room|winery|wineries|wine trail|wine tasting|beer fest|beer festival|beer garden|distillery|cocktail|cocktails|martini|martinis|margarita|margaritas|tequila|whiskey|bourbon|mezcal|mimosa|mimosas|bottomless|happy hour|booze|sip\s*&?\s*savor|sip\s+and\s+paint|paint\s+and\s+sip|bar\s+garden|holiday\s+bar|tavern)\b/i;
+
+  // Exclude explicitly non-alcoholic / kids / family-only listings unless explicit 21+/alcohol keywords appear
+  const nonAlcoholicTitle =
+    /\b(mocktail|mocktails|non-alcoholic|alcohol[- ]free|sober|storytime|kids?|children'?s|toddler|youth|family fun|baby shark)\b/i;
+  if (nonAlcoholicTitle.test(nameText) && !explicitAlcohol.test(nameText)) {
+    return false;
+  }
+
+  if (venue?.servesAlcohol === true) return true;
+  if (explicitAlcohol.test(combined)) return true;
+
+  // Nightlife / Food & Drinks / Comedy categories (unless kids/family excluded above)
+  if (/\b(nightlife|food\s*\/\s*drinks|drinks|comedy)\b/i.test(catText)) {
+    return true;
+  }
+
+  // Venue names that indicate a bar/pub/brewery/winery/club (excluding coffee/juice/sushi/book/golf clubs)
+  const excludedVenues =
+    /\b(coffee bar|juice bar|sushi bar|oyster bar|salad bar|raw bar|book club|yacht club|golf club|country club|boys\s*&\s*girls club|athletic club|rotary club|garden club|swim club)\b/i;
+  const alcoholVenueRx =
+    /\b(bar|pub|tavern|lounge|nightclub|brewery|brewing|winery|cantina|saloon|alehouse|taproom|speakeasy|comedy club|comedy store|improv|whiskey|biergarten)\b/i;
+  if (alcoholVenueRx.test(venueText) && !excludedVenues.test(venueText)) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Adjusts generic 10:00-17:00 placeholder windows on ongoing theme-park listings (e.g. KPBS /events/ongoing/)
+ * so drivers aren't misled by a 5:00 PM "exact" end time when parks like SeaWorld stay open until 8:00 PM+.
+ */
+export function adjustOngoingThemeParkTiming(ev, venue = null) {
+  const isOngoingUrl = typeof ev.url === 'string' && /\/events\/ongoing\//i.test(ev.url);
+  const isThemePark = Boolean(venue?.isThemePark);
+  if (!isOngoingUrl && !isThemePark) return ev;
+
+  const startMins = hhmmToMinutes(ev.startTime);
+  const endMins = hhmmToMinutes(ev.endTime);
+  const isGenericDaytimeWindow =
+    startMins != null && endMins != null && startMins <= 11 * 60 && endMins === 17 * 60;
+
+  if (isOngoingUrl) {
+    ev.isOngoing = true;
+  }
+
+  if (isThemePark && isGenericDaytimeWindow) {
+    ev.isOngoing = true;
+    ev.endTimeEstimated = true;
+    if (venue?.eveningCloseTime && ev.date) {
+      const [y, m, d] = ev.date.split('-').map(Number);
+      const dow = new Date(Date.UTC(y, m - 1, d, 12, 0, 0)).getUTCDay(); // 0=Sun, 5=Fri, 6=Sat
+      const isWeekend = dow === 0 || dow === 5 || dow === 6;
+      const isPeakSeason = m === 12 || (m >= 6 && m <= 8);
+      if (isWeekend || isPeakSeason) {
+        ev.endTime = venue.eveningCloseTime;
+      }
+    }
+  } else if (isOngoingUrl && isGenericDaytimeWindow) {
+    ev.endTimeEstimated = true;
+  }
+
+  return ev;
+}
+
+/**
+ * Bumps attendance estimates for large outdoor road races, parades, and street fairs
+ * listed at uncataloged neighborhood venues (e.g. "Pacific Beach - CA" for Santa Run).
+ */
+export function estimateEventAttendance(baseAttendees, eventName = '', category = '', isCuratedVenue = false) {
+  let count = Number(baseAttendees) || 250;
+  if (isCuratedVenue || count >= 3000) return count;
+  const text = `${eventName} ${category}`;
+  if (/\b(marathon|half marathon)\b/i.test(text)) {
+    count = Math.max(count, 5000);
+  } else if (/\b(santa run|5k|10k|fun run|color run|turkey trot|street fair|parade)\b/i.test(text)) {
+    count = Math.max(count, 3000);
+  }
+  return count;
+}
+
+/**
+ * Enriches all events with servesAlcohol flags, ongoing/theme-park timing safeguards,
+ * and road-race attendance bumps, and removes any temporary internal fields.
+ */
+export function enrichEventsMetadata(events, venueConfig) {
+  const byId = new Map((venueConfig?.venues || []).map((v) => [v.id, v]));
+  for (const ev of events || []) {
+    const venue = byId.get(ev.venueId) || matchVenue(ev.venueName, venueConfig) || { name: ev.venueName };
+    const isCurated = Boolean(byId.has(ev.venueId) || matchVenue(ev.venueName, venueConfig));
+
+    // Attendance bump for major road races / parades at uncataloged neighborhood venues
+    const bumped = estimateEventAttendance(ev.estimatedAttendees, ev.name, ev.category, isCurated);
+    if (bumped !== ev.estimatedAttendees) {
+      ev.estimatedAttendees = bumped;
+      if (bumped >= 3000) ev.tier = 'major';
+    }
+
+    // Ongoing theme-park placeholder end-time safeguard
+    adjustOngoingThemeParkTiming(ev, venue);
+
+    // Alcohol detection (preserve explicit true from richer source descriptions)
+    const detected = detectServesAlcohol(ev.name, ev.category, venue, ev._description || '');
+    ev.servesAlcohol = Boolean(ev.servesAlcohol || detected);
+
+    if ('_description' in ev) {
+      delete ev._description;
+    }
+  }
+  return events;
+}
+
+/**
  * Clamps estimated end times when the same venue hosts back-to-back shows on the same date
  * (e.g., 7:00 PM and 9:30 PM comedy club sets -> 7:00 PM show ends by 9:00 PM for room turnover).
  */
@@ -1132,6 +1257,7 @@ async function fetchKpbsEvents(venueConfig, todayStr, endStr) {
       const startPt = utcToPacificDateTime(getData('start-time'));
       const endPt = utcToPacificDateTime(getData('end-time'));
       const locationAddr = getData('location');
+      const description = getData('description');
       const uid = getData('uid');
 
       if (!title || !startPt || startPt.date < todayStr || startPt.date > endStr) continue;
@@ -1177,6 +1303,7 @@ async function fetchKpbsEvents(venueConfig, todayStr, endStr) {
         status: 'active',
         cancelReason: null,
         url: urlMatch ? urlMatch[1] : 'https://www.kpbs.org/events',
+        _description: description,
       });
     }
 
@@ -1492,6 +1619,12 @@ export function reconcileEvents(previousEvents, freshEvents, healthySources, tod
       if (existingDup.endTimeEstimated && !fresh.endTimeEstimated && fresh.endTime) {
         existingDup.endTime = fresh.endTime;
         existingDup.endTimeEstimated = false;
+      }
+      if (!existingDup.servesAlcohol && fresh.servesAlcohol) {
+        existingDup.servesAlcohol = true;
+      }
+      if (!existingDup._description && fresh._description) {
+        existingDup._description = fresh._description;
       }
       continue;
     }
@@ -1837,7 +1970,7 @@ async function main() {
   let output;
 
   if (isDemo) {
-    const demoEvents = buildDemoEvents(venueConfig, todayStr, nowIso);
+    const demoEvents = enrichEventsMetadata(buildDemoEvents(venueConfig, todayStr, nowIso), venueConfig);
     output = {
       schemaVersion: 1,
       isDemo: true,
@@ -1892,6 +2025,7 @@ async function main() {
     );
 
     await geocodeMissingCoordinates(events, venueConfig);
+    enrichEventsMetadata(events, venueConfig);
 
     output = {
       schemaVersion: 1,

@@ -1,5 +1,5 @@
 const CACHE_KEY = 'sd_lyft_events_cache_v1';
-const PREF_HOTSPOTS_KEY = 'sd_lyft_show_hotspots_v1';
+const PREF_HOTSPOTS_KEY = 'sd_lyft_show_hotspots_v2';
 const PREF_THEME_KEY = 'sd_lyft_theme_v1';
 const PREF_DISTANCE_KEY = 'sd_lyft_show_distance_v1';
 const BOOKMARKS_KEY = 'sd_lyft_bookmarks_v1';
@@ -14,7 +14,7 @@ const LOCATION_MIN_MOVE_MI = 0.15;   // Skip re-render if driver hasn't moved
 
 const state = {
   snapshot: null,
-  showHotspots: false,
+  showHotspots: true,
   savedOnly: false,
   bookmarks: {}, // { [eventId]: 'YYYY-MM-DD' }
   servedFromCache: false,
@@ -421,61 +421,35 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   }
   if (bookmarked) li.classList.add('is-bookmarked');
 
-  // Badges row (not struck through so CANCELLED / TIME CHANGED remain super clear)
-  const badges = document.createElement('div');
-  badges.className = 'card-badges';
-
-  const addBadge = (text, cls) => {
+  const makeBadge = (text, cls) => {
     const span = document.createElement('span');
     span.className = `badge ${cls}`;
     span.textContent = text;
-    badges.appendChild(span);
+    return span;
   };
 
-  if (bookmarked) addBadge('★ Saved', 'badge-saved');
-
+  // 1. Very top urgent alert line (only when ending soon, cancelled, or time changed)
+  const topAlert = document.createElement('div');
+  topAlert.className = 'card-top-alert';
   if (isCancelled) {
-    addBadge('Cancelled', 'badge-cancelled');
+    topAlert.appendChild(makeBadge('Cancelled', 'badge-cancelled'));
   } else {
-    if (isFirstUpcoming) addBadge('Next Up', 'badge-next');
     if (timing.isLetOutSoon) {
-      addBadge(`Ending in ${timing.minsUntilEnd}m`, 'badge-letout');
-    } else if (timing.isLive) {
-      addBadge('Live Now', 'badge-live');
+      topAlert.appendChild(makeBadge(`Ending in ${timing.minsUntilEnd} min`, 'badge-letout'));
     }
-    if (isUpdated) addBadge('Time Changed', 'badge-updated');
+    if (isUpdated) {
+      topAlert.appendChild(makeBadge('Time Changed', 'badge-updated'));
+    }
+  }
+  if (topAlert.childElementCount > 0) {
+    li.appendChild(topAlert);
   }
 
-  if (isHotspot) addBadge('Hotspot', 'badge-hotspot');
-  if (ev.category) addBadge(ev.category, 'badge-category');
-
-  if (
-    state.distanceEnabled &&
-    state.userLocation &&
-    typeof ev.lat === 'number' &&
-    typeof ev.lng === 'number'
-  ) {
-    const approxMi = calcApproxRoadMiles(
-      state.userLocation.lat,
-      state.userLocation.lng,
-      ev.lat,
-      ev.lng
-    );
-    addBadge(`📍 ${formatApproxMiles(approxMi)}`, 'badge-distance');
-  }
-
-  li.appendChild(badges);
-
-  // Main Event Information (receives line-through when cancelled)
+  // 2. Main Event Information (receives line-through when cancelled)
   const info = document.createElement('div');
   info.className = 'event-info';
 
-  const title = document.createElement('h3');
-  title.className = 'event-name';
-  title.textContent = ev.name;
-  info.appendChild(title);
-
-  // Time + Attendees row
+  // Top line: Start–End Time, Attendees, and Distance
   const row = document.createElement('div');
   row.className = 'event-row';
 
@@ -489,7 +463,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   if (ev.endTimeEstimated) {
     const est = document.createElement('span');
     est.className = 'time-est';
-    est.textContent = '(est. end)';
+    est.textContent = ev.isOngoing ? '(check hours)' : '(est. end)';
     row.appendChild(est);
   }
 
@@ -505,7 +479,28 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   attSpan.textContent = formatAttendees(ev.estimatedAttendees, ev.attendanceSource);
   row.appendChild(attSpan);
 
+  if (
+    state.distanceEnabled &&
+    state.userLocation &&
+    typeof ev.lat === 'number' &&
+    typeof ev.lng === 'number'
+  ) {
+    const approxMi = calcApproxRoadMiles(
+      state.userLocation.lat,
+      state.userLocation.lng,
+      ev.lat,
+      ev.lng
+    );
+    row.appendChild(makeBadge(`📍 ${formatApproxMiles(approxMi)}`, 'badge-distance'));
+  }
+
   info.appendChild(row);
+
+  // Event Name
+  const title = document.createElement('h3');
+  title.className = 'event-name';
+  title.textContent = ev.name;
+  info.appendChild(title);
 
   // Venue & Address
   const venueBlock = document.createElement('div');
@@ -523,6 +518,32 @@ function createEventCard(ev, timing, isFirstUpcoming) {
 
   info.appendChild(venueBlock);
   li.appendChild(info);
+
+  // 3. Tags row (below Address; Alcohol is always first if present)
+  const badges = document.createElement('div');
+  badges.className = 'card-badges';
+
+  const addBadge = (text, cls) => {
+    badges.appendChild(makeBadge(text, cls));
+  };
+
+  if (ev.servesAlcohol) addBadge('🍺 Alcohol', 'badge-alcohol');
+  if (bookmarked) addBadge('★ Saved', 'badge-saved');
+
+  if (!isCancelled) {
+    if (isFirstUpcoming) addBadge('Next Up', 'badge-next');
+    if (timing.isLive && !timing.isLetOutSoon) {
+      addBadge('Live Now', 'badge-live');
+    }
+  }
+
+  if (isHotspot) addBadge('Hotspot', 'badge-hotspot');
+  if (ev.isOngoing) addBadge('Ongoing', 'badge-ongoing');
+  if (ev.category) addBadge(ev.category, 'badge-category');
+
+  if (badges.childElementCount > 0) {
+    li.appendChild(badges);
+  }
 
   // Driver Actions: Bookmark, Copy Address & Open in Waze
   const actions = document.createElement('div');
@@ -568,9 +589,20 @@ function createEventCard(ev, timing, isFirstUpcoming) {
       const span = document.createElement('span');
       span.className = 'badge badge-saved';
       span.textContent = '★ Saved';
-      badges.prepend(span);
+      const alcoholBadge = badges.querySelector('.badge-alcohol');
+      if (alcoholBadge) {
+        alcoholBadge.after(span);
+      } else {
+        badges.prepend(span);
+      }
+      if (!badges.isConnected) {
+        actions.before(badges);
+      }
     } else if (!nowSaved && existingBadge) {
       existingBadge.remove();
+      if (badges.childElementCount === 0 && badges.isConnected) {
+        badges.remove();
+      }
     }
 
     const ptNow = getPacificNowParts();
@@ -701,19 +733,16 @@ function render() {
   let markedFirstUpcoming = false;
 
   for (const [dateStr, items] of byDate.entries()) {
-    // Put non-cancelled events ending soon (<= 60m) first, ordered by soonest end time,
-    // then sort remaining events chronologically by start time.
+    // Sort every day's live & future events by soonest end time first (keeping non-cancelled ending-soon at top),
+    // tie-breaking by start time.
     items.sort((a, b) => {
       const aEndingSoon = a.ev.status !== 'cancelled' && a.timing.isLetOutSoon;
       const bEndingSoon = b.ev.status !== 'cancelled' && b.timing.isLetOutSoon;
       if (aEndingSoon !== bEndingSoon) return aEndingSoon ? -1 : 1;
-      if (aEndingSoon && a.timing.endMs !== b.timing.endMs) {
+      if (a.timing.endMs !== b.timing.endMs) {
         return a.timing.endMs - b.timing.endMs;
       }
-      if (a.timing.startMs !== b.timing.startMs) {
-        return a.timing.startMs - b.timing.startMs;
-      }
-      return a.timing.endMs - b.timing.endMs;
+      return a.timing.startMs - b.timing.startMs;
     });
 
     const section = document.createElement('section');
@@ -735,7 +764,7 @@ function render() {
 
     section.appendChild(heading);
 
-    // For Today, keep upcoming & live events at the very top and tuck already-ended events below
+    // For Today, place "Earlier Today — Ended" at the top for quick access, followed by live & upcoming events
     const upcomingItems = isToday
       ? items.filter((it) => !it.timing.isEnded || it.ev.status === 'cancelled')
       : items;
@@ -749,17 +778,6 @@ function render() {
             return b.timing.startMs - a.timing.startMs;
           })
       : [];
-
-    if (upcomingItems.length > 0) {
-      const ul = document.createElement('ul');
-      ul.className = 'event-list';
-      for (const item of upcomingItems) {
-        const isFirst = !markedFirstUpcoming && item.ev.status !== 'cancelled' && !item.timing.isEnded;
-        if (isFirst) markedFirstUpcoming = true;
-        ul.appendChild(createEventCard(item.ev, item.timing, isFirst));
-      }
-      section.appendChild(ul);
-    }
 
     if (endedItems.length > 0) {
       const details = document.createElement('details');
@@ -775,6 +793,17 @@ function render() {
       }
       details.appendChild(ul);
       section.appendChild(details);
+    }
+
+    if (upcomingItems.length > 0) {
+      const ul = document.createElement('ul');
+      ul.className = 'event-list';
+      for (const item of upcomingItems) {
+        const isFirst = !markedFirstUpcoming && item.ev.status !== 'cancelled' && !item.timing.isEnded;
+        if (isFirst) markedFirstUpcoming = true;
+        ul.appendChild(createEventCard(item.ev, item.timing, isFirst));
+      }
+      section.appendChild(ul);
     }
 
     els.root.appendChild(section);
@@ -848,8 +877,8 @@ function initUI() {
     if (state.snapshot) render();
   });
 
-  // Default unchecked: show only 3,000+ attendee events unless toggled on
-  state.showHotspots = localStorage.getItem(PREF_HOTSPOTS_KEY) === 'true';
+  // Default checked: include smaller Lyft hotspots unless the driver explicitly unchecks it
+  state.showHotspots = localStorage.getItem(PREF_HOTSPOTS_KEY) !== 'false';
   els.toggleHotspots.checked = state.showHotspots;
 
   els.toggleHotspots.addEventListener('change', (e) => {

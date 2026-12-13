@@ -14,6 +14,7 @@
   --cancelled: #94a3b8;
   --hotspot: #f472b6;
   --bookmark: #f59e0b;
+  --alcohol: #fb923c;
   --scroll-track: #0f172a;
   --scroll-thumb: #475569;
 
@@ -37,6 +38,7 @@
   --cancelled: #64748b;
   --hotspot: #be185d;
   --bookmark: #d97706;
+  --alcohol: #c2410c;
   --scroll-track: #e2e8f0;
   --scroll-thumb: #64748b;
 
@@ -84,9 +86,9 @@ body {
 
 .header-top {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   max-width: 760px;
   margin: 0 auto;
 }
@@ -95,6 +97,11 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.brand > div {
+  min-width: 0;
 }
 
 .brand-icon {
@@ -107,26 +114,31 @@ body {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .subtitle {
-  margin: 1px 0 0;
+  margin: 2px 0 0;
   font-size: 0.78rem;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .header-actions {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: 38px;
+  padding: 0 10px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -134,6 +146,25 @@ body {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .header-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    padding: 0 12px;
+  }
 }
 
 .icon-btn:active {
@@ -467,6 +498,13 @@ body {
   text-decoration-color: var(--cancelled);
 }
 
+.card-top-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .card-badges {
   display: flex;
   flex-wrap: wrap;
@@ -521,6 +559,17 @@ body {
   border: 1px solid color-mix(in srgb, var(--bookmark) 45%, transparent);
 }
 
+.badge-alcohol {
+  background: color-mix(in srgb, var(--alcohol) 22%, transparent);
+  color: var(--alcohol);
+  border: 1px solid color-mix(in srgb, var(--alcohol) 45%, transparent);
+}
+
+.badge-ongoing {
+  background: color-mix(in srgb, var(--surge) 16%, transparent);
+  color: var(--surge);
+}
+
 .badge-category {
   background: var(--surface-elevated);
   color: var(--text-muted);
@@ -554,8 +603,8 @@ body {
 .event-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  align-items: center;
+  gap: 4px 10px;
   font-size: 0.9rem;
 }
 
@@ -662,9 +711,9 @@ body {
   margin-top: 2px;
 }
 
-/* Earlier Today Collapsible */
+/* Earlier Today Collapsible (positioned at the top of Today) */
 .earlier-details {
-  margin-top: 12px;
+  margin: 0 0 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);

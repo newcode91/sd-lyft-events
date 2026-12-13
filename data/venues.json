@@ -239,7 +239,8 @@
       "lng": -117.2625,
       "capacity": 1900,
       "tier": "hotspot",
-      "category": "Concerts"
+      "category": "Concerts",
+      "servesAlcohol": true
     },
     {
       "id": "humphreys",
@@ -254,7 +255,8 @@
       "tier": "hotspot",
       "category": "Concerts & Comedy",
       "defaultDurationHours": 2.0,
-      "curfewTime": "22:00"
+      "curfewTime": "22:00",
+      "servesAlcohol": true
     },
     {
       "id": "balboa-theatre",
@@ -293,7 +295,8 @@
       "lng": -117.1597,
       "capacity": 1100,
       "tier": "hotspot",
-      "category": "Concerts & Nightlife"
+      "category": "Concerts & Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "observatory-north-park",
@@ -306,7 +309,8 @@
       "lng": -117.1319,
       "capacity": 1100,
       "tier": "hotspot",
-      "category": "Concerts"
+      "category": "Concerts",
+      "servesAlcohol": true
     },
     {
       "id": "music-box",
@@ -319,7 +323,8 @@
       "lng": -117.1684,
       "capacity": 700,
       "tier": "hotspot",
-      "category": "Concerts & Nightlife"
+      "category": "Concerts & Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "belly-up",
@@ -332,7 +337,8 @@
       "lng": -117.2704,
       "capacity": 600,
       "tier": "hotspot",
-      "category": "Concerts"
+      "category": "Concerts",
+      "servesAlcohol": true
     },
     {
       "id": "the-casbah",
@@ -345,7 +351,8 @@
       "lng": -117.1711,
       "capacity": 200,
       "tier": "hotspot",
-      "category": "Concerts & Nightlife"
+      "category": "Concerts & Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "soda-bar",
@@ -358,7 +365,8 @@
       "lng": -117.1162,
       "capacity": 250,
       "tier": "hotspot",
-      "category": "Concerts & Nightlife"
+      "category": "Concerts & Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "brick-by-brick",
@@ -371,7 +379,8 @@
       "lng": -117.2035,
       "capacity": 400,
       "tier": "hotspot",
-      "category": "Concerts & Nightlife"
+      "category": "Concerts & Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "whistle-stop",
@@ -384,7 +393,8 @@
       "lng": -117.1297,
       "capacity": 200,
       "tier": "hotspot",
-      "category": "Nightlife & Music"
+      "category": "Nightlife & Music",
+      "servesAlcohol": true
     },
     {
       "id": "bread-and-salt",
@@ -436,7 +446,8 @@
       "lng": -117.1407,
       "capacity": 350,
       "tier": "hotspot",
-      "category": "Concerts & Nightlife"
+      "category": "Concerts & Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "spreckels-theatre",
@@ -463,7 +474,8 @@
       "capacity": 280,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5
+      "defaultDurationHours": 1.5,
+      "servesAlcohol": true
     },
     {
       "id": "mic-drop-comedy",
@@ -477,7 +489,8 @@
       "capacity": 300,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5
+      "defaultDurationHours": 1.5,
+      "servesAlcohol": true
     },
     {
       "id": "nova-sd",
@@ -490,7 +503,8 @@
       "lng": -117.1592,
       "capacity": 1200,
       "tier": "hotspot",
-      "category": "Nightlife & Concerts"
+      "category": "Nightlife & Concerts",
+      "servesAlcohol": true
     },
     {
       "id": "comedy-store-la-jolla",
@@ -504,7 +518,8 @@
       "capacity": 220,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5
+      "defaultDurationHours": 1.5,
+      "servesAlcohol": true
     },
     {
       "id": "grand-comedy-club",
@@ -518,7 +533,8 @@
       "capacity": 200,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5
+      "defaultDurationHours": 1.5,
+      "servesAlcohol": true
     },
     {
       "id": "mockingbird-improv",
@@ -532,7 +548,8 @@
       "capacity": 120,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5
+      "defaultDurationHours": 1.5,
+      "servesAlcohol": true
     },
     {
       "id": "finest-city-improv",
@@ -546,7 +563,8 @@
       "capacity": 120,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5
+      "defaultDurationHours": 1.5,
+      "servesAlcohol": true
     },
     {
       "id": "seaworld-san-diego",
@@ -559,7 +577,9 @@
       "lng": -117.2266,
       "capacity": 10000,
       "tier": "major",
-      "category": "Theme Park & Festivals"
+      "category": "Theme Park & Festivals",
+      "isThemePark": true,
+      "eveningCloseTime": "20:00"
     },
     {
       "id": "westfield-utc",
@@ -585,7 +605,8 @@
       "lng": -116.9957,
       "capacity": 5000,
       "tier": "major",
-      "category": "Attractions & Family"
+      "category": "Attractions & Family",
+      "isThemePark": true
     },
     {
       "id": "birch-aquarium",
@@ -767,7 +788,8 @@
       "lng": -117.2189,
       "capacity": 300,
       "tier": "hotspot",
-      "category": "Nightlife & Dance"
+      "category": "Nightlife & Dance",
+      "servesAlcohol": true
     },
     {
       "id": "f6ix",
@@ -780,7 +802,8 @@
       "lng": -117.1596,
       "capacity": 450,
       "tier": "hotspot",
-      "category": "Nightlife"
+      "category": "Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "sevilla-nightclub",
@@ -793,7 +816,8 @@
       "lng": -117.1602,
       "capacity": 400,
       "tier": "hotspot",
-      "category": "Nightlife & Dance"
+      "category": "Nightlife & Dance",
+      "servesAlcohol": true
     },
     {
       "id": "good-night-john-boy",
@@ -806,7 +830,8 @@
       "lng": -117.1608,
       "capacity": 400,
       "tier": "hotspot",
-      "category": "Nightlife"
+      "category": "Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "the-double-deuce",
@@ -819,7 +844,8 @@
       "lng": -117.1595,
       "capacity": 400,
       "tier": "hotspot",
-      "category": "Nightlife"
+      "category": "Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "vin-de-syrah",
@@ -832,7 +858,8 @@
       "lng": -117.1603,
       "capacity": 250,
       "tier": "hotspot",
-      "category": "Nightlife"
+      "category": "Nightlife",
+      "servesAlcohol": true
     },
     {
       "id": "otay-ranch-town-center",
