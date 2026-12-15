@@ -135,6 +135,36 @@
       "startTime": "15:00",
       "endTime": "23:00",
       "schedule": { "type": "first-fri-sat-of-month", "month": 12 }
+    },
+    {
+      "id": "sd-bay-parade-of-lights-1",
+      "name": "San Diego Bay Parade of Lights",
+      "category": "Holiday Parade",
+      "venueId": "shelter-island-parade",
+      "venueName": "Shelter Island Shoreline (Parade Start)",
+      "venueAddress": "2240 Shelter Island Dr, San Diego, CA 92106",
+      "area": "Shelter Island / Point Loma",
+      "lat": 32.7160,
+      "lng": -117.2245,
+      "estimatedAttendees": 50000,
+      "startTime": "17:30",
+      "endTime": "20:00",
+      "schedule": { "type": "nth-weekday-of-month", "month": 12, "weekday": 0, "nth": 2 }
+    },
+    {
+      "id": "sd-bay-parade-of-lights-2",
+      "name": "San Diego Bay Parade of Lights",
+      "category": "Holiday Parade",
+      "venueId": "shelter-island-parade",
+      "venueName": "Shelter Island Shoreline (Parade Start)",
+      "venueAddress": "2240 Shelter Island Dr, San Diego, CA 92106",
+      "area": "Shelter Island / Point Loma",
+      "lat": 32.7160,
+      "lng": -117.2245,
+      "estimatedAttendees": 50000,
+      "startTime": "17:30",
+      "endTime": "20:00",
+      "schedule": { "type": "nth-weekday-of-month", "month": 12, "weekday": 0, "nth": 3 }
     }
   ]
 }

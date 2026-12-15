@@ -518,7 +518,7 @@
       "capacity": 220,
       "tier": "hotspot",
       "category": "Comedy",
-      "defaultDurationHours": 1.5,
+      "defaultDurationHours": 2.5,
       "servesAlcohol": true
     },
     {
@@ -579,7 +579,7 @@
       "tier": "major",
       "category": "Theme Park & Festivals",
       "isThemePark": true,
-      "eveningCloseTime": "20:00"
+      "eveningCloseTime": "20:30"
     },
     {
       "id": "westfield-utc",
@@ -648,6 +648,33 @@
       "category": "Waterfront & Events"
     },
     {
+      "id": "b-street-cruise-terminal",
+      "name": "B Street Cruise Ship Terminal",
+      "aliases": ["b street pier", "b street cruise terminal", "port of san diego cruise terminal", "san diego cruise port"],
+      "address": "1140 N Harbor Dr, San Diego, CA 92101",
+      "city": "San Diego",
+      "area": "Downtown / Embarcadero",
+      "lat": 32.7176,
+      "lng": -117.1745,
+      "capacity": 2500,
+      "tier": "hotspot",
+      "category": "Cruise Ship Arrival"
+    },
+    {
+      "id": "city-cruises-pier-1",
+      "name": "City Cruises San Diego (Pier 1)",
+      "aliases": ["city cruises", "city cruises san diego", "hornblower", "hornblower landing", "pier 1 grape street"],
+      "address": "1800 N Harbor Dr, San Diego, CA 92101",
+      "city": "San Diego",
+      "area": "Downtown / Embarcadero",
+      "lat": 32.7244,
+      "lng": -117.1753,
+      "capacity": 500,
+      "tier": "hotspot",
+      "category": "Dinner Cruise",
+      "servesAlcohol": true
+    },
+    {
       "id": "flagship-cruises",
       "name": "Flagship Cruises & Events",
       "aliases": ["flagship cruises", "flagship cruises & events"],
@@ -658,7 +685,8 @@
       "lng": -117.1731,
       "capacity": 500,
       "tier": "hotspot",
-      "category": "Waterfront & Events"
+      "category": "Dinner Cruise",
+      "servesAlcohol": true
     },
     {
       "id": "intercontinental-sd",

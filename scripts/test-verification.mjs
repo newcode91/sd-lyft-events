@@ -6,8 +6,11 @@ import {
   canonicalizeVenue,
   clampBackToBackEstimatedEndTimes,
   detectServesAlcohol,
+  enrichEventsMetadata,
   estimateEndTime,
   estimateEventAttendance,
+  parseCityCruisesScheduleForDate,
+  parseCruiseMapperHtml,
   reconcileEvents,
   resolveFairDatesForYear,
 } from './fetch-events.mjs';
@@ -203,9 +206,9 @@ assert.equal(
 const comedyStore = canonicalizeVenue('The Comedy Store - La Jolla', venueConfig);
 assert.equal(comedyStore.id, 'comedy-store-la-jolla');
 assert.equal(
-  estimateEndTime('19:00', 'Comedy', comedyStore, 'Geoffrey Asmus'),
+  estimateEndTime('18:00', 'Comedy', comedyStore, 'Geoffrey Asmus'),
   '20:30',
-  'Comedy club show should estimate 1.5h (7:00 PM -> 8:30 PM)'
+  'Comedy Store La Jolla (doors + 90m show) should estimate 2.5h (6:00 PM -> 8:30 PM)'
 );
 
 const radyShell = canonicalizeVenue('The Rady Shell at Jacobs Park', venueConfig);
@@ -293,7 +296,7 @@ assert.equal(
   'Word "Barn" must not false-positive on "bar"'
 );
 
-// Verify ongoing theme-park generic 10:00-17:00 safeguard (SeaWorld holiday/weekend -> ~20:00)
+// Verify ongoing theme-park generic 10:00-17:00 safeguard (SeaWorld holiday/weekend -> ~20:30)
 const seaWorldVenue = canonicalizeVenue('SeaWorld San Diego', venueConfig);
 const seaWorldEv = adjustOngoingThemeParkTiming(
   {
@@ -306,7 +309,7 @@ const seaWorldEv = adjustOngoingThemeParkTiming(
   },
   seaWorldVenue
 );
-assert.equal(seaWorldEv.endTime, '20:00', 'SeaWorld December ongoing listing should not stick at 17:00');
+assert.equal(seaWorldEv.endTime, '20:30', 'SeaWorld December ongoing listing should adjust to 20:30');
 assert.equal(seaWorldEv.endTimeEstimated, true, 'Ongoing theme park end time must be marked estimated');
 assert.equal(seaWorldEv.isOngoing, true, 'Ongoing theme park listing should be flagged isOngoing');
 
@@ -317,4 +320,61 @@ assert.equal(
   'Santa Run at uncataloged venue should bump to 3,000 attendees'
 );
 
-console.log('✅ All 6:00 AM verification, end-time accuracy, alcohol tagging & ongoing-park assertions passed!');
+// Verify curated venue coordinates overwrite bad API fallback coordinates (e.g. LionTree Arena in La Jolla vs downtown)
+const lionTreeEv = {
+  id: 'sg-ucsd-1',
+  name: 'Pacific Tigers at UC San Diego Tritons Womens Basketball',
+  venueId: 'rimac-arena',
+  venueName: 'LionTree Arena (RIMAC)',
+  lat: 32.7157,
+  lng: -117.161,
+  date: '2026-12-14',
+  startTime: '18:00',
+  endTime: '20:00',
+};
+enrichEventsMetadata([lionTreeEv], venueConfig);
+assert.equal(lionTreeEv.lat, 32.8855, 'Curated venue lat must override SeatGeek downtown fallback');
+assert.equal(lionTreeEv.lng, -117.2397, 'Curated venue lng must override SeatGeek downtown fallback');
+
+// Verify San Diego Bay Parade of Lights recurring dates (2nd & 3rd Sundays of December)
+assert.deepEqual(
+  resolveFairDatesForYear({ type: 'nth-weekday-of-month', month: 12, weekday: 0, nth: 2 }, 2026),
+  ['2026-12-13']
+);
+assert.deepEqual(
+  resolveFairDatesForYear({ type: 'nth-weekday-of-month', month: 12, weekday: 0, nth: 3 }, 2026),
+  ['2026-12-20']
+);
+
+// Verify CruiseMapper San Diego cruise ship arrival parser
+const sampleCruiseHtml = `
+  <table>
+    <tr><td>15 December, 2026 Tuesday</td><td>Disney Wonder</td><td>08:00</td><td>16:00</td></tr>
+    <tr><td>19 December, 2026 Saturday</td><td>ms Koningsdam</td><td>07:00</td><td>17:00</td></tr>
+  </table>
+`;
+const parsedCruises = parseCruiseMapperHtml(sampleCruiseHtml, '2026-12-14', '2026-12-20');
+assert.equal(parsedCruises.length, 2);
+assert.equal(parsedCruises[0].shipName, 'Disney Wonder');
+assert.equal(parsedCruises[0].date, '2026-12-15');
+assert.equal(parsedCruises[0].arrivalTime, '08:00');
+
+// Verify City Cruises multi-day dinner cruise schedule parser
+const sampleDinnerSchedule =
+  '<p><strong>Sunday, Wednesday &amp; Thursday</strong></p><p>Board: 6:30pm<br>Cruise: 7:00pm - 9:30pm</p>' +
+  '<p><strong>Friday</strong></p><p>Board: 6:30pm<br>Cruise: 7:00pm - 10:00pm</p>' +
+  '<p><strong>Saturday, Dec 5, 12 &amp; 19</strong></p><p>Board: 7:30pm<br>Cruise: 8:00pm - 11:00pm</p>';
+assert.deepEqual(parseCityCruisesScheduleForDate(sampleDinnerSchedule, '2026-12-17'), {
+  startTime: '19:00',
+  endTime: '21:30',
+});
+assert.deepEqual(parseCityCruisesScheduleForDate(sampleDinnerSchedule, '2026-12-18'), {
+  startTime: '19:00',
+  endTime: '22:00',
+});
+assert.deepEqual(parseCityCruisesScheduleForDate(sampleDinnerSchedule, '2026-12-19'), {
+  startTime: '20:00',
+  endTime: '23:00',
+});
+
+console.log('✅ All verification, coordinate, timing, alcohol, parade, and cruise assertions passed!');

@@ -1,8 +1,9 @@
-const CACHE_KEY = 'sd_lyft_events_cache_v1';
+const CACHE_KEY = 'sd_lyft_events_cache_v2';
 const PREF_HOTSPOTS_KEY = 'sd_lyft_show_hotspots_v2';
 const PREF_THEME_KEY = 'sd_lyft_theme_v1';
 const PREF_DISTANCE_KEY = 'sd_lyft_show_distance_v1';
 const BOOKMARKS_KEY = 'sd_lyft_bookmarks_v1';
+const UNBOOKMARKED_KEY = 'sd_lyft_unbookmarked_v1';
 const TIMEZONE = 'America/Los_Angeles';
 const MAJOR_THRESHOLD = 3000;
 const DAILY_VERIFY_HOUR = 6; // 6:00 AM Pacific Time
@@ -16,7 +17,8 @@ const state = {
   snapshot: null,
   showHotspots: true,
   savedOnly: false,
-  bookmarks: {}, // { [eventId]: 'YYYY-MM-DD' }
+  bookmarks: {}, // { [eventId]: 'YYYY-MM-DD' } for non-alcohol events bookmarked by user
+  unbookmarked: {}, // { [eventId]: 'YYYY-MM-DD' } for default-bookmarked alcohol events removed by user
   servedFromCache: false,
   theme: 'dark',
   distanceEnabled: false,
@@ -229,19 +231,50 @@ function writeBookmarks(bookmarks) {
   }
 }
 
+function readUnbookmarked() {
+  try {
+    const raw = localStorage.getItem(UNBOOKMARKED_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeUnbookmarked(unbookmarked) {
+  try {
+    localStorage.setItem(UNBOOKMARKED_KEY, JSON.stringify(unbookmarked));
+  } catch (err) {
+    console.warn('Could not save unbookmarked overrides to localStorage:', err);
+  }
+}
+
 function pruneOldBookmarks(todayStr) {
-  let changed = false;
+  let bookmarksChanged = false;
   for (const [id, dateStr] of Object.entries(state.bookmarks)) {
     if (typeof dateStr === 'string' && dateStr < todayStr) {
       delete state.bookmarks[id];
-      changed = true;
+      bookmarksChanged = true;
     }
   }
-  if (changed) writeBookmarks(state.bookmarks);
+  if (bookmarksChanged) writeBookmarks(state.bookmarks);
+
+  let unbookmarkedChanged = false;
+  for (const [id, dateStr] of Object.entries(state.unbookmarked)) {
+    if (typeof dateStr === 'string' && dateStr < todayStr) {
+      delete state.unbookmarked[id];
+      unbookmarkedChanged = true;
+    }
+  }
+  if (unbookmarkedChanged) writeUnbookmarked(state.unbookmarked);
 }
 
 function isBookmarked(ev) {
-  return Boolean(ev?.id && state.bookmarks[ev.id]);
+  if (!ev?.id) return false;
+  if (ev.servesAlcohol) {
+    return !state.unbookmarked[ev.id];
+  }
+  return Boolean(state.bookmarks[ev.id]);
 }
 
 function updateSavedFilterUI(activeCount = null) {
@@ -428,21 +461,14 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     return span;
   };
 
-  // 1. Very top important badges line (Alcohol, Ending Soon, Cancelled, Time Changed)
+  // 1. Very top important badges line (Alcohol, Ending Soon)
   const topAlert = document.createElement('div');
   topAlert.className = 'card-top-alert';
   if (ev.servesAlcohol) {
     topAlert.appendChild(makeBadge('🍺 Alcohol', 'badge-alcohol'));
   }
-  if (isCancelled) {
-    topAlert.appendChild(makeBadge('Cancelled', 'badge-cancelled'));
-  } else {
-    if (timing.isLetOutSoon) {
-      topAlert.appendChild(makeBadge(`Ending in ${timing.minsUntilEnd} min`, 'badge-letout'));
-    }
-    if (isUpdated) {
-      topAlert.appendChild(makeBadge('Time Changed', 'badge-updated'));
-    }
+  if (timing.isLetOutSoon) {
+    topAlert.appendChild(makeBadge(`Ending in ${timing.minsUntilEnd} min`, 'badge-letout'));
   }
   if (topAlert.childElementCount > 0) {
     li.appendChild(topAlert);
@@ -468,13 +494,6 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     est.className = 'time-est';
     est.textContent = ev.isOngoing ? '(check hours)' : '(est. end)';
     row.appendChild(est);
-  }
-
-  if (isUpdated && ev.previousStartTime && !isCancelled) {
-    const oldSpan = document.createElement('span');
-    oldSpan.className = 'old-time';
-    oldSpan.textContent = `was ${formatTime12h(ev.previousStartTime)} – ${formatTime12h(ev.previousEndTime)}`;
-    row.appendChild(oldSpan);
   }
 
   const attSpan = document.createElement('span');
@@ -563,12 +582,21 @@ function createEventCard(ev, timing, isFirstUpcoming) {
   );
   bookmarkBtn.addEventListener('click', () => {
     const nowSaved = !isBookmarked(ev);
-    if (nowSaved) {
-      state.bookmarks[ev.id] = ev.date;
+    if (ev.servesAlcohol) {
+      if (nowSaved) {
+        delete state.unbookmarked[ev.id];
+      } else {
+        state.unbookmarked[ev.id] = ev.date;
+      }
+      writeUnbookmarked(state.unbookmarked);
     } else {
-      delete state.bookmarks[ev.id];
+      if (nowSaved) {
+        state.bookmarks[ev.id] = ev.date;
+      } else {
+        delete state.bookmarks[ev.id];
+      }
+      writeBookmarks(state.bookmarks);
     }
-    writeBookmarks(state.bookmarks);
 
     if (state.savedOnly) {
       render();
@@ -605,7 +633,7 @@ function createEventCard(ev, timing, isFirstUpcoming) {
     const ptNow = getPacificNowParts();
     const maxD = addDaysStr(ptNow.dateStr, 6);
     const activeSaved = (state.snapshot?.events || []).filter(
-      (e) => e.date >= ptNow.dateStr && e.date <= maxD && isBookmarked(e)
+      (e) => e.status !== 'cancelled' && e.date >= ptNow.dateStr && e.date <= maxD && isBookmarked(e)
     ).length;
     updateSavedFilterUI(activeSaved);
   });
@@ -671,9 +699,9 @@ function render() {
   // Prune expired bookmarks before today
   pruneOldBookmarks(todayStr);
 
-  // Filter to active 7-day window (today through today + 6)
+  // Filter to active (non-cancelled) 7-day window (today through today + 6)
   const inWindow = (snapshot.events || []).filter(
-    (ev) => ev.date >= todayStr && ev.date <= maxDateStr
+    (ev) => ev.status !== 'cancelled' && ev.date >= todayStr && ev.date <= maxDateStr
   );
 
   // Update header saved count badge
@@ -864,8 +892,9 @@ function initUI() {
     applyTheme(next);
   });
 
-  // Load saved event bookmarks from localStorage
+  // Load saved event bookmarks and alcohol unbookmark overrides from localStorage
   state.bookmarks = readBookmarks();
+  state.unbookmarked = readUnbookmarked();
   updateSavedFilterUI();
 
   els.btnSavedFilter.addEventListener('click', () => {

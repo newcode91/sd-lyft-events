@@ -193,7 +193,10 @@ export function adjustOngoingThemeParkTiming(ev, venue = null) {
   const startMins = hhmmToMinutes(ev.startTime);
   const endMins = hhmmToMinutes(ev.endTime);
   const isGenericDaytimeWindow =
-    startMins != null && endMins != null && startMins <= 11 * 60 && endMins === 17 * 60;
+    startMins != null &&
+    endMins != null &&
+    startMins <= 11 * 60 &&
+    (endMins === 17 * 60 || (isThemePark && Boolean(ev.endTimeEstimated) && endMins < 18 * 60));
 
   if (isOngoingUrl) {
     ev.isOngoing = true;
@@ -249,6 +252,12 @@ export function enrichEventsMetadata(events, venueConfig) {
     if (bumped !== ev.estimatedAttendees) {
       ev.estimatedAttendees = bumped;
       if (bumped >= 3000) ev.tier = 'major';
+    }
+
+    // Always enforce verified coordinates for curated venues (prevents SeatGeek city-center fallback coords)
+    if (isCurated && typeof venue.lat === 'number' && typeof venue.lng === 'number') {
+      ev.lat = venue.lat;
+      ev.lng = venue.lng;
     }
 
     // Ongoing theme-park placeholder end-time safeguard
@@ -330,6 +339,8 @@ const SOURCE_PRIORITY = {
   'sd-convention-center': 8,
   'del-mar-fairgrounds': 8,
   'music-box': 8,
+  'sd-cruise-ships': 8,
+  'sd-dinner-cruises': 8,
   luma: 7,
   'google-events': 6,
   'wp-tribe': 6,
@@ -586,8 +597,8 @@ async function fetchSeatGeekEvents(venueConfig, todayStr, endStr) {
           tier: 'hotspot',
         });
 
-        const checkLat = lat ?? venue.lat;
-        const checkLng = lng ?? venue.lng;
+        const checkLat = venue.isCurated && venue.lat != null ? venue.lat : (lat ?? venue.lat);
+        const checkLng = venue.isCurated && venue.lng != null ? venue.lng : (lng ?? venue.lng);
         if (!isWithinBounds(checkLat, checkLng, bounds)) continue;
 
         const dtLocal = ev?.datetime_local; // e.g. "2026-12-05T19:30:00"
@@ -718,8 +729,8 @@ async function fetchTicketmasterEvents(venueConfig, todayStr, endStr) {
           tier: 'hotspot',
         });
 
-        const checkLat = lat ?? venue.lat;
-        const checkLng = lng ?? venue.lng;
+        const checkLat = venue.isCurated && venue.lat != null ? venue.lat : (lat ?? venue.lat);
+        const checkLng = venue.isCurated && venue.lng != null ? venue.lng : (lng ?? venue.lng);
         if (!isWithinBounds(checkLat, checkLng, bounds)) continue;
 
         const localDate = ev?.dates?.start?.localDate;
@@ -1106,8 +1117,8 @@ async function fetchLumaEvents(venueConfig, todayStr, endStr) {
         category: 'Community & Culture',
       });
 
-      const checkLat = lat ?? venue.lat;
-      const checkLng = lng ?? venue.lng;
+      const checkLat = venue.isCurated && venue.lat != null ? venue.lat : (lat ?? venue.lat);
+      const checkLng = venue.isCurated && venue.lng != null ? venue.lng : (lng ?? venue.lng);
       if (checkLat != null && checkLng != null && !isWithinBounds(checkLat, checkLng, bounds)) continue;
 
       const endTime = endPt ? endPt.time : estimateEndTime(startPt.time, 'Community & Culture', venue, name);
@@ -1557,6 +1568,343 @@ async function fetchWpTribeEvents(venueConfig, todayStr, endStr) {
 }
 
 /**
+ * Estimates cruise ship passenger capacity by vessel name for Lyft pickup sizing.
+ */
+function estimateCruiseShipPassengers(shipName = '') {
+  const n = String(shipName || '').toLowerCase();
+  if (/oasis|symphony|wonder of the seas|harmony|allure|icon/.test(n)) return 5500;
+  if (/princess|quantum|ovation|navigator|voyager/.test(n)) return 3100;
+  if (/celebrity|solstice|eclipse|millennium/.test(n)) return 2850;
+  if (/koningsdam|rotterdam|nieuw statendam/.test(n)) return 2650;
+  if (/disney/.test(n)) return 2400;
+  if (/serenade|radiance|brilliance|jewel/.test(n)) return 2400;
+  if (/norwegian|ncl/.test(n)) return 2350;
+  if (/zaandam|volendam|zuiderdam|eurodam|nieuw amsterdam/.test(n)) return 1450;
+  if (/crystal|silver|seabourn|azamara|regent|viking|oceania/.test(n)) return 850;
+  return 2200;
+}
+
+const MONTH_NAME_MAP = {
+  january: 1,
+  february: 2,
+  march: 3,
+  april: 4,
+  may: 5,
+  june: 6,
+  july: 7,
+  august: 8,
+  september: 9,
+  october: 10,
+  november: 11,
+  december: 12,
+};
+
+/**
+ * Parses CruiseMapper San Diego port schedule HTML rows into cruise arrival objects.
+ */
+export function parseCruiseMapperHtml(html, todayStr, endStr) {
+  const arrivals = [];
+  const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
+  let m;
+  while ((m = rowRegex.exec(html)) !== null) {
+    const cells = [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((c) =>
+      decodeHtmlEntities(c[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+    );
+    if (cells.length < 3) continue;
+
+    const dateMatch = cells[0].match(/(\d{1,2})\s+([A-Za-z]+),?\s*(\d{4})/);
+    if (!dateMatch) continue;
+    const day = Number(dateMatch[1]);
+    const month = MONTH_NAME_MAP[dateMatch[2].toLowerCase()];
+    const year = Number(dateMatch[3]);
+    if (!month || !day || !year) continue;
+
+    const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    if (dateStr < todayStr || dateStr > endStr) continue;
+
+    const shipName = cells[1].trim();
+    if (!shipName) continue;
+
+    const arrMatch = cells[2].match(/(\d{1,2}:\d{2})/);
+    const arrivalTime = arrMatch ? arrMatch[1].padStart(5, '0') : '07:30';
+    const arrivalEstimated = !arrMatch;
+
+    arrivals.push({
+      date: dateStr,
+      shipName,
+      arrivalTime,
+      arrivalEstimated,
+    });
+  }
+  return arrivals;
+}
+
+/**
+ * Fetches upcoming San Diego cruise ship arrivals (disembarkation pickup rushes)
+ * from CruiseMapper's San Diego port schedule (B Street Cruise Ship Terminal).
+ */
+async function fetchSanDiegoCruiseShips(venueConfig, todayStr, endStr) {
+  const terminal = venueConfig.venues.find((v) => v.id === 'b-street-cruise-terminal');
+  if (!terminal) return { source: 'sd-cruise-ships', ok: false, skipped: true, events: [] };
+
+  const months = new Set([todayStr.slice(0, 7), endStr.slice(0, 7)]);
+  const collected = [];
+  const seenKeys = new Set();
+  let anyOk = false;
+
+  try {
+    for (const ym of months) {
+      const url = `https://www.cruisemapper.com/ports/san-diego-cruise-port-89?month=${ym}`;
+      const res = await fetch(url, {
+        headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html,*/*' },
+      });
+      if (!res.ok) continue;
+      anyOk = true;
+      const html = await res.text();
+      const rows = parseCruiseMapperHtml(html, todayStr, endStr);
+
+      for (const row of rows) {
+        const key = `${row.date}|${normalizeText(row.shipName)}`;
+        if (seenKeys.has(key)) continue;
+        seenKeys.add(key);
+
+        const endTime = addHoursToTime(row.arrivalTime, 2.5) || '10:00';
+        const passengers = estimateCruiseShipPassengers(row.shipName);
+        const slug = normalizeText(row.shipName).replace(/\s+/g, '-').slice(0, 40);
+
+        collected.push({
+          id: `cruise-ship-${row.date}-${slug}`,
+          source: 'sd-cruise-ships',
+          name: `${row.shipName} (Cruise Arrival)`,
+          category: 'Cruise Ship Arrival',
+          date: row.date,
+          startTime: row.arrivalTime,
+          startTimeEstimated: row.arrivalEstimated,
+          endTime,
+          endTimeEstimated: true,
+          venueId: terminal.id,
+          venueName: terminal.name,
+          venueAddress: terminal.address,
+          area: terminal.area,
+          lat: terminal.lat,
+          lng: terminal.lng,
+          estimatedAttendees: passengers,
+          attendanceSource: 'ship-capacity',
+          tier: passengers >= 3000 ? 'major' : 'hotspot',
+          status: 'active',
+          cancelReason: null,
+          url: 'https://www.cruisemapper.com/ports/san-diego-cruise-port-89',
+        });
+      }
+    }
+
+    console.log(`[SD Cruise Ships] Found ${collected.length} cruise ship arrival(s) in window.`);
+    return { source: 'sd-cruise-ships', ok: anyOk, skipped: false, events: collected };
+  } catch (err) {
+    console.warn(`[SD Cruise Ships] Warning: ${err.message}`);
+    return { source: 'sd-cruise-ships', ok: false, skipped: false, error: err.message, events: [] };
+  }
+}
+
+const WEEKDAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+
+/**
+ * Parses a City Cruises HTML schedule snippet for a specific YYYY-MM-DD date,
+ * returning { startTime, endTime } in 24h HH:MM format.
+ */
+export function parseCityCruisesScheduleForDate(scheduleHtml = '', dateStr = '') {
+  const clean = decodeHtmlEntities(
+    String(scheduleHtml || '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/p>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ')
+  )
+    .replace(/[ \t]+/g, ' ')
+    .trim();
+
+  if (!clean) return null;
+
+  const cruiseRx =
+    /cruis(?:e|ing)?\s*:\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))\s*[-–—]\s*(\d{1,2}(?::\d{2})?\s*(?:am|pm))/gi;
+  const matches = [];
+  let m;
+  let lastEnd = 0;
+  while ((m = cruiseRx.exec(clean)) !== null) {
+    const prefix = clean.slice(lastEnd, m.index).toLowerCase();
+    lastEnd = m.index + m[0].length;
+    const startTime = parse12HourTime(m[1]);
+    const endTime = parse12HourTime(m[2]);
+    if (startTime && endTime) {
+      matches.push({ prefix, startTime, endTime });
+    }
+  }
+
+  if (matches.length === 0) return null;
+  if (matches.length === 1 || !dateStr) {
+    return { startTime: matches[0].startTime, endTime: matches[0].endTime };
+  }
+
+  const [y, mo, d] = dateStr.split('-').map(Number);
+  const dow = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay();
+  const dayName = WEEKDAY_NAMES[dow];
+
+  for (const item of matches) {
+    if (item.prefix.includes(dayName)) {
+      return { startTime: item.startTime, endTime: item.endTime };
+    }
+  }
+  return { startTime: matches[0].startTime, endTime: matches[0].endTime };
+}
+
+/**
+ * Fetches Downtown San Diego dinner & cocktail cruises (return times for Lyft pickups):
+ * 1. Live City Cruises San Diego schedules from cityexperiences.com (Pier 1, 1800 N Harbor Dr)
+ * 2. Recurring Flagship Cruises & Events weekend Harbor Dinner Cruises (990 N Harbor Dr)
+ */
+async function fetchSanDiegoDinnerCruises(venueConfig, todayStr, endStr) {
+  const cityCruisesVenue = venueConfig.venues.find((v) => v.id === 'city-cruises-pier-1');
+  const flagshipVenue = venueConfig.venues.find((v) => v.id === 'flagship-cruises');
+  const collected = [];
+  const seenKeys = new Set();
+  let ok = false;
+
+  // 1. Live City Cruises San Diego (Hornblower Pier 1)
+  if (cityCruisesVenue) {
+    try {
+      const res = await fetch(
+        'https://www.cityexperiences.com/san-diego/city-cruises/premier-dinner-cruise/',
+        {
+          headers: { 'User-Agent': BROWSER_UA, Accept: 'text/html,*/*' },
+        }
+      );
+      if (res.ok) {
+        ok = true;
+        const html = await res.text();
+        const mobifyMatch = html.match(/<script[^>]*id="mobify-data"[^>]*>([\s\S]*?)<\/script>/i);
+        if (mobifyMatch) {
+          const data = JSON.parse(mobifyMatch[1]);
+          const seenProducts = new Set();
+          const walk = (obj) => {
+            if (!obj || typeof obj !== 'object') return;
+            if (Array.isArray(obj)) {
+              obj.forEach(walk);
+              return;
+            }
+            const rp = obj.representedProduct || obj;
+            const rawName = obj.productName || rp.name || '';
+            if (rawName && Array.isArray(rp.c_availableDates) && rp.c_availableDates.length > 0) {
+              const name = decodeHtmlEntities(rawName).trim();
+              const themes = Array.isArray(rp.c_categoryTheme) ? rp.c_categoryTheme.join(' ') : '';
+              const isEveningDining =
+                /\b(dinner|cocktail|celebration)\b/i.test(`${name} ${themes}`) &&
+                !/\b(brunch|lunch)\b/i.test(name);
+
+              if (isEveningDining && !seenProducts.has(name)) {
+                seenProducts.add(name);
+                const schedHtml = rp.c_schedule || rp.schedule || '';
+                for (const rawDate of rp.c_availableDates) {
+                  if (!/^\d{8}$/.test(rawDate)) continue;
+                  const dateStr = `${rawDate.slice(0, 4)}-${rawDate.slice(4, 6)}-${rawDate.slice(6, 8)}`;
+                  if (dateStr < todayStr || dateStr > endStr) continue;
+
+                  const parsed = parseCityCruisesScheduleForDate(schedHtml, dateStr);
+                  const [y, mo, d] = dateStr.split('-').map(Number);
+                  const dow = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay();
+                  const fallbackEnd = dow === 5 || dow === 6 ? '22:00' : '21:30';
+                  const startTime = parsed?.startTime || '19:00';
+                  const endTime = parsed?.endTime || fallbackEnd;
+
+                  const dedupKey = `${dateStr}|city-cruises|${normalizeText(name)}`;
+                  if (seenKeys.has(dedupKey)) continue;
+                  seenKeys.add(dedupKey);
+
+                  const slug = normalizeText(name).replace(/\s+/g, '-').slice(0, 40);
+                  collected.push({
+                    id: `dinner-cruise-cc-${dateStr}-${slug}`,
+                    source: 'sd-dinner-cruises',
+                    name: `City Cruises: ${name}`,
+                    category: 'Dinner Cruise',
+                    date: dateStr,
+                    startTime,
+                    startTimeEstimated: !parsed,
+                    endTime,
+                    endTimeEstimated: !parsed,
+                    venueId: cityCruisesVenue.id,
+                    venueName: cityCruisesVenue.name,
+                    venueAddress: cityCruisesVenue.address,
+                    area: cityCruisesVenue.area,
+                    lat: cityCruisesVenue.lat,
+                    lng: cityCruisesVenue.lng,
+                    estimatedAttendees: cityCruisesVenue.capacity,
+                    attendanceSource: 'venue-capacity',
+                    tier: 'hotspot',
+                    servesAlcohol: true,
+                    status: 'active',
+                    cancelReason: null,
+                    url: 'https://www.cityexperiences.com/san-diego/city-cruises/premier-dinner-cruise/',
+                  });
+                }
+              }
+            }
+            for (const v of Object.values(obj)) walk(v);
+          };
+          walk(data);
+        }
+      }
+    } catch (err) {
+      console.warn(`[SD Dinner Cruises] City Cruises warning: ${err.message}`);
+    }
+  }
+
+  // 2. Flagship Cruises & Events — recurring Fri/Sat/Sun Harbor Dinner Cruise (990 N Harbor Dr)
+  if (flagshipVenue) {
+    ok = true;
+    for (let offset = 0; offset < WINDOW_DAYS; offset++) {
+      const dateStr = addDays(todayStr, offset);
+      if (dateStr > endStr) break;
+      const [y, mo, d] = dateStr.split('-').map(Number);
+      const dow = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0)).getUTCDay(); // 0=Sun, 5=Fri, 6=Sat
+      if (dow !== 0 && dow !== 5 && dow !== 6) continue;
+
+      const isSunday = dow === 0;
+      const name = isSunday
+        ? 'Flagship Sunday Prime Rib Dinner Cruise'
+        : 'Flagship San Diego Harbor Dinner Cruise';
+      const startTime = isSunday ? '18:30' : '19:30';
+      const endTime = isSunday ? '21:00' : '22:00';
+
+      collected.push({
+        id: `dinner-cruise-flagship-${dateStr}`,
+        source: 'sd-dinner-cruises',
+        name,
+        category: 'Dinner Cruise',
+        date: dateStr,
+        startTime,
+        startTimeEstimated: true,
+        endTime,
+        endTimeEstimated: true,
+        venueId: flagshipVenue.id,
+        venueName: flagshipVenue.name,
+        venueAddress: flagshipVenue.address,
+        area: flagshipVenue.area,
+        lat: flagshipVenue.lat,
+        lng: flagshipVenue.lng,
+        estimatedAttendees: flagshipVenue.capacity,
+        attendanceSource: 'venue-capacity',
+        tier: 'hotspot',
+        servesAlcohol: true,
+        status: 'active',
+        cancelReason: null,
+        url: 'https://www.flagshipsd.com/cruises/san-diego-dinner-cruise',
+      });
+    }
+  }
+
+  console.log(`[SD Dinner Cruises] Found ${collected.length} dinner/cocktail cruise(s) in window.`);
+  return { source: 'sd-dinner-cruises', ok, skipped: false, events: collected };
+}
+
+/**
  * Reconciles previous snapshot events with freshly fetched events during the 6:00 AM verification.
  * - Detects time changes -> marks status: "updated", keeps previousStartTime / previousEndTime
  * - Detects cancellations -> keeps event in list with status: "cancelled" (never deletes today's cancelled events!)
@@ -1592,6 +1940,14 @@ export function reconcileEvents(previousEvents, freshEvents, healthySources, tod
     const bucket = bucketMap.get(`${ev.date}|${ev.venueId}`);
     if (!bucket) return null;
     for (const candidate of bucket) {
+      // Never fuzzy-merge two distinct scheduled vessels/cruises from the same schedule source
+      if (
+        (ev.source === 'sd-cruise-ships' || ev.source === 'sd-dinner-cruises') &&
+        candidate.source === ev.source &&
+        candidate.id !== ev.id
+      ) {
+        continue;
+      }
       if (areTitlesFuzzyMatch(candidate.name, ev.name)) {
         return candidate;
       }
@@ -2006,12 +2362,15 @@ async function main() {
       fetchDelMarEvents(venueConfig, todayStr, endStr),
       fetchWpTribeEvents(venueConfig, todayStr, endStr),
       fetchRecurringStreetFairs(todayStr, endStr),
+      fetchSanDiegoCruiseShips(venueConfig, todayStr, endStr),
+      fetchSanDiegoDinnerCruises(venueConfig, todayStr, endStr),
     ]);
 
     const healthySources = new Set(
       results.filter((r) => r.ok && !r.skipped).map((r) => r.source)
     );
     const freshEvents = results.flatMap((r) => r.events);
+    enrichEventsMetadata(freshEvents, venueConfig);
 
     // If previous snapshot was demo data, do not carry demo events into live data
     const prevEvents = previousSnapshot.isDemo ? [] : previousSnapshot.events || [];
