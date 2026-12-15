@@ -322,5 +322,72 @@
   "camel s bar grill san diego ca": null,
   "chopscape axe throwing san diego ca": null,
   "barlando san diego ca": null,
-  "sunshine brooks theatre san diego ca": null
+  "sunshine brooks theatre san diego ca": null,
+  "craft commerce san diego ca": {
+    "lat": 32.7208,
+    "lng": -117.1689
+  },
+  "til two club san diego ca": {
+    "lat": 32.7562,
+    "lng": -117.0925
+  },
+  "sycamore den san diego ca": {
+    "lat": 32.7632,
+    "lng": -117.1209
+  },
+  "north bar sports and spirits san diego ca": null,
+  "mcguffie s live san diego ca": null,
+  "piazza della famiglia san diego ca": {
+    "lat": 32.723,
+    "lng": -117.1679
+  },
+  "mission trails regional park san diego ca": {
+    "lat": 32.8283,
+    "lng": -117.0522
+  },
+  "otay mesa nestor library san diego ca": null,
+  "3333 sandrock road serra mesa san diego ca": {
+    "lat": 32.8034,
+    "lng": -117.139
+  },
+  "san diego mesa college music department san diego ca": null,
+  "park hyatt aviara resort san diego ca": {
+    "lat": 33.0993,
+    "lng": -117.286
+  },
+  "maple street plaza san diego ca": null,
+  "ocean beach farmers market san diego ca": null,
+  "embassy suites san diego ca": {
+    "lat": 32.7121,
+    "lng": -117.1705
+  },
+  "bernardo winery san diego ca": {
+    "lat": 33.0333,
+    "lng": -117.0471
+  },
+  "jrdn san diego ca": null,
+  "nick g s san diego ca": null,
+  "play studios san diego ca": null,
+  "mike hess brewing ocean beach san diego ca": {
+    "lat": 32.7507,
+    "lng": -117.2449
+  },
+  "kairoa brewing company san diego ca": {
+    "lat": 32.7612,
+    "lng": -117.146
+  },
+  "panama 66 san diego ca": {
+    "lat": 32.7318,
+    "lng": -117.151
+  },
+  "industry taproom san diego ca": null,
+  "jazzy wishbone san diego ca": null,
+  "tenth avenue arts center san diego ca": {
+    "lat": 32.7153,
+    "lng": -117.1559
+  },
+  "cygnet theatre san diego ca": {
+    "lat": 32.7381,
+    "lng": -117.215
+  }
 }
