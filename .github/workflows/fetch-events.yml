@@ -2,11 +2,11 @@ name: Daily 6 AM San Diego Event Verification & Deploy
 
 on:
   schedule:
-    # GitHub Actions cron runs in UTC.
-    # 13:00 UTC = 6:00 AM PDT (summer), 14:00 UTC = 6:00 AM PST (winter).
-    # The DST guard step below ensures the job only executes at 6:00 AM Pacific Time.
-    - cron: '0 13 * * *'
-    - cron: '0 14 * * *'
+    # GitHub Actions cron runs in UTC. Avoid :00 (busiest minute on GitHub Actions) to minimize queue delays.
+    # 13:17 UTC = 6:17 AM PDT (summer), 14:17 UTC = 6:17 AM PST (winter).
+    # The guard step below runs once per Pacific day at or after 6:00 AM PT, even if GitHub delays the cron.
+    - cron: '17 13 * * *'
+    - cron: '17 14 * * *'
   workflow_dispatch:
   push:
     branches: [main, master]
@@ -15,6 +15,7 @@ on:
       - 'data/venues.json'
       - 'data/street-fairs.json'
       - 'scripts/fetch-events.mjs'
+      - '.github/workflows/fetch-events.yml'
 
 permissions:
   contents: write
@@ -31,25 +32,30 @@ jobs:
     outputs:
       should_deploy: ${{ steps.guard.outputs.run }}
     steps:
-      - name: Check Pacific Time 6 AM DST Guard
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Pacific Time 6 AM Daily Guard (DST & Delay Safe)
         id: guard
         run: |
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          PT_HOUR=$(TZ="America/Los_Angeles" date +%H)
-          echo "Current San Diego hour: $PT_HOUR"
-          if [ "$PT_HOUR" = "06" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Skipping non-6AM UTC schedule trigger (DST offset)."
+          PT_HOUR=$((10#$(TZ="America/Los_Angeles" date +%H)))
+          TODAY_PT=$(TZ="America/Los_Angeles" date +%Y-%m-%d)
+          LAST_VERIFIED=$(node -e "try { console.log(JSON.parse(require('fs').readFileSync('data/events.json','utf8')).verifiedDate || ''); } catch { console.log(''); }")
+          echo "San Diego date=$TODAY_PT hour=$PT_HOUR lastVerified=$LAST_VERIFIED"
+          if [ "$PT_HOUR" -lt 6 ]; then
+            echo "Before 6:00 AM PT (DST winter 13:xx trigger) — waiting for 14:xx trigger."
             echo "run=false" >> "$GITHUB_OUTPUT"
+          elif [ "$LAST_VERIFIED" = "$TODAY_PT" ]; then
+            echo "Already verified today ($TODAY_PT) — skipping duplicate DST trigger."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Running daily verification for $TODAY_PT (hour=$PT_HOUR PT)."
+            echo "run=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Checkout repository
-        if: steps.guard.outputs.run == 'true'
-        uses: actions/checkout@v4
 
       - name: Setup Node.js
         if: steps.guard.outputs.run == 'true'
