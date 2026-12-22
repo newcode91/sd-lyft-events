@@ -389,5 +389,38 @@
   "cygnet theatre san diego ca": {
     "lat": 32.7381,
     "lng": -117.215
-  }
+  },
+  "320 north broadway escondido ca 92025": {
+    "lat": 33.1243,
+    "lng": -117.0826
+  },
+  "998 west mission bay drive san diego ca 92109": {
+    "lat": 32.7734,
+    "lng": -117.2459
+  },
+  "sunset cliffs natural park san diego ca": {
+    "lat": 32.7245,
+    "lng": -117.2575
+  },
+  "500 hotel circle north san diego ca 92108": {
+    "lat": 32.7639,
+    "lng": -117.1665
+  },
+  "bird rock waterfront san diego ca": null,
+  "the guild hotel san diego downtown a tribute portfolio hotel san diego ca": null,
+  "kellogg park san diego ca": {
+    "lat": 32.8577,
+    "lng": -117.2564
+  },
+  "5148 market st san diego ca 92114 san diego ca 92114": null,
+  "gossip grill san diego ca": {
+    "lat": 32.7487,
+    "lng": -117.1529
+  },
+  "drag queen show san diego illusions drag dinner drag brunch san diego san diego ca": null,
+  "logan memorial educational campus san diego ca": {
+    "lat": 32.6994,
+    "lng": -117.1327
+  },
+  "feast and fareway san diego ca": null
 }
