@@ -456,5 +456,35 @@
     "lat": 33.1622,
     "lng": -117.3565
   },
-  "the winesellar brasserie san diego ca": null
+  "the winesellar brasserie san diego ca": null,
+  "1380 harbor island drive san diego ca 92101": {
+    "lat": 32.7273,
+    "lng": -117.1977
+  },
+  "105 mission avenue oceanside ca 92054 oceanside ca 92054": null,
+  "ac hotel san diego downtown gaslamp quarter san diego ca": {
+    "lat": 32.7132,
+    "lng": -117.1597
+  },
+  "san diego tango festival san diego ca": null,
+  "fairbanks ranch country club san diego ca": {
+    "lat": 32.9796,
+    "lng": -117.2114
+  },
+  "hideaway pacific beach san diego ca": {
+    "lat": 32.7961,
+    "lng": -117.2557
+  },
+  "wyndham san diego bayside san diego ca": {
+    "lat": 32.7188,
+    "lng": -117.1724
+  },
+  "coasterra san diego ca": {
+    "lat": 32.7243,
+    "lng": -117.1881
+  },
+  "467 fifth ave san diego ca 92101": {
+    "lat": 33.1156,
+    "lng": -117.0837
+  }
 }
