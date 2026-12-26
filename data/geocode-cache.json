@@ -486,5 +486,14 @@
   "467 fifth ave san diego ca 92101": {
     "lat": 33.1156,
     "lng": -117.0837
+  },
+  "7555 draper ave san diego ca 92037": {
+    "lat": 32.8408,
+    "lng": -117.2761
+  },
+  "2323 broadway ste 103 san diego ca 92102": null,
+  "1775 dove ln carlsbad ca 92011": {
+    "lat": 33.1057,
+    "lng": -117.269
   }
 }
