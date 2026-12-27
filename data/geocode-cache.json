@@ -495,5 +495,23 @@
   "1775 dove ln carlsbad ca 92011": {
     "lat": 33.1057,
     "lng": -117.269
+  },
+  "virtual san diego ca": {
+    "lat": 32.5889,
+    "lng": -117.1126
+  },
+  "8575 los coches road east suite 1 el cajon ca 92021": null,
+  "3229 roymar road oceanside ca 92058": {
+    "lat": 33.2165,
+    "lng": -117.3487
+  },
+  "in person at a residential venue in pacific beach san diego exact address provided upon rsvp and online via zoom san diego ca": null,
+  "10660 camino ruiz san diego ca 92126": {
+    "lat": 32.9112,
+    "lng": -117.1446
+  },
+  "200 east main street el cajon ca 92020": {
+    "lat": 32.795,
+    "lng": -116.9601
   }
 }
