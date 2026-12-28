@@ -513,5 +513,9 @@
   "200 east main street el cajon ca 92020": {
     "lat": 32.795,
     "lng": -116.9601
+  },
+  "queen bee s art and cultural center san diego ca": {
+    "lat": 32.749,
+    "lng": -117.1286
   }
 }
