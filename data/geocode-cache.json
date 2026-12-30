@@ -522,5 +522,18 @@
     "lat": 32.731,
     "lng": -117.151
   },
-  "living room coffeehouse la jolla san diego ca": null
+  "living room coffeehouse la jolla san diego ca": null,
+  "330 park blvd san diego ca 92101": {
+    "lat": 32.7089,
+    "lng": -117.1541
+  },
+  "1649 el prado suite 3 san diego ca 92101": null,
+  "2215 india street san diego ca 92101": {
+    "lat": 32.7278,
+    "lng": -117.1697
+  },
+  "344 7th ave san diego ca 92101": {
+    "lat": 32.7088,
+    "lng": -117.1584
+  }
 }
