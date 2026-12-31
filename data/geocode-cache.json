@@ -535,5 +535,31 @@
   "344 7th ave san diego ca 92101": {
     "lat": 32.7088,
     "lng": -117.1584
-  }
+  },
+  "3115 ocean front walk san diego ca 92109": {
+    "lat": 32.7707,
+    "lng": -117.2524
+  },
+  "655 fourth ave san diego ca 92101 san diego ca 92101": null,
+  "435 fifth ave san diego ca 92101": {
+    "lat": 33.1157,
+    "lng": -117.0834
+  },
+  "5255 kearny villa rd san diego ca 92123": {
+    "lat": 32.83,
+    "lng": -117.141
+  },
+  "1613 lake dr encinitas ca 92024": {
+    "lat": 33.0283,
+    "lng": -117.2652
+  },
+  "560 fifth avenue san diego ca 92101": {
+    "lat": 33.115,
+    "lng": -117.0853
+  },
+  "340 fifth ave san diego ca 92101": {
+    "lat": 33.1165,
+    "lng": -117.0823
+  },
+  "protector brewery hide site san diego ca": null
 }
