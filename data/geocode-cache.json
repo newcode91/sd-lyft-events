@@ -561,5 +561,18 @@
     "lat": 33.1165,
     "lng": -117.0823
   },
-  "protector brewery hide site san diego ca": null
+  "protector brewery hide site san diego ca": null,
+  "4609 convoy street san diego ca 92111": {
+    "lat": 32.8239,
+    "lng": -117.1547
+  },
+  "2125 pan american rd e san diego ca 92101": {
+    "lat": 32.7289,
+    "lng": -117.1515
+  },
+  "2825 dewey rd bldg 202 san diego ca 92106": null,
+  "baja betty s san diego ca": {
+    "lat": 32.7483,
+    "lng": -117.1507
+  }
 }
