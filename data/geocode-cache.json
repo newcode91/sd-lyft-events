@@ -574,5 +574,15 @@
   "baja betty s san diego ca": {
     "lat": 32.7483,
     "lng": -117.1507
+  },
+  "9340 clairmont mesa blvd ste f san diego ca 92123": null,
+  "2131 pan american plaza san diego ca 92101": {
+    "lat": 32.7272,
+    "lng": -117.1524
+  },
+  "2825 dewey road suite 100 san diego ca 92106": null,
+  "3195 tyler street carlsbad ca 92008": {
+    "lat": 33.1577,
+    "lng": -117.3469
   }
 }
